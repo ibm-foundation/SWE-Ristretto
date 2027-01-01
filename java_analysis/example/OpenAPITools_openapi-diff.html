@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Repo Analysis — OpenAPITools/openapi-diff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ── Reset & Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; -webkit-font-smoothing: antialiased; }
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #1e293b;
+    background: #f8fafc;
+    line-height: 1.6;
+    padding: 0;
+}
+
+/* ── Page container ───────────────────────────────────────────────── */
+.page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+}
+
+/* ── Header ───────────────────────────────────────────────────────── */
+.header {
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+}
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+.repo-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+}
+.repo-name a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid #cbd5e1;
+    transition: border-color 0.2s;
+}
+.repo-name a:hover {
+    border-color: #2563eb;
+}
+.badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+}
+.badge-ok  { background: #dcfce7; color: #166534; }
+.badge-err { background: #fee2e2; color: #991b1b; }
+
+.meta-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #64748b;
+    flex-wrap: wrap;
+}
+.meta-item { display: flex; align-items: center; gap: 0.35rem; }
+.meta-label { font-weight: 600; color: #475569; }
+
+/* ── Dimension cards ──────────────────────────────────────────────── */
+.dim-card {
+    background: var(--dim-bg);
+    border: 1px solid color-mix(in srgb, var(--dim-color) 18%, transparent);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+}
+.dim-card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+.dim-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+.dim-icon {
+    font-size: 1.25rem;
+    color: var(--dim-color);
+    line-height: 1;
+}
+.dim-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--dim-color);
+    flex: 1;
+}
+.dim-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--dim-color);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    line-height: 1;
+}
+.dim-total {
+    font-weight: 400;
+    opacity: 0.7;
+    font-size: 0.65rem;
+}
+
+/* ── Sub-categories ───────────────────────────────────────────────── */
+.subcategory {
+    margin-bottom: 0.9rem;
+}
+.subcategory:last-child {
+    margin-bottom: 0;
+}
+.subcat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin-bottom: 0.4rem;
+}
+
+/* ── Pills ────────────────────────────────────────────────────────── */
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 0.3em 0.7em;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.pill.pill-active {
+    background: var(--dim-color);
+    color: #fff;
+    border-color: var(--dim-color);
+    font-weight: 600;
+}
+.pill.pill-active:hover {
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--dim-color) 35%, transparent);
+}
+.pill.pill-dim {
+    background: transparent;
+    color: #c0c8d4;
+    border: 1px dashed #dde3eb;
+    font-weight: 400;
+}
+.pill.pill-dim:hover {
+    transform: none;
+    box-shadow: none;
+    color: #94a3b8;
+    border-color: #c0c8d4;
+}
+.pill-version {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    font-weight: 400;
+}
+.pill-conf {
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-weight: 600;
+}
+.pill-conf-high   { background: #dcfce7; color: #166534; }
+.pill-conf-medium { background: #fef9c3; color: #854d0e; }
+.pill-conf-low    { background: #fee2e2; color: #991b1b; }
+
+/* ── Patterns table ───────────────────────────────────────────────── */
+.patterns-section {
+    margin-top: 2rem;
+}
+.patterns-section h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.75rem;
+}
+.pat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+.pat-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+.pat-table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+.pat-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #334155;
+}
+.pat-count {
+    font-family: 'JetBrains Mono', monospace;
+    color: #64748b;
+    text-align: right;
+    width: 4rem;
+}
+
+/* ── Complexity metrics ───────────────────────────────────────────── */
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.9rem;
+}
+.metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+.metric-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+}
+.metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dim-color);
+}
+.module-list {
+    margin-top: 1rem;
+}
+.error-notice {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #991b1b;
+    background: #fee2e2;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.empty {
+    color: #94a3b8;
+    font-style: italic;
+    padding: 1rem 0;
+}
+
+/* ── Print ────────────────────────────────────────────────────────── */
+@media print {
+    body { background: #fff; }
+    .dim-card:hover { box-shadow: none; }
+    .pill:hover { transform: none; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <h1 class="repo-name">
+                <a href='https://github.com/OpenAPITools/openapi-diff' target='_blank'>OpenAPITools/openapi-diff</a>
+            </h1>
+            <span class="badge badge-ok">success</span>
+        </div>
+        <div class="meta-row">
+            <div class="meta-item"><span class="meta-label">Language</span> Java</div>
+            <div class="meta-item"><span class="meta-label">Build</span> Maven</div>
+            <div class="meta-item"><span class="meta-label">Java</span> 1.8</div>
+            <div class="meta-item"><span class="meta-label">Analyzed</span> 2026-08-26T19:21:13.353141</div>
+        </div>
+    </header>
+
+    <!-- Tag dimensions -->
+    
+        <section class="dim-card" style="--dim-color: #2563eb; --dim-bg: #eff6ff;">
+            <div class="dim-header">
+                <span class="dim-icon">&#9881;</span>
+                <h3 class="dim-title">Platform / Runtime</h3>
+                <span class="dim-count">1<span class="dim-total">/6</span></span>
+            </div>
+            <div class="dim-body"><div class="pill-row"><span class="pill pill-dim">java-se</span> <span class="pill pill-active">java-ee<span class="pill-conf pill-conf-low">low</span></span> <span class="pill pill-dim">spring-boot</span> <span class="pill pill-dim">android</span> <span class="pill pill-dim">graalvm</span> <span class="pill pill-dim">kotlin-multiplatform</span></div></div>
+        </section>
+
+        <section class="dim-card" style="--dim-color: #7c3aed; --dim-bg: #f5f3ff;">
+            <div class="dim-header">
+                <span class="dim-icon">&#9635;</span>
+                <h3 class="dim-title">Architecture / Purpose</h3>
+                <span class="dim-count">0<span class="dim-total">/15</span></span>
+            </div>
+            <div class="dim-body"><div class="pill-row"><span class="pill pill-dim">web-app</span> <span class="pill pill-dim">web-api</span> <span class="pill pill-dim">batch</span> <span class="pill pill-dim">messaging</span> <span class="pill pill-dim">integration</span> <span class="pill pill-dim">workflow</span> <span class="pill pill-dim">microservice</span> <span class="pill pill-dim">desktop</span> <span class="pill pill-dim">cli</span> <span class="pill pill-dim">library</span> <span class="pill pill-dim">plugin</span> <span class="pill pill-dim">scheduler</span> <span class="pill pill-dim">streaming</span> <span class="pill pill-dim">gateway</span> <span class="pill pill-dim">monolith</span></div></div>
+        </section>
+
+        <section class="dim-card" style="--dim-color: #0891b2; --dim-bg: #ecfeff;">
+            <div class="dim-header">
+                <span class="dim-icon">&#9672;</span>
+                <h3 class="dim-title">Java Version</h3>
+                <span class="dim-count">1<span class="dim-total">/6</span></span>
+            </div>
+            <div class="dim-body"><div class="pill-row"><span class="pill pill-active">java-8<span class="pill-version">1.8</span><span class="pill-conf pill-conf-high">high</span></span> <span class="pill pill-dim">java-11</span> <span class="pill pill-dim">java-17</span> <span class="pill pill-dim">java-21</span> <span class="pill pill-dim">java-22</span> <span class="pill pill-dim">java-23</span></div></div>
+        </section>
+
+        <section class="dim-card" style="--dim-color: #e25b45; --dim-bg: #fff5f4;">
+            <div class="dim-header">
+                <span class="dim-icon">&#9874;</span>
+                <h3 class="dim-title">Build System</h3>
+                <span class="dim-count">1<span class="dim-total">/3</span></span>
+            </div>
+            <div class="dim-body"><div class="pill-row"><span class="pill pill-active">maven<span class="pill-conf pill-conf-low">low</span></span> <span class="pill pill-dim">gradle</span> <span class="pill pill-dim">ant</span></div></div>
+        </section>
+
+        <section class="dim-card" style="--dim-color: #2bb5a0; --dim-bg: #eefbf8;">
+            <div class="dim-header">
+                <span class="dim-icon">&#9830;</span>
+                <h3 class="dim-title">Framework / Toolkit</h3>
+                <span class="dim-count">7<span class="dim-total">/69</span></span>
+            </div>
+            <div class="dim-body">
+                <div class="subcategory">
+                    <h4 class="subcat-label">Web &amp; API</h4>
+                    <div class="pill-row"><span class="pill pill-dim">spring-mvc</span> <span class="pill pill-dim">spring-webflux</span> <span class="pill pill-dim">jax-rs</span> <span class="pill pill-dim">jsf</span> <span class="pill pill-dim">thymeleaf</span> <span class="pill pill-dim">vaadin</span> <span class="pill pill-dim">micronaut</span> <span class="pill pill-dim">quarkus</span> <span class="pill pill-dim">vert-x</span> <span class="pill pill-dim">dropwizard</span> <span class="pill pill-dim">jakarta-servlet</span> <span class="pill pill-dim">grpc-java</span> <span class="pill pill-dim">graphql-java</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Data &amp; Persistence</h4>
+                    <div class="pill-row"><span class="pill pill-dim">jpa</span> <span class="pill pill-dim">hibernate</span> <span class="pill pill-dim">spring-data</span> <span class="pill pill-dim">mybatis</span> <span class="pill pill-dim">jdbc</span> <span class="pill pill-dim">jooq</span> <span class="pill pill-dim">flyway</span> <span class="pill pill-dim">liquibase</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Messaging &amp; Streaming</h4>
+                    <div class="pill-row"><span class="pill pill-dim">jms</span> <span class="pill pill-dim">kafka</span> <span class="pill pill-dim">rabbitmq</span> <span class="pill pill-dim">activemq</span> <span class="pill pill-dim">spring-cloud-stream</span> <span class="pill pill-dim">kafka-streams</span> <span class="pill pill-dim">apache-flink</span> <span class="pill pill-dim">apache-spark</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Batch &amp; Scheduling</h4>
+                    <div class="pill-row"><span class="pill pill-dim">spring-batch</span> <span class="pill pill-dim">jakarta-batch</span> <span class="pill pill-dim">quartz</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Integration &amp; Workflow</h4>
+                    <div class="pill-row"><span class="pill pill-dim">apache-camel</span> <span class="pill pill-dim">spring-integration</span> <span class="pill pill-dim">camunda</span> <span class="pill pill-dim">jbpm</span> <span class="pill pill-dim">temporal</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Security</h4>
+                    <div class="pill-row"><span class="pill pill-dim">spring-security</span> <span class="pill pill-dim">keycloak</span> <span class="pill pill-active">oauth2<span class="pill-conf pill-conf-low">low</span></span> <span class="pill pill-dim">jwt</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Cloud &amp; Infrastructure</h4>
+                    <div class="pill-row"><span class="pill pill-dim">spring-cloud</span> <span class="pill pill-active">kubernetes<span class="pill-conf pill-conf-low">low</span></span> <span class="pill pill-active">docker<span class="pill-conf pill-conf-low">low</span></span> <span class="pill pill-dim">eureka</span> <span class="pill pill-dim">consul</span> <span class="pill pill-dim">istio</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Resilience &amp; Fault Tolerance</h4>
+                    <div class="pill-row"><span class="pill pill-dim">resilience4j</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Observability</h4>
+                    <div class="pill-row"><span class="pill pill-dim">micrometer</span> <span class="pill pill-dim">opentelemetry</span> <span class="pill pill-dim">zipkin</span> <span class="pill pill-dim">jaeger</span> <span class="pill pill-active">slf4j<span class="pill-conf pill-conf-low">low</span></span> <span class="pill pill-active">logback<span class="pill-conf pill-conf-medium">medium</span></span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Testing</h4>
+                    <div class="pill-row"><span class="pill pill-dim">junit-4</span> <span class="pill pill-active">junit-5<span class="pill-conf pill-conf-low">low</span></span> <span class="pill pill-dim">testng</span> <span class="pill pill-dim">mockito</span> <span class="pill pill-dim">spock</span> <span class="pill pill-dim">testcontainers</span> <span class="pill pill-dim">arquillian</span> <span class="pill pill-dim">cucumber</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Desktop &amp; Mobile</h4>
+                    <div class="pill-row"><span class="pill pill-dim">javafx</span> <span class="pill pill-dim">swing</span> <span class="pill pill-dim">android-sdk</span> <span class="pill pill-dim">jetpack-compose</span></div>
+                </div>
+                <div class="subcategory">
+                    <h4 class="subcat-label">Utility Libraries</h4>
+                    <div class="pill-row"><span class="pill pill-dim">lombok</span> <span class="pill pill-dim">guava</span> <span class="pill pill-active">apache-commons<span class="pill-conf pill-conf-low">low</span></span></div>
+                </div></div>
+        </section>
+
+    <!-- Patterns -->
+    
+        <section class="patterns-section">
+            <h3>Detected Patterns</h3>
+            <table class="pat-table">
+                <thead><tr><th>Pattern</th><th>Count</th></tr></thead>
+                <tbody>
+            <tr>
+                <td class="pat-name">dependency_injection</td>
+                <td class="pat-count">0</td>
+            </tr></tbody>
+            </table>
+        </section>
+
+    <!-- Complexity -->
+    
+    <section class="dim-card" style="--dim-color: #e8590c; --dim-bg: #fff7ed;">
+        <div class="dim-header">
+            <span class="dim-icon">&#9636;</span>
+            <h3 class="dim-title">Complexity</h3>
+            <span class="dim-count">tree-sitter</span>
+        </div>
+        <div class="dim-body"><div class="metric-grid"><div class="metric"><span class="metric-label">Build System</span><span class="metric-value">Maven</span></div><div class="metric"><span class="metric-label">Multi-Module</span><span class="metric-value">Yes</span></div><div class="metric"><span class="metric-label">Module Count</span><span class="metric-value">4</span></div><div class="metric"><span class="metric-label">Java Files</span><span class="metric-value">166</span></div><div class="metric"><span class="metric-label">Total Lines</span><span class="metric-value">16408</span></div><div class="metric"><span class="metric-label">Classes</span><span class="metric-value">171</span></div><div class="metric"><span class="metric-label">Methods</span><span class="metric-value">1464</span></div><div class="metric"><span class="metric-label">Fields</span><span class="metric-value">550</span></div><div class="metric"><span class="metric-label">Total Cyclomatic Complexity</span><span class="metric-value">2532</span></div><div class="metric"><span class="metric-label">Avg Cyclomatic Complexity</span><span class="metric-value">1.73</span></div><div class="metric"><span class="metric-label">Max Cyclomatic Complexity</span><span class="metric-value">62</span></div><div class="metric"><span class="metric-label">Avg Methods / Class</span><span class="metric-value">8.56</span></div><div class="metric"><span class="metric-label">Avg Fields / Class</span><span class="metric-value">3.22</span></div></div><div class="module-list"><h4 class="subcat-label">Modules</h4><div class="pill-row"><span class="pill pill-dim">core</span> <span class="pill pill-dim">cli</span> <span class="pill pill-dim">maven</span> <span class="pill pill-dim">maven-example</span></div></div></div>
+    </section>
+
+    <footer class="footer">
+        Generated by Java Repository Analyzer
+    </footer>
+</div>
+</body>
+</html>

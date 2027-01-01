@@ -4,10 +4,5 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [0.0.1] - 2019-02-15
-
 ### Added
-- Added a changelog
-
-[unreleased]: https://github.com/ibm/repo-template/compare/v0.0.1...HEAD
-[0.0.1]: https://github.com/ibm/repo-template/releases/tag/v0.0.1
+- Initial public release: dataset pipeline (`data_collection/`, `java_analysis/`, `huggingface_release/`, `generation/`, `eval/`, `visualization/`), the `instances_all.jsonl` task pool (839 instances) and `instances_2026_test_v1.jsonl` held-out test set (180 instances), and the public webpage/leaderboard (`docs/`).

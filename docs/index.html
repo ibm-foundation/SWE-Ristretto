@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWE-ristretto</title>
+<meta name="description" content="SWE-ristretto: a benchmark of real-world enterprise Java software engineering tasks for coding agents.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script>
+  // Apply a saved theme choice before first paint so the page never flashes.
+  try {
+    var savedTheme = localStorage.getItem('swe-ristretto:theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+  } catch (e) {}
+</script>
+<style>
+/* =====================================================================
+   SWE-ristretto landing page
+   ===================================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f5f9;
+  --surface-3: #ebe8f1;
+  --raised: #ffffff;
+  --rule: #e6e3ec;
+  --rule-strong: #cfc9d9;
+  --ink: #1b1722;
+  --ink-2: #45404f;
+  --muted: #6c6679;
+  --accent: #9b68da;          /* the logo's purple */
+  --accent-strong: #7b4cc4;
+  --accent-ink: #6a3db3;
+  --accent-wash: #f3edfc;
+  --on-accent: #ffffff;
+  --font: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --header-h: 56px;
+  --logo: url("data:image/png;base64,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");
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111015; --surface: #18161d; --surface-2: #1f1d26; --surface-3: #2a2731; --raised: #2a2731;
+    --rule: #2e2b36; --rule-strong: #45404f;
+    --ink: #f2f0f6; --ink-2: #d3cfdc; --muted: #9f99ab;
+    --accent: #b08cf0; --accent-strong: #c3a6f5; --accent-ink: #cdb6f8; --accent-wash: #272040; --on-accent: #1a1426;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111015; --surface: #18161d; --surface-2: #1f1d26; --surface-3: #2a2731; --raised: #2a2731;
+  --rule: #2e2b36; --rule-strong: #45404f;
+  --ink: #f2f0f6; --ink-2: #d3cfdc; --muted: #9f99ab;
+  --accent: #b08cf0; --accent-strong: #c3a6f5; --accent-ink: #cdb6f8; --accent-wash: #272040; --on-accent: #1a1426;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 28px; }
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  padding: 8px 12px; border-radius: var(--r-sm);
+  background: var(--ink); color: var(--bg); text-decoration: none;
+}
+.skip:focus { top: 10px; }
+.logo { display: inline-block; flex: none; aspect-ratio: 235 / 276; background: var(--logo) center / contain no-repeat; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--header-h);
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.3) blur(12px);
+  backdrop-filter: saturate(1.3) blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.site-header .bar { display: flex; align-items: center; gap: 20px; height: 100%; }
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  color: var(--ink); text-decoration: none;
+  font-size: 20px; font-weight: 760; font-stretch: 72%; line-height: 1; letter-spacing: -.01em;
+}
+.brand .logo { height: 30px; margin-top: -3px; }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.nav a {
+  padding: 7px 11px; border-radius: var(--r-sm);
+  color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 520;
+}
+.nav a:hover { color: var(--ink); background: var(--surface-2); }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border: 1px solid var(--rule); border-radius: var(--r-sm);
+  background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+.icon-btn svg { width: 17px; height: 17px; }
+.i-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .i-sun { display: block; }
+  :root:not([data-theme="light"]) .i-moon { display: none; }
+}
+:root[data-theme="dark"] .i-sun { display: block; }
+:root[data-theme="dark"] .i-moon { display: none; }
+
+/* ---------- Hero ---------- */
+main { flex: 1; }
+.hero { padding-block: 64px 48px; }
+.lockup { --wm: clamp(40px, calc((100vw - 60px) / 5.6), 148px); display: flex; align-items: flex-end; gap: clamp(12px, 1.8vw, 24px); }
+.lockup .logo { height: calc(var(--wm) * .95); margin-bottom: calc(var(--wm) * .07); }
+.wordmark {
+  margin: 0; white-space: nowrap;
+  font-size: var(--wm);
+  font-weight: 800; font-stretch: 62%;
+  line-height: .84; letter-spacing: -.012em;
+  color: var(--ink);
+}
+.lede { margin: 28px 0 0; max-width: 60ch; font-size: 18px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+
+/* ---------- Link cards ---------- */
+.links { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 920px; }
+.link-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 20px; border: 1px solid var(--rule); border-radius: var(--r-md);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color .12s ease, background-color .12s ease;
+}
+.link-card:hover { border-color: var(--accent); background: var(--accent-wash); }
+.link-card .icon {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border-radius: var(--r-sm); background: var(--surface-2); color: var(--accent-ink);
+}
+.link-card .icon svg { width: 20px; height: 20px; }
+.link-card .label { font-size: 16px; font-weight: 650; }
+.link-card .desc { display: block; margin-top: 2px; font-size: 13px; font-weight: 450; color: var(--muted); }
+
+/* ---------- Section shell ---------- */
+.section { padding-block: 64px; border-top: 1px solid var(--rule); }
+.section h2 { margin: 0 0 8px; font-size: 30px; font-weight: 760; font-stretch: 70%; letter-spacing: -.01em; }
+.section .section-lede { margin: 0 0 32px; max-width: 70ch; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+
+/* ---------- About: stats grid ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 0 0 40px; max-width: 980px; }
+.stat-card { padding: 18px 20px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); }
+.stat-card dt { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.stat-card dd {
+  margin: 0; font-size: 30px; line-height: 1.1;
+  font-weight: 760; font-stretch: 66%; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-card dd small { display: block; margin-top: 4px; font-size: 13px; font-weight: 480; color: var(--muted); }
+
+/* ---------- About: sub-sections ---------- */
+.sub-h { margin: 48px 0 14px; font-size: 19px; font-weight: 700; font-stretch: 72%; letter-spacing: -.005em; }
+.sub-h:first-of-type { margin-top: 0; }
+
+/* Pipeline diagram */
+.pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1080px; margin: 0 0 12px; }
+.pipeline-step {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 16px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface);
+}
+.pipeline-step .step-head { display: flex; align-items: center; gap: 10px; }
+.pipeline-step .step-num {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none;
+  border-radius: 50%; background: var(--accent); color: var(--on-accent);
+  font-size: 13px; font-weight: 700;
+}
+.pipeline-step .step-title { font-size: 14.5px; font-weight: 700; }
+.pipeline-step ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.pipeline-step .step-out {
+  margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--rule);
+  font-size: 12.5px; color: var(--accent-ink); font-weight: 600;
+}
+.pipeline-arrow { display: none; }
+@media (min-width: 720px) {
+  .pipeline { grid-template-columns: repeat(4, 1fr) 0; align-items: stretch; }
+}
+@media (max-width: 719px) {
+  .pipeline { grid-template-columns: 1fr; }
+}
+
+/* Framework example cards */
+.fw-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 1080px; }
+.fw-card { padding: 18px 20px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); }
+.fw-card .fw-repo { font-size: 15px; font-weight: 700; font-family: var(--mono, monospace); }
+.fw-card .fw-meta { margin: 2px 0 12px; font-size: 12.5px; color: var(--muted); }
+.fw-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.fw-tag {
+  display: inline-block; padding: 3px 9px; border-radius: 999px;
+  background: var(--surface-2); color: var(--ink-2);
+  font-size: 12px; font-weight: 550;
+}
+
+/* News list */
+.news { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.news li { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 4px 20px; padding: 13px 0; border-top: 1px solid var(--rule); }
+.news li:last-child { border-bottom: 1px solid var(--rule); }
+.news time { padding-top: 1px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.news p { margin: 0; max-width: 60ch; }
+@media (max-width: 560px) {
+  .news li { grid-template-columns: 1fr; }
+}
+
+/* Citation */
+.citation-block {
+  max-width: 760px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: var(--r-md);
+  background: var(--surface-2); font-family: var(--mono, monospace); font-size: 13px; line-height: 1.7;
+  white-space: pre-wrap; word-break: break-word; color: var(--ink-2);
+}
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: 80px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 22px 40px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; font-weight: 740; font-stretch: 72%; }
+.foot-brand .logo { height: 22px; margin-top: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span>SWE-ristretto</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="https://github.com/ibm-foundation/SWE-Ristretto">GitHub</a>
+      <a href="https://huggingface.co/datasets/ibm-research/SWE-Ristretto">HuggingFace</a>
+      <a href="comparison.html">Comparison</a>
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.4A6.9 6.9 0 0 1 7.6 3.5a6.9 6.9 0 1 0 8.9 8.9Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v1.9M10 16.3v1.9M1.8 10h1.9M16.3 10h1.9M4.2 4.2l1.35 1.35M14.45 14.45l1.35 1.35M4.2 15.8l1.35-1.35M14.45 5.55l1.35-1.35"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="lockup">
+      <span class="logo" aria-hidden="true"></span>
+      <h1 class="wordmark">SWE-ristretto</h1>
+    </div>
+    <p class="lede">A short, concentrated set of real-world Enterprise Java software engineering tasks for coding agents.</p>
+
+    <ul class="links">
+      <li>
+        <a class="link-card" href="leaderboard.html">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V9M10 16V4M16 16v-6"/></svg>
+          </span>
+          <span><span class="label">Leaderboard</span><span class="desc">Resolve rate, cost, tokens and turns per configuration</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" href="https://github.com/ibm-foundation/SWE-Ristretto">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor" stroke="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.455-1.157-1.11-1.465-1.11-1.465-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.087.636-1.337-2.221-.253-4.556-1.111-4.556-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 10 4.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.163 20 14.418 20 10c0-5.523-4.477-10-10-10Z"/></svg>
+          </span>
+          <span><span class="label">GitHub</span><span class="desc">Source code and issue tracker</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" href="https://huggingface.co/datasets/ibm-research/SWE-Ristretto">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7 8.5c.3-1 .9-1.5 1.5-1.5M13 8.5c-.3-1-.9-1.5-1.5-1.5M6.5 11.5s1 2 3.5 2 3.5-2 3.5-2"/></svg>
+          </span>
+          <span><span class="label">HuggingFace</span><span class="desc">Dataset card and download</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="link-card" href="comparison.html">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v12h12M7 13l2.5-3L12 12l3.5-5"/></svg>
+          </span>
+          <span><span class="label">Comparison</span><span class="desc">How SWE-ristretto stacks up against other Java SWE benchmarks</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p class="section-lede">SWE-ristretto is a benchmark of real-world, reproducible software-engineering tasks mined from permissively-licensed <strong>Enterprise Java</strong> repositories, built for per-method evaluation of coding agents.</p>
+    <p class="section-lede" style="margin-bottom:20px">The full pool below spans PRs merged in 2024&#8211;2026. The held-out <strong>test set (v1)</strong> used for leaderboard evaluation is restricted to the <strong>180 instances merged in 2026</strong> only &#8212; 2024/2025 instances are kept out of the test set and used only as the broader task pool.</p>
+
+    <dl class="stat-grid">
+      <div class="stat-card"><dt>Tasks (full pool)</dt><dd>839</dd></div>
+      <div class="stat-card"><dt>Test set (v1)</dt><dd>180<small>2026 instances only</small></dd></div>
+      <div class="stat-card"><dt>Repositories</dt><dd>90</dd></div>
+      <div class="stat-card"><dt>Issue/PR timeline</dt><dd>2024&#8211;2026</dd></div>
+      <div class="stat-card"><dt>FAIL_TO_PASS tests</dt><dd>7,339<small>8.75 avg / task</small></dd></div>
+      <div class="stat-card"><dt>PASS_TO_PASS tests</dt><dd>31,477<small>37.5 avg / task</small></dd></div>
+      <div class="stat-card"><dt>Java versions</dt><dd>8&#183;11&#183;17&#183;21<small>verified per task via JDK sweep</small></dd></div>
+      <div class="stat-card"><dt>Median patch size</dt><dd>2 files<small>41 lines, source-only</small></dd></div>
+      <div class="stat-card"><dt>Permissive Licences</dt><dd>4<small>Apache-2.0, MIT, BSD-2/3</small></dd></div>
+    </dl>
+
+    <h3 class="sub-h">How the dataset is built</h3>
+    <p class="section-lede" style="margin-bottom:20px">Every task is validated end to end in a throwaway container: the gold patch must take at least one test from FAIL to PASS while every PASS_TO_PASS test stays green, swept across JDK&nbsp;8/11/17/21 to record the one that actually builds.</p>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="step-head"><span class="step-num">1</span><span class="step-title">Repo selection</span></div>
+        <ul>
+          <li>&#8805;100 stars, &#8805;75% Java</li>
+          <li>Permissive license</li>
+          <li>Maven/Gradle build file</li>
+          <li>Active in 2026</li>
+        </ul>
+        <div class="step-out">&#8594; Repo list (213)</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-head"><span class="step-num">2</span><span class="step-title">PR mining</span></div>
+        <ul>
+          <li>Merged PRs, 2024/25/26</li>
+          <li>Touch source AND test</li>
+          <li>&#8805;1 linked issue, non-bot author</li>
+          <li>1&#8211;15 files changed</li>
+        </ul>
+        <div class="step-out">&#8594; Candidate JSONL (1,272 PRs)</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-head"><span class="step-num">3</span><span class="step-title">Containerized validation</span></div>
+        <ul>
+          <li>JDK {8,11,17,21} sweep</li>
+          <li>Apply test patch + gold patch</li>
+          <li>Parse JUnit XML, verify build</li>
+          <li>Per-method FAIL&#8594;PASS / PASS&#8594;PASS</li>
+        </ul>
+        <div class="step-out">&#8594; Validated JSONL (839 PRs)</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-head"><span class="step-num">4</span><span class="step-title">Metadata enrichment</span></div>
+        <ul>
+          <li>Linked issues, GitHub labels</li>
+          <li>Source-only patch counts</li>
+          <li>Multi-LLM task-category vote</li>
+          <li>GHCR image link</li>
+        </ul>
+        <div class="step-out">&#8594; HF dataset /SWE-Ristretto</div>
+      </div>
+    </div>
+
+    <h3 class="sub-h">Enterprise Java, by example</h3>
+    <p class="section-lede" style="margin-bottom:20px">Task repos are selected to cover the frameworks and patterns that show up in real enterprise codebases &#8212; dependency injection, persistence, messaging, security &#8212; not just algorithmic libraries. A few of the 90 repos in the set:</p>
+    <div class="fw-examples">
+      <div class="fw-card">
+        <div class="fw-repo">spring-projects/spring-boot</div>
+        <div class="fw-meta">4 tasks &#183; the reference enterprise Java stack</div>
+        <div class="fw-tags">
+          <span class="fw-tag">spring-mvc</span><span class="fw-tag">spring-webflux</span><span class="fw-tag">spring-security</span>
+          <span class="fw-tag">spring-data</span><span class="fw-tag">hibernate / jpa</span><span class="fw-tag">kafka</span>
+          <span class="fw-tag">oauth2 / jwt</span><span class="fw-tag">kubernetes</span><span class="fw-tag">micrometer</span>
+        </div>
+      </div>
+      <div class="fw-card">
+        <div class="fw-repo">hibernate/hibernate-orm</div>
+        <div class="fw-meta">4 tasks &#183; persistence layer</div>
+        <div class="fw-tags">
+          <span class="fw-tag">jpa</span><span class="fw-tag">hibernate</span><span class="fw-tag">jdbc</span>
+          <span class="fw-tag">quarkus</span><span class="fw-tag">micrometer</span><span class="fw-tag">junit-5</span>
+        </div>
+      </div>
+      <div class="fw-card">
+        <div class="fw-repo">dropwizard/dropwizard</div>
+        <div class="fw-meta">8 tasks &#183; microservice framework</div>
+        <div class="fw-tags">
+          <span class="fw-tag">jax-rs</span><span class="fw-tag">jakarta-servlet</span><span class="fw-tag">jpa / hibernate</span>
+          <span class="fw-tag">liquibase</span><span class="fw-tag">slf4j / logback</span><span class="fw-tag">testcontainers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="news" aria-labelledby="news-title">
+    <h2 id="news-title">News</h2>
+    <ol class="news">
+      <li>
+        <time datetime="2026-12-31">Dec 31, 2026</time>
+        <p>First release of SWE-ristretto.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="citation" aria-labelledby="citation-title">
+    <h2 id="citation-title">Citation</h2>
+    <div class="citation-block">SWE-Ristretto: An Enterprise-Java Benchmark for Reproducible, Per-Method Evaluation of Software-Engineering Agents
+IBM Software Innovation Lab, 2026</div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="foot-brand"><span class="logo" aria-hidden="true"></span><span>SWE-ristretto</span></span>
+    <span>See the <a href="leaderboard.html">leaderboard</a> for results and methodology.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const THEME_KEY = 'swe-ristretto:theme';
+  const $ = sel => document.querySelector(sel);
+
+  function initTheme() {
+    const btn = $('#theme-toggle');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const current = () => document.documentElement.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light');
+    const sync = () => {
+      const label = current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    };
+    btn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* storage unavailable */ }
+      sync();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+    sync();
+  }
+
+  initTheme();
+})();
+</script>
+</body>
+</html>

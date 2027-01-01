@@ -1,0 +1,2193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWE-ristretto leaderboard</title>
+<meta name="description" content="SWE-ristretto leaderboard: resolve rate, cost, output tokens and turns per task for coding-agent configurations.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<script>
+  // Apply a saved theme choice before first paint so the page never flashes.
+  try {
+    var savedTheme = localStorage.getItem('swe-ristretto:theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.setAttribute('data-theme', savedTheme);
+  } catch (e) {}
+</script>
+<style>
+/* =====================================================================
+   SWE-ristretto leaderboard
+   Reads swe-ristretto-eval.json from the same folder as this page.
+   ===================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f5f9;
+  --surface-3: #ebe8f1;
+  --raised: #ffffff;
+  --rule: #e6e3ec;
+  --rule-strong: #cfc9d9;
+  --grid: #eeecf2;
+  --ink: #1b1722;
+  --ink-2: #45404f;
+  --muted: #6c6679;
+  --accent: #9b68da;          /* the logo's purple */
+  --accent-strong: #7b4cc4;
+  --accent-ink: #6a3db3;
+  --accent-wash: #f3edfc;
+  --on-accent: #ffffff;
+  /* Harness colours, kept clear of the accent purple */
+  --c0: #1d7f78; --c1: #2f6db5; --c2: #c0413b; --c3: #5f7f1f;
+  --c4: #b07a0a; --c5: #55687c; --c6: #8a5a33; --c7: #0f86a6;
+  /* Fixed per-family brand colours */
+  --clr-claude: #FF7F50; --clr-gemini: #2f6db5; --clr-deepseek: #7b4cc4;
+  --clr-glm: #1b1722; --clr-kimi: #2f8f4e; --clr-minimax: #FF0000; --clr-gpt: #00CED1;
+  --font: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --header-h: 56px;
+  --logo: url("data:image/png;base64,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");
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111015; --surface: #18161d; --surface-2: #1f1d26; --surface-3: #2a2731; --raised: #2a2731;
+    --rule: #2e2b36; --rule-strong: #45404f; --grid: #25222c;
+    --ink: #f2f0f6; --ink-2: #d3cfdc; --muted: #9f99ab;
+    --accent: #b08cf0; --accent-strong: #c3a6f5; --accent-ink: #cdb6f8; --accent-wash: #272040; --on-accent: #1a1426;
+    --c0: #4fbab0; --c1: #6fa7ee; --c2: #f0857c; --c3: #a6c45b;
+    --c4: #e3b44c; --c5: #9fb2c6; --c6: #d3a37b; --c7: #5ec7e0;
+    --clr-claude: #FF7F50; --clr-gemini: #6fa7ee; --clr-deepseek: #b08cf0;
+    --clr-glm: #f2f0f6; --clr-kimi: #5bbf7c; --clr-minimax: #FF0000; --clr-gpt: #00CED1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111015; --surface: #18161d; --surface-2: #1f1d26; --surface-3: #2a2731; --raised: #2a2731;
+  --rule: #2e2b36; --rule-strong: #45404f; --grid: #25222c;
+  --ink: #f2f0f6; --ink-2: #d3cfdc; --muted: #9f99ab;
+  --accent: #b08cf0; --accent-strong: #c3a6f5; --accent-ink: #cdb6f8; --accent-wash: #272040; --on-accent: #1a1426;
+  --c0: #4fbab0; --c1: #6fa7ee; --c2: #f0857c; --c3: #a6c45b;
+  --c4: #e3b44c; --c5: #9fb2c6; --c6: #d3a37b; --c7: #5ec7e0;
+  --clr-claude: #FF7F50; --clr-gemini: #6fa7ee; --clr-deepseek: #b08cf0;
+  --clr-glm: #f2f0f6; --clr-kimi: #5bbf7c; --clr-minimax: #FF0000; --clr-gpt: #00CED1;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 28px; }
+code {
+  font-family: var(--mono); font-size: .86em;
+  background: var(--surface-2); border: 1px solid var(--rule); border-radius: 4px;
+  padding: .08em .38em; white-space: nowrap;
+}
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  padding: 8px 12px; border-radius: var(--r-sm);
+  background: var(--ink); color: var(--bg); text-decoration: none;
+}
+.skip:focus { top: 10px; }
+.logo { display: inline-block; flex: none; aspect-ratio: 235 / 276; background: var(--logo) center / contain no-repeat; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--header-h);
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.3) blur(12px);
+  backdrop-filter: saturate(1.3) blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.site-header .bar { display: flex; align-items: center; gap: 20px; height: 100%; }
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  color: var(--ink); text-decoration: none;
+  font-size: 20px; font-weight: 760; font-stretch: 72%; line-height: 1; letter-spacing: -.01em;
+}
+.brand .logo { height: 30px; margin-top: -3px; }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.nav a {
+  padding: 7px 11px; border-radius: var(--r-sm);
+  color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 520;
+}
+.nav a:hover { color: var(--ink); background: var(--surface-2); }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border: 1px solid var(--rule); border-radius: var(--r-sm);
+  background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+.icon-btn svg { width: 17px; height: 17px; }
+.i-sun { display: none; }
+
+/* Theme-dependent visibility (system dark, or forced dark) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .i-sun { display: block; }
+  :root:not([data-theme="light"]) .i-moon { display: none; }
+  :root:not([data-theme="light"]) .mi.chip { background: #ffffff; padding: 2px; }
+  :root:not([data-theme="light"]) .mi.has-dark .mi-light { display: none; }
+  :root:not([data-theme="light"]) .mi.has-dark .mi-dark { display: block; }
+}
+:root[data-theme="dark"] .i-sun { display: block; }
+:root[data-theme="dark"] .i-moon { display: none; }
+:root[data-theme="dark"] .mi.chip { background: #ffffff; padding: 2px; }
+:root[data-theme="dark"] .mi.has-dark .mi-light { display: none; }
+:root[data-theme="dark"] .mi.has-dark .mi-dark { display: block; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: 56px 4px; }
+/* Wordmark and logo scale together so the lockup always fits on one line */
+.lockup { --wm: clamp(40px, calc((100vw - 60px) / 5.6), 148px); display: flex; align-items: flex-end; gap: clamp(12px, 1.8vw, 24px); }
+.lockup .logo { height: calc(var(--wm) * .95); margin-bottom: calc(var(--wm) * .07); }
+.wordmark {
+  margin: 0; white-space: nowrap;
+  font-size: var(--wm);
+  font-weight: 800; font-stretch: 62%;
+  line-height: .84; letter-spacing: -.012em;
+  color: var(--ink);
+}
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end; gap: 28px 56px; margin-top: 28px;
+}
+.lede { margin: 0; max-width: 54ch; font-size: 18px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.stats { display: flex; gap: 34px; margin: 0; }
+.stats > div { display: flex; flex-direction: column; gap: 4px; }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd {
+  margin: 0; font-size: 38px; line-height: 1;
+  font-weight: 720; font-stretch: 68%; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 38px; padding: 0 16px;
+  border: 1px solid var(--rule-strong); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink);
+  font-size: 14px; font-weight: 560; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.btn:hover { background: var(--surface-2); }
+.btn svg { width: 15px; height: 15px; flex: none; }
+.btn-solid { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn-solid:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.link-btn {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--accent-ink); font-weight: 560;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+
+/* ---------- Sections ---------- */
+.section { padding-top: 64px; }
+.section h2 {
+  margin: 0; font-size: 36px; line-height: 1;
+  font-weight: 760; font-stretch: 66%; letter-spacing: -.005em;
+}
+.summary { margin: 10px 0 0; max-width: 76ch; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-md); }
+
+/* ---------- Time window ---------- */
+.window-panel { margin-top: 22px; padding: 16px 18px 14px; }
+.window-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+.window-head h3 { margin: 0; font-size: 15px; font-weight: 650; }
+.window-range { margin: 0; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.range { --thumb: 18px; position: relative; margin-top: 12px; }
+.hist { display: flex; align-items: flex-end; gap: 2px; height: 40px; margin: 0 calc(var(--thumb) / 2); cursor: pointer; }
+.hist i { flex: 1 1 0; min-width: 1px; border-radius: 2px 2px 0 0; background: var(--rule-strong); transition: background-color .12s ease; }
+.hist i.in { background: var(--accent); }
+.slider { position: relative; height: 24px; cursor: pointer; }
+.rail {
+  position: absolute; left: calc(var(--thumb) / 2); right: calc(var(--thumb) / 2); top: 50%;
+  height: 4px; margin-top: -2px; border-radius: 2px; background: var(--surface-3);
+}
+.fill { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
+.slider input {
+  position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: 100%; margin: 0;
+  background: none; -webkit-appearance: none; appearance: none; pointer-events: none; outline: none;
+}
+.slider input::-webkit-slider-runnable-track { height: 100%; background: none; border: 0; }
+.slider input::-moz-range-track { height: 100%; background: none; border: 0; }
+.slider input::-webkit-slider-thumb {
+  -webkit-appearance: none; pointer-events: auto; cursor: grab;
+  width: var(--thumb); height: var(--thumb); margin-top: 3px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--accent-strong);
+  box-shadow: 0 1px 3px rgb(25 12 45 / .28);
+}
+.slider input::-moz-range-thumb {
+  pointer-events: auto; cursor: grab; box-sizing: border-box;
+  width: var(--thumb); height: var(--thumb); border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--accent-strong);
+  box-shadow: 0 1px 3px rgb(25 12 45 / .28);
+}
+.slider input:active::-webkit-slider-thumb { cursor: grabbing; }
+.slider input:active::-moz-range-thumb { cursor: grabbing; }
+.slider input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slider input:focus-visible::-moz-range-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+.range-axis { position: relative; height: 18px; margin: 2px calc(var(--thumb) / 2) 0; }
+.range-axis span {
+  position: absolute; top: 0; transform: translateX(-50%);
+  font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.window-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
+.window-foot p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- Toolbar ---------- */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 14px; }
+.search { position: relative; display: flex; align-items: center; flex: 0 1 220px; min-width: 180px; }
+.search svg { position: absolute; left: 11px; width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
+.search input {
+  width: 100%; height: 36px; padding: 0 34px;
+  border: 1px solid var(--rule-strong); border-radius: var(--r-sm);
+  background: var(--surface); font-size: 14px; outline-offset: 0;
+}
+.search input::placeholder { color: var(--muted); }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.search kbd {
+  position: absolute; right: 8px; display: grid; place-items: center;
+  min-width: 20px; height: 20px; padding: 0 5px;
+  border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--surface-2);
+  color: var(--muted); font: 500 11.5px/1 var(--font); pointer-events: none;
+}
+.search input:not(:placeholder-shown) + kbd { display: none; }
+@media (hover: none) { .search kbd { display: none; } }
+
+.seg {
+  display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px;
+  background: var(--surface-2); border: 1px solid var(--rule); border-radius: 6px;
+}
+.seg button {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 28px; padding: 0 10px; border: 0; border-radius: 4px;
+  background: transparent; color: var(--muted);
+  font-size: 13px; font-weight: 560; white-space: nowrap; cursor: pointer;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 0 0 1px var(--rule-strong); }
+.seg-sm button { height: 26px; font-size: 12.5px; }
+
+.select { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 520; }
+.select select {
+  height: 36px; padding: 0 30px 0 11px;
+  border: 1px solid var(--rule-strong); border-radius: var(--r-sm);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a8396' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px;
+  color: var(--ink); font-size: 13.5px; font-weight: 560;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+}
+.push { margin-left: auto; }
+.sort-select { display: none; }
+.table-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 16px; min-height: 36px; margin: 0 0 10px;
+}
+.count {
+  display: inline-flex; align-items: center; gap: 14px; margin: 0;
+  color: var(--ink-2); font-size: 13.5px; font-weight: 560; font-variant-numeric: tabular-nums;
+}
+.rank-note { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* ---------- Chart ---------- */
+.chart-panel { margin: 0 0 18px; padding: 16px 18px 14px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.panel-head figcaption { font-size: 15px; font-weight: 650; }
+.chart { position: relative; margin-top: 10px; }
+.plot { min-height: 280px; }
+.plot svg { display: block; overflow: visible; font-family: var(--font); }
+.plot .grid line { stroke: var(--grid); shape-rendering: crispEdges; }
+.plot .grid line.base { stroke: var(--rule-strong); }
+.plot .tick { fill: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.plot .axis-title { fill: var(--muted); font-size: 12px; font-weight: 560; }
+.plot .better { color: var(--muted); }
+.plot .better path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.plot .better text { fill: currentColor; font-size: 12px; font-weight: 560; }
+.plot .effort-line { fill: none; stroke-opacity: .55; stroke-width: 1.4; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.plot .pt { cursor: pointer; }
+.plot .pt .hit { fill: transparent; }
+.plot .pt-dot {
+  stroke: var(--surface); stroke-width: 1.5;
+  transform-box: fill-box; transform-origin: center;
+  transition: transform .12s ease;
+}
+.plot .pt.is-active .pt-dot { stroke: var(--ink); stroke-width: 2; transform: scale(1.4); }
+.plot svg.has-active .pt:not(.is-active),
+.plot svg.has-active .pt-label:not(.is-active) { opacity: .28; }
+.plot svg.has-active .effort-line { stroke-opacity: .2; }
+.pt-label {
+  font-family: var(--font); font-size: 11.5px; font-weight: 650; font-stretch: 88%;
+  fill: var(--ink-2);
+  paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round;
+  pointer-events: none;
+}
+.pt-label .eff { font-weight: 450; fill: var(--muted); }
+.chart-empty { display: grid; place-items: center; height: 240px; color: var(--muted); }
+.chart-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.measure { position: absolute; left: -9999px; top: 0; width: 10px; height: 10px; visibility: hidden; }
+
+.tip {
+  position: absolute; left: 0; top: 0; z-index: 4; width: 248px;
+  padding: 11px 12px 10px;
+  background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 6px;
+  box-shadow: 0 12px 32px -14px rgb(25 12 45 / .4);
+  font-size: 12.5px; pointer-events: none;
+}
+.tip-head { display: flex; align-items: center; gap: 8px; }
+.tip-rank { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tip-model { font-size: 13.5px; font-weight: 650; overflow-wrap: anywhere; }
+.tip-sub { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 9px; color: var(--ink-2); }
+.tip dl {
+  display: grid; grid-template-columns: 1fr auto; gap: 3px 12px;
+  margin: 0; padding-top: 8px; border-top: 1px solid var(--rule);
+}
+.tip-head + dl { margin-top: 9px; }
+.tip dt { color: var(--muted); }
+.tip dd { margin: 0; text-align: right; font-weight: 560; font-variant-numeric: tabular-nums; }
+.tip .hl { color: var(--ink); font-weight: 700; }
+.tip-note { margin: 8px 0 0; color: var(--accent-ink); }
+
+/* ---------- Model icons ---------- */
+.model-cell { display: inline-flex; align-items: center; gap: 10px; }
+.mi {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 20px; height: 20px; border-radius: 5px; overflow: hidden;
+}
+.mi img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mi .mi-dark, .mi .mi-fallback { display: none; }
+.mi-mono, .mi.failed {
+  background: var(--surface-3); color: var(--ink-2); padding: 0;
+  font-size: 9.5px; font-weight: 740; line-height: 1; letter-spacing: -.02em;
+}
+.mi.failed img { display: none !important; }
+.mi.failed .mi-fallback { display: block; font-style: normal; }
+
+/* ---------- Table ---------- */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-md); }
+.lb { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; }
+.lb th {
+  padding: 0; background: var(--surface-2); border-bottom: 1px solid var(--rule);
+  color: var(--muted); font-size: 12.5px; font-weight: 560; text-align: left; white-space: nowrap;
+}
+.lb th.c-rank { padding: 10px 0 10px 18px; }
+.lb th button {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  padding: 10px 12px; border: 0; background: none; cursor: pointer;
+  color: inherit; font: inherit; text-align: inherit;
+}
+.lb th.num button { justify-content: flex-end; }
+.lb th button:hover { color: var(--ink); }
+.lb th button:focus-visible { outline-offset: -2px; }
+.lb th[aria-sort] { color: var(--ink); }
+.th-stack { display: inline-flex; flex-direction: column; line-height: 1.25; }
+.th-stack small { font-size: 11px; font-weight: 450; color: var(--muted); }
+.lb th.num .th-stack { align-items: flex-end; text-align: right; }
+.ind { width: 9px; height: 9px; flex: none; opacity: 0; transition: transform .15s ease; }
+.lb th button:hover .ind { opacity: .45; }
+.lb th[aria-sort] .ind { opacity: 1; }
+.lb th[aria-sort="ascending"] .ind { transform: rotate(180deg); }
+
+.lb td { height: 52px; padding: 0 12px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.lb tbody tr:last-child td { border-bottom: 0; }
+.lb tbody tr { transition: background-color .12s ease; }
+.lb tbody tr:hover, .lb tbody tr.is-active { background: var(--surface-2); }
+.lb .c-rank { width: 64px; padding-left: 18px; }
+.lb .c-model { width: 1%; padding-right: 28px; }
+.lb .c-harness { width: 150px; }
+.lb .c-effort { width: 116px; }
+.lb .c-cost { width: 92px; }
+.lb .c-tokens { width: 104px; display: none; }
+.lb .c-turns { width: 92px; padding-right: 20px; }
+.lb th.c-turns button { padding-right: 20px; }
+.lb td.num { text-align: right; white-space: nowrap; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lb tr.na td.num, .lb tr.na .model { color: var(--muted); }
+.na { color: var(--muted); }
+
+.rank {
+  display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px;
+  border-radius: 13px; color: var(--muted); font-weight: 560; font-variant-numeric: tabular-nums;
+}
+.rank.r1 { background: var(--accent-strong); color: var(--on-accent); font-weight: 720; }
+.rank.r2, .rank.r3 { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent-ink); font-weight: 720; }
+.model { display: inline-block; min-width: 150px; font-weight: 640; white-space: nowrap; letter-spacing: -.003em; }
+.harness, .effort { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--ink-2); }
+.swatch { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--sw, var(--muted)); }
+.meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.meter i { width: 3px; border-radius: 1px; background: var(--rule-strong); }
+.meter i:nth-child(1) { height: 4px; }
+.meter i:nth-child(2) { height: 6px; }
+.meter i:nth-child(3) { height: 8px; }
+.meter i:nth-child(4) { height: 10px; }
+.meter i:nth-child(5) { height: 12px; }
+.meter i.on { background: var(--ink-2); }
+
+/* Resolve rate: value + bar on a shared scale; gridlines run through every row */
+.lb td.c-resolve { padding: 0 12px 0 8px; }
+.rr { display: flex; align-items: stretch; gap: 14px; min-height: 52px; }
+.rr-val {
+  flex: none; width: 100px; display: flex; align-items: center; justify-content: flex-start;
+  font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.rr-val .pct { margin-left: 1px; font-size: .86em; font-weight: 500; color: var(--muted); }
+.rr-val .pm { margin-left: 7px; font-size: .86em; font-weight: 450; color: var(--muted); }
+.partial { margin-left: 2px; align-self: flex-start; padding-top: 14px; font-size: 11px; font-weight: 650; color: var(--accent-ink); cursor: help; }
+.rr-track {
+  position: relative; flex: 1 1 auto; min-width: 220px;
+  background-image: linear-gradient(to right, var(--grid) 0 1px, transparent 1px);
+  background-size: calc(100% / var(--n, 4)) 100%;
+  box-shadow: inset -1px 0 0 var(--grid);
+}
+.rr-bar {
+  position: absolute; left: 0; top: 50%; height: 14px; margin-top: -7px;
+  background: var(--accent); border-radius: 0 3px 3px 0;
+}
+.rr-err {
+  position: absolute; top: 50%; height: 9px; margin-top: -4.5px;
+  border-left: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink);
+}
+.rr-err::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid var(--ink); transform: translateY(-50%); }
+.lb tfoot td { height: 34px; border-top: 1px solid var(--rule); }
+.lb tfoot .rr { min-height: 34px; }
+.rr-axis { background: none; box-shadow: none; container-type: inline-size; }
+@container (max-width: 170px) { .rr-axis span:nth-child(even) { display: none; } }
+.rr-axis span {
+  position: absolute; top: 9px; transform: translateX(-50%);
+  font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.lb tr.empty td { height: auto; padding: 52px 16px; text-align: center; color: var(--muted); }
+.lb tr.empty p { margin: 0 0 14px; }
+.table-note { margin: 10px 2px 0; font-size: 12.5px; color: var(--muted); }
+
+.sk {
+  display: block; height: 10px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.sk-chart { height: 280px; border-radius: 6px; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ---------- Load error ---------- */
+.load-error {
+  max-width: 760px; margin-top: 22px; padding: 28px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-md);
+}
+.load-error h3 { margin: 0 0 8px; font-size: 22px; font-weight: 720; font-stretch: 78%; line-height: 1.2; }
+.load-error p { margin: 0 0 8px; max-width: 66ch; color: var(--ink-2); }
+.load-error code { white-space: normal; overflow-wrap: anywhere; }
+.drop {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  margin-top: 20px; padding: 30px 20px;
+  border: 1.5px dashed var(--rule-strong); border-radius: var(--r-md);
+  text-align: center; color: var(--muted); cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.drop:hover, .drop.is-over { border-color: var(--accent); background: var(--accent-wash); color: var(--ink); }
+.drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drop svg { width: 24px; height: 24px; margin-bottom: 6px; color: var(--accent); }
+.drop strong { color: var(--ink); font-weight: 620; }
+.drop u { color: var(--accent-ink); text-underline-offset: 3px; }
+
+/* ---------- News ---------- */
+.news { list-style: none; margin: 20px 0 0; padding: 0; max-width: 880px; }
+.news li {
+  display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 4px 20px;
+  padding: 13px 0; border-top: 1px solid var(--rule);
+}
+.news li:last-child { border-bottom: 1px solid var(--rule); }
+.news time { padding-top: 1px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.news p { margin: 0; max-width: 72ch; }
+.news-more { margin-top: 14px; }
+
+/* ---------- About ---------- */
+.about-intro { margin: 14px 0 0; max-width: 64ch; font-size: 16px; color: var(--ink-2); }
+.defs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 26px 0 0; }
+.defs > div { padding: 14px 0 16px; border-top: 1px solid var(--rule); }
+.defs dt { margin-bottom: 3px; font-weight: 650; }
+.defs dd { margin: 0; max-width: 58ch; color: var(--ink-2); }
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: 80px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 22px 40px; }
+.site-footer a { color: var(--ink-2); text-underline-offset: 3px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; font-weight: 740; font-stretch: 72%; }
+.foot-brand .logo { height: 22px; margin-top: -2px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .lb .c-harness { width: 132px; }
+  .lb .c-effort { width: 104px; }
+  .lb .c-model { padding-right: 16px; }
+  .model { min-width: 0; }
+  .stats { gap: 26px; }
+}
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .stats { flex-wrap: wrap; gap: 20px 30px; }
+  .sort-select { display: inline-flex; }
+  .rank-note { display: none; }
+  .push { margin-left: 0; }
+
+  /* The table becomes a stack of compact rows */
+  .table-wrap { overflow: visible; }
+  .lb { min-width: 0; }
+  .lb thead, .lb tfoot { display: none; }
+  .lb, .lb tbody { display: block; width: 100%; }
+  .lb tbody tr {
+    display: grid;
+    grid-template-columns: 34px repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "rank model   model   "
+      "rank harness effort  "
+      "rank resolve resolve "
+      "rank cost    turns   ";
+    gap: 6px 10px; padding: 14px 16px 14px 10px; border-bottom: 1px solid var(--rule);
+  }
+  .lb tbody tr:last-child { border-bottom: 0; }
+  .lb td, .lb .c-rank, .lb .c-model, .lb .c-turns, .lb td.c-resolve { display: block; width: auto; height: auto; padding: 0; border: 0; }
+  .lb td.c-rank { grid-area: rank; }
+  .lb td.c-model { grid-area: model; }
+  .lb td.c-harness { grid-area: harness; font-size: 13px; }
+  .lb td.c-effort { grid-area: effort; justify-self: end; font-size: 13px; }
+  .lb td.c-resolve { grid-area: resolve; }
+  .lb td.c-cost { grid-area: cost; }
+  .lb td.c-turns { grid-area: turns; }
+  .lb td.num { text-align: left; font-size: 13.5px; color: var(--ink); }
+  .lb td.num::before { content: attr(data-label); display: block; margin-bottom: 1px; font-size: 11.5px; color: var(--muted); }
+  .model { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  .rr { min-height: 24px; gap: 10px; }
+  .rr-val { width: auto; min-width: 46px; justify-content: flex-start; }
+  .partial { padding-top: 0; }
+  .rr-bar { height: 10px; margin-top: -5px; }
+  .lb tr.empty { display: block; }
+  .lb tr.empty td { padding: 40px 16px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding-inline: 16px; }
+  .nav a:not(.keep) { display: none; }
+  .hero { padding-top: 40px; }
+  .lede { font-size: 16.5px; }
+  .stats dd { font-size: 32px; }
+  .section { padding-top: 52px; }
+  .section h2 { font-size: 32px; }
+  .search { flex: 1 1 100%; }
+  .window-panel, .chart-panel { padding: 14px 12px 12px; }
+  .hist { height: 32px; }
+  .defs { grid-template-columns: 1fr; }
+  .news li { grid-template-columns: 1fr; }
+  .load-error { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#leaderboard">Skip to leaderboard</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span><span data-bind="name">SWE-ristretto</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#news" id="nav-news" hidden>News</a>
+      <a href="#about">About</a>
+      <a class="keep" href="swe-ristretto-eval.json" download>Data</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+      <svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.4A6.9 6.9 0 0 1 7.6 3.5a6.9 6.9 0 1 0 8.9 8.9Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v1.9M10 16.3v1.9M1.8 10h1.9M16.3 10h1.9M4.2 4.2l1.35 1.35M14.45 14.45l1.35 1.35M4.2 15.8l1.35-1.35M14.45 5.55l1.35-1.35"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="bench-name">
+    <div class="lockup">
+      <span class="logo" aria-hidden="true"></span>
+      <h1 class="wordmark" id="bench-name" data-bind="name">SWE-ristretto</h1>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="lede" id="lede">Resolve rate, cost, output tokens and turns per task for coding-agent configurations evaluated on SWE-ristretto.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="swe-ristretto-eval.json" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
+            Download results
+          </a>
+          <a class="btn" href="#about">How it's scored</a>
+        </div>
+      </div>
+      <dl class="stats">
+        <div id="stat-tasks-wrap" hidden><dt>tasks</dt><dd id="stat-tasks">—</dd></div>
+        <div id="stat-repos-wrap" hidden><dt>repositories</dt><dd id="stat-repos">—</dd></div>
+        <div><dt>models</dt><dd id="stat-models">—</dd></div>
+        <div><dt>harnesses</dt><dd id="stat-harnesses">—</dd></div>
+        <div><dt>configurations</dt><dd id="stat-configs">—</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section wrap" id="leaderboard" aria-labelledby="lb-title">
+    <h2 id="lb-title">Leaderboard</h2>
+    <p class="summary" id="summary">Loading results…</p>
+
+    <div id="lb-ui">
+      <section class="panel window-panel" id="window-panel" aria-labelledby="window-title" hidden>
+        <div class="window-head">
+          <h3 id="window-title">Time window</h3>
+          <p class="window-range" id="window-range"></p>
+        </div>
+        <div class="range" id="range">
+          <div class="hist" id="hist" aria-hidden="true"></div>
+          <div class="slider">
+            <div class="rail"><div class="fill" id="range-fill"></div></div>
+            <input type="range" id="range-lo" min="0" max="1" step="1" value="0" aria-label="Window start">
+            <input type="range" id="range-hi" min="0" max="1" step="1" value="1" aria-label="Window end">
+          </div>
+          <div class="range-axis" id="range-axis" aria-hidden="true"></div>
+        </div>
+        <div class="window-foot">
+          <p id="window-stats" aria-live="polite"></p>
+          <button type="button" class="link-btn" id="window-reset" hidden>Show full range</button>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6 14 14"/></svg>
+          <input id="q" type="search" placeholder="Filter by model" autocomplete="off" spellcheck="false" aria-label="Filter by model or harness">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <div class="seg" id="harness-seg" role="group" aria-label="Harness"></div>
+        <label class="select" id="effort-wrap"><span>Effort</span><select id="effort-select"><option value="">All levels</option></select></label>
+        <div class="seg push" id="view-seg" role="group" aria-label="Rows to show">
+          <button type="button" data-view="all" aria-pressed="true">All configurations</button>
+          <button type="button" data-view="best" aria-pressed="false">Best per model</button>
+        </div>
+      </div>
+
+      <figure class="panel chart-panel">
+        <div class="panel-head">
+          <figcaption id="chart-title">Resolve rate vs. turns per task</figcaption>
+          <div class="seg seg-sm" id="x-seg" role="group" aria-label="Horizontal axis">
+            <button type="button" data-x="cost" aria-pressed="false">Cost</button>
+            <button type="button" data-x="tokens" aria-pressed="false">Output tokens</button>
+            <button type="button" data-x="turns" aria-pressed="true">Turns</button>
+          </div>
+        </div>
+        <div class="chart">
+          <div class="plot" id="plot" role="img" aria-label="Loading chart"><div class="sk sk-chart"></div></div>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+        <p class="chart-note" id="chart-note"></p>
+      </figure>
+
+      <div class="table-bar">
+        <p class="count"><span id="count" aria-live="polite"></span><button type="button" class="link-btn" id="reset" hidden>Reset filters</button></p>
+        <p class="rank-note">Ranked by resolve rate. Equal rates share a rank.</p>
+        <label class="select sort-select"><span>Sort</span><select id="sort-select"></select></label>
+      </div>
+      <div class="table-wrap">
+        <table class="lb" id="lb">
+          <caption class="sr-only">SWE-ristretto results, one row per configuration. Rank is by resolve rate.</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="c-rank">#</th>
+              <th scope="col" class="c-model" data-sort="model"><button type="button">Model<svg class="ind" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
+              <th scope="col" class="c-harness" data-sort="harness"><button type="button">Harness<svg class="ind" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
+              <th scope="col" class="c-effort" data-sort="effort"><button type="button">Effort<svg class="ind" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
+              <th scope="col" class="c-resolve" data-sort="resolve"><button type="button">Resolve rate<svg class="ind" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
+              <th scope="col" class="c-cost num" data-sort="cost"><button type="button"><svg class="ind" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="th-stack"><span>Cost</span><small>per task</small></span></button></th>
+              <th scope="col" class="c-tokens num" data-sort="tokens"><button type="button"><svg class="ind" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="th-stack"><span>Output tokens</span><small>per task</small></span></button></th>
+              <th scope="col" class="c-turns num" data-sort="turns"><button type="button"><svg class="ind" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="th-stack"><span>Turns</span><small>per task</small></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+          <tfoot id="lb-foot"></tfoot>
+        </table>
+      </div>
+      <p class="table-note" id="table-note" hidden>† Run on only some of the tasks in this window. Its numbers cover the tasks it was run on.</p>
+    </div>
+
+    <div class="load-error" id="load-error" role="alert" hidden>
+      <h3 id="err-title">Results file not loaded</h3>
+      <p id="err-msg"></p>
+      <p id="err-hint" hidden></p>
+      <label class="drop" id="drop">
+        <input type="file" id="file-input" class="sr-only" accept=".json,application/json">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+        <strong>Drop swe-ristretto-eval.json here</strong>
+        <span>or <u>choose a file</u> to view it without a server</span>
+      </label>
+    </div>
+    <noscript><p>This leaderboard needs JavaScript to read swe-ristretto-eval.json.</p></noscript>
+  </section>
+
+  <section class="section wrap" id="news" aria-labelledby="news-title" hidden>
+    <h2 id="news-title">News</h2>
+    <ol class="news" id="news-list"></ol>
+    <button type="button" class="link-btn news-more" id="news-more" hidden>Show all updates</button>
+  </section>
+
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p class="about-intro">Each row is one configuration: a model, the agent harness that runs it, and the reasoning-effort setting it was given. The same model can appear several times.</p>
+    <dl class="defs">
+      <div><dt>Time window</dt><dd>Limits the leaderboard to tasks dated inside the window, in half-month steps. Every number on the page, chart included, is recomputed from the per-task results in that window.</dd></div>
+      <div><dt>Resolve rate</dt><dd>Share of tasks in the window that the configuration resolves. The leaderboard ranks by this number, and equal rates share a rank.</dd></div>
+      <div><dt>Cost per task</dt><dd>Average spend per task, in US dollars.</dd></div>
+      <div><dt>Output tokens per task</dt><dd>Average number of tokens the model generates per task.</dd></div>
+      <div><dt>Turns per task</dt><dd>Average number of agent turns, one model call each, spent on a task.</dd></div>
+      <div><dt>Harness</dt><dd>The agent scaffold that drives the model: its tools, prompts and stopping rules.</dd></div>
+      <div><dt>Effort</dt><dd>The reasoning-effort setting passed to the model, using the provider's own level names.</dd></div>
+      <div><dt>Frontier</dt><dd>The dashed line in the chart: configurations that no other configuration beats on both resolve rate and the measure on the horizontal axis.</dd></div>
+      <div><dt>Best per model</dt><dd>Keeps only each model's highest-resolving configuration under the current filters.</dd></div>
+      <div><dt>Missing results</dt><dd>A configuration with no results in the window shows dashes and sits at the bottom. One run on only part of the window is marked †.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="foot-brand"><span class="logo" aria-hidden="true"></span><span data-bind="name">SWE-ristretto</span></span>
+    <span>Results load from <a href="swe-ristretto-eval.json">swe-ristretto-eval.json</a>. <span id="foot-updated"></span></span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =================================================================
+     Configuration
+     ================================================================= */
+  const DATA_URL = 'swe-ristretto-eval.json';
+  const THEME_KEY = 'swe-ristretto:theme';
+  const PALETTE_SIZE = 8;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const DAY_MS = 86400000;
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  // Horizontal-axis choices for the chart.
+  const METRICS = {
+    cost:   { label: 'cost per task',          axis: 'Cost per task (USD, log scale)',     log: true },
+    tokens: { label: 'output tokens per task', axis: 'Output tokens per task (log scale)', log: true },
+    turns:  { label: 'turns per task',         axis: 'Turns per task',                     log: false },
+  };
+
+  const DEFAULT_DIR = { model: 'asc', harness: 'asc', effort: 'asc', resolve: 'desc', cost: 'asc', tokens: 'asc', turns: 'asc' };
+
+  const SORT_OPTIONS = [
+    ['resolve:desc', 'Resolve rate, high to low'], ['resolve:asc', 'Resolve rate, low to high'],
+    ['cost:asc', 'Cost, low to high'], ['cost:desc', 'Cost, high to low'],
+    ['tokens:asc', 'Output tokens, low to high'], ['tokens:desc', 'Output tokens, high to low'],
+    ['turns:asc', 'Turns, low to high'], ['turns:desc', 'Turns, high to low'],
+    ['model:asc', 'Model, A to Z'], ['model:desc', 'Model, Z to A'],
+    ['harness:asc', 'Harness, A to Z'], ['harness:desc', 'Harness, Z to A'],
+    ['effort:asc', 'Effort, low to high'], ['effort:desc', 'Effort, high to low'],
+  ];
+
+  // Accepted spellings for each field. Keys are compared after lower-casing and
+  // dropping everything except letters, digits and "@", so "Cost per task",
+  // "costPerTask" and "cost_per_task" all match.
+  const FIELD_KEYS = {
+    model:    ['model', 'modelname', 'modelid', 'name'],
+    harness:  ['harness', 'harnessname', 'agent', 'agentname', 'scaffold', 'framework'],
+    effort:   ['effort', 'effortlevel', 'reasoningeffort', 'reasoning', 'thinking'],
+    provider: ['provider', 'org', 'organization', 'vendor', 'lab', 'company'],
+    icon:     ['icon', 'iconurl', 'logo', 'logourl'],
+    iconDark: ['icondark', 'iconurldark', 'logodark'],
+    results:  ['results', 'taskresults', 'pertask', 'instances'],
+    time:     ['time', 'timeline', 'timewindows', 'windows', 'bywindow'],
+    resolve:  ['resolverate', 'resolvedrate', 'resolutionrate', 'resolve', 'passrate', 'pass@1', 'pass1', 'score'],
+    err:      ['resolverateerr', 'resolverateerror', 'resolverateci', 'resolveratesem', 'resolveratestderr', 'stderr', 'sem', 'ci', 'resolvestd'],
+    cost:     ['costpertask', 'costpertaskusd', 'cost', 'costusd', 'avgcost', 'avgcostpertask', 'meancost'],
+    tokens:   ['outputtokenspertask', 'outputtokens', 'avgoutputtokens', 'outtokens', 'outtok', 'tokenspertask'],
+    turns:    ['turnspertask', 'turns', 'avgturns', 'stepspertask', 'steps', 'agentsteps', 'avgsteps'],
+    turnsErr: ['turnsstd', 'turnserr', 'turnssem', 'turnsstderr'],
+  };
+  const RESULT_KEYS = {
+    task:     ['task', 'taskid', 'id', 'instanceid', 'instance'],
+    date:     ['date', 'taskdate', 'createdat', 'created'],
+    resolved: ['resolved', 'success', 'passed', 'pass', 'solved', 'correct'],
+    cost:     ['cost', 'costusd'],
+    tokens:   ['outputtokens', 'tokens', 'completiontokens', 'outtokens'],
+    turns:    ['turns', 'steps', 'agentsteps', 'numturns'],
+  };
+  const TASK_KEYS = {
+    id:   ['id', 'task', 'taskid', 'instanceid', 'instance', 'name'],
+    date: ['date', 'createdat', 'created', 'taskdate', 'mergedat', 'opened'],
+    repo: ['repo', 'repository', 'project'],
+  };
+  // Pre-aggregated time windows, used when a source only has per-run summaries
+  // (so there's no raw per-task row to re-slice) but does have a resolve rate
+  // already broken down by date range, e.g. {"start":"2026-01-01","end":"2026-01-15","n":16,"resolve":12.5}.
+  const TIME_WINDOW_KEYS = {
+    start:      ['start', 'from', 'windowstart'],
+    end:        ['end', 'to', 'windowend'],
+    n:          ['n', 'count', 'tasks', 'attempts'],
+    resolve:    ['resolve', 'resolverate', 'resolvedrate', 'passrate'],
+    resolveStd: ['resolvestd', 'resolveerr', 'resolveratestd'],
+  };
+
+  // Effort names drawn as a five-step meter. Unknown names show as text only.
+  const EFFORT_LEVELS = {
+    none: 0, off: 0, disabled: 0, minimal: 0.5, min: 0.5, low: 1, medium: 2, med: 2,
+    high: 3, xhigh: 4, extrahigh: 4, veryhigh: 4, max: 5, maximum: 5,
+  };
+
+  // Provider guesses from model names, used to find an icon and to pick the
+  // fallback monogram. An entry's own "provider" field always wins.
+  const PROVIDER_RULES = [
+    [/^o[1-9](?![0-9])/i, 'OpenAI'],
+    [/gpt|chatgpt|codex/i, 'OpenAI'],
+    [/claude|\bopus\b|\bsonnet\b|\bhaiku\b|\bfable\b|\bmythos\b/i, 'Anthropic'],
+    [/gemini|gemma/i, 'Google'],
+    [/deepseek/i, 'DeepSeek'],
+    [/kimi|moonshot/i, 'Moonshot AI'],
+    [/\bglm\b|chatglm|zhipu/i, 'Z.ai'],
+    [/minimax/i, 'MiniMax'],
+    [/qwen|qwq/i, 'Qwen'],
+    [/grok/i, 'xAI'],
+    [/llama|\bmuse\b/i, 'Meta'],
+    [/mistral|mixtral|devstral|codestral|magistral|ministral/i, 'Mistral'],
+    [/\bmimo\b/i, 'Xiaomi'],
+    [/\bphi-?\d/i, 'Microsoft'],
+    [/doubao|\bseed-/i, 'ByteDance'],
+  ];
+  const MONOGRAMS = {
+    openai: 'O', anthropic: 'A', google: 'G', deepseek: 'DS', 'moonshot ai': 'K', 'z.ai': 'Z',
+    minimax: 'MM', qwen: 'Q', xai: 'X', meta: 'M', mistral: 'Mi', xiaomi: 'Xi', microsoft: 'Ms', bytedance: 'B',
+  };
+  // Fixed brand colours for the model families called out by name; any other
+  // provider still gets one of the rotating --c0.. slots.
+  const PROVIDER_COLORS = {
+    anthropic: 'var(--clr-claude)',
+    google: 'var(--clr-gemini)',
+    deepseek: 'var(--clr-deepseek)',
+    'z.ai': 'var(--clr-glm)',
+    'moonshot ai': 'var(--clr-kimi)',
+    minimax: 'var(--clr-minimax)',
+    openai: 'var(--clr-gpt)',
+  };
+
+  /* =================================================================
+     Helpers
+     ================================================================= */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const r1 = v => Math.round(v * 10) / 10;
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const plural = (n, one, many = one + 's') => (n === 1 ? one : many);
+  const intFmt = new Intl.NumberFormat('en-US');
+  const fmtInt = n => intFmt.format(Math.round(n));
+  const collate = new Intl.Collator('en', { sensitivity: 'base', numeric: true }).compare;
+  const normKey = k => String(k).toLowerCase().replace(/[^a-z0-9@]/g, '');
+  const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const nonNeg = v => (v == null || v < 0 ? null : v);
+  const DASH = '<span class="na" title="Not reported">—</span>';
+
+  class DataError extends Error {
+    constructor(kind, message, extra) { super(message); this.kind = kind; Object.assign(this, extra || {}); }
+  }
+
+  // Reads fields from an object by any of their accepted spellings.
+  function getter(obj, keys) {
+    const n = {};
+    for (const k of Object.keys(obj)) n[normKey(k)] = obj[k];
+    return field => {
+      for (const k of keys[field]) { const v = n[k]; if (v !== undefined && v !== null && v !== '') return v; }
+      return undefined;
+    };
+  }
+
+  function parseNum(v) {
+    if (v == null || v === '' || typeof v === 'boolean') return null;
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+    const m = /^(-?\d*\.?\d+(?:e[+-]?\d+)?)([kmb])?$/i.exec(String(v).trim().replace(/[$,\s]/g, '').replace(/%$/, ''));
+    if (!m) return null;
+    const n = parseFloat(m[1]) * ({ k: 1e3, m: 1e6, b: 1e9 }[(m[2] || '').toLowerCase()] || 1);
+    return Number.isFinite(n) ? n : null;
+  }
+  function parseRate(v) {
+    const n = parseNum(v);
+    return n == null ? null : { n, pct: typeof v === 'string' && /%\s*$/.test(v) };
+  }
+  // Error may be a ± half-width or a [low, high] interval.
+  function parseErr(v) {
+    if (Array.isArray(v) && v.length === 2) {
+      const a = parseNum(v[0]), b = parseNum(v[1]);
+      return a == null || b == null ? null : { n: Math.abs(b - a) / 2, pct: false };
+    }
+    return parseRate(v);
+  }
+  const parseBool = v => v === true || v === 1 || (typeof v === 'string' && /^(true|yes|y|1|resolved|pass(ed)?|success)$/i.test(v.trim()));
+
+  // Dates are whole UTC days.
+  function parseDay(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return Number.isFinite(v) ? Math.floor((v > 1e11 ? v : v * 1000) / DAY_MS) : null;
+    const s = String(v).trim();
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (m) return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY_MS);
+    const t = Date.parse(s);
+    return isNaN(t) ? null : Math.floor(t / DAY_MS);
+  }
+  // Half-month index: 1st–14th and 15th–end of each month, as on SWE-rebench.
+  const halfOf = day => { const d = new Date(day * DAY_MS); return (d.getUTCFullYear() * 12 + d.getUTCMonth()) * 2 + (d.getUTCDate() >= 15 ? 1 : 0); };
+  const dayOfHalf = h => { const ym = Math.floor(h / 2); return Math.floor(Date.UTC(Math.floor(ym / 12), ym % 12, h % 2 ? 15 : 1) / DAY_MS); };
+  const isoDay = d => new Date(d * DAY_MS).toISOString().slice(0, 10);
+  const dayFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const dayFmtShort = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const fmtDay = d => dayFmt.format(new Date(d * DAY_MS));
+  function fmtSpan(a, b) {
+    const sameYear = new Date(a * DAY_MS).getUTCFullYear() === new Date(b * DAY_MS).getUTCFullYear();
+    return `${sameYear ? dayFmtShort.format(new Date(a * DAY_MS)) : fmtDay(a)} – ${fmtDay(b)}`;
+  }
+
+  function fmtCost(v) {
+    if (v == null) return null;
+    if (v === 0) return '$0.00';
+    if (v < 0.01) return '<$0.01';
+    if (v < 0.1) return '$' + v.toFixed(3).replace(/0$/, '');
+    if (v < 1000) return '$' + v.toFixed(2);
+    return '$' + fmtInt(v);
+  }
+  function fmtTokens(v) {
+    if (v == null) return null;
+    const trim = s => s.replace(/\.0$/, '');
+    if (v >= 999500) return trim((v / 1e6).toFixed(v >= 9.95e6 ? 0 : 1)) + 'M';
+    if (v >= 999.5) return trim((v / 1e3).toFixed(v >= 99950 ? 0 : 1)) + 'k';
+    return String(Math.round(v));
+  }
+  const fmtTurns = v => (v == null ? null : v >= 99.95 ? fmtInt(v) : v.toFixed(1));
+  const fmtPct = v => (v == null ? null : v.toFixed(1) + '%');
+  function fmtDate(v, month = 'long') {
+    if (v == null || v === '') return '';
+    const s = String(v).trim();
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    const d = m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : new Date(s);
+    if (isNaN(d.getTime())) return s;
+    return new Intl.DateTimeFormat('en-US', { year: 'numeric', month, day: 'numeric', timeZone: m ? 'UTC' : undefined }).format(d);
+  }
+  function tickLabel(key, v) {
+    if (key === 'cost') return '$' + String(+v.toFixed(3));
+    if (key === 'tokens') return fmtTokens(v);
+    return String(+v.toFixed(2));
+  }
+
+  function effortLevel(e) {
+    if (!e) return null;
+    const k = normKey(e).replace('@', '');
+    return Object.prototype.hasOwnProperty.call(EFFORT_LEVELS, k) ? EFFORT_LEVELS[k] : null;
+  }
+  // Named levels first (low → max), then numeric budgets, then anything else.
+  function effortRank(e) {
+    if (!e) return null;
+    const lvl = effortLevel(e);
+    if (lvl != null) return lvl;
+    const n = parseNum(e);
+    return n != null ? 10 + Math.log10(Math.max(1, n)) : 100;
+  }
+  const effortLabel = e => (/^\d{4,}$/.test(e) ? fmtTokens(Number(e)) : e);
+  function effortHTML(e) {
+    if (!e) return DASH;
+    const lvl = effortLevel(e);
+    const meter = lvl == null ? '' :
+      '<span class="meter" aria-hidden="true">' + [1, 2, 3, 4, 5].map(i => `<i${i <= Math.round(lvl) ? ' class="on"' : ''}></i>`).join('') + '</span>';
+    return `<span class="effort">${meter}<span>${esc(effortLabel(e))}</span></span>`;
+  }
+  const colorVar = h => {
+    if (!h) return 'var(--muted)';
+    const fixed = PROVIDER_COLORS[h.toLowerCase()];
+    if (fixed) return fixed;
+    return data && data.colorOf.has(h) ? `var(--c${data.colorOf.get(h)})` : 'var(--muted)';
+  };
+
+  function guessProvider(model) {
+    for (const [re, name] of PROVIDER_RULES) if (re.test(model)) return name;
+    return '';
+  }
+  function monogram(e) {
+    const known = MONOGRAMS[(e.provider || '').toLowerCase()];
+    if (known) return known;
+    const m = /[a-z0-9]/i.exec(e.provider || e.model);
+    return m ? m[0].toUpperCase() : '?';
+  }
+  // Icons that failed to load are remembered so re-renders show the monogram straight away.
+  const failedIcons = new Set();
+  function iconHTML(e) {
+    const title = esc(e.provider || e.model);
+    if (e.icon && !failedIcons.has(e.icon)) {
+      const dark = e.iconDark && !failedIcons.has(e.iconDark) ? `<img class="mi-dark" src="${esc(e.iconDark)}" alt="">` : '';
+      return `<span class="mi ${dark ? 'has-dark' : 'chip'}" title="${title}"><img class="mi-light" src="${esc(e.icon)}" alt="">${dark}<i class="mi-fallback">${esc(monogram(e))}</i></span>`;
+    }
+    return `<span class="mi mi-mono" title="${title}">${esc(monogram(e))}</span>`;
+  }
+
+  /* =================================================================
+     State
+     ================================================================= */
+  const state = {
+    q: '', harness: '', effort: '', view: 'all', sort: 'resolve', dir: 'desc', x: 'turns',
+    active: null, lo: 0, hi: 0, fromParam: '', toParam: '',
+  };
+  let data = null;   // normalized results
+  let rows = [];     // rows currently shown
+
+  /* =================================================================
+     Loading and normalization
+     ================================================================= */
+  async function load() {
+    renderSkeleton();
+    let res;
+    try {
+      res = await fetch(DATA_URL, { cache: 'no-cache' });
+    } catch (err) {
+      showError(new DataError('network', String((err && err.message) || err)));
+      return;
+    }
+    if (!res.ok) { showError(new DataError('http', 'HTTP ' + res.status, { status: res.status })); return; }
+    try { ingest(await res.text(), DATA_URL); } catch (err) { showError(err); }
+  }
+
+  async function readFile(file) {
+    try { ingest(await file.text(), file.name, true); } catch (err) { showError(err); }
+  }
+
+  function parseJSON(text, source) {
+    const clean = String(text).replace(/^\uFEFF/, '');
+    try {
+      return JSON.parse(clean);
+    } catch (err) {
+      // Python's json module writes NaN and Infinity, which JSON.parse rejects; retry with null.
+      if (/\b(NaN|Infinity)\b/.test(clean)) {
+        try { return JSON.parse(clean.replace(/"(?:[^"\\]|\\.)*"|-?\bInfinity\b|\bNaN\b/g, m => (m[0] === '"' ? m : 'null'))); } catch (e) { /* report the original error */ }
+      }
+      throw new DataError('parse', err.message, { source });
+    }
+  }
+
+  function ingest(text, source, local = false) {
+    data = normalize(parseJSON(text, source));
+    data.source = source;
+    data.local = local;
+    if (state.harness && !data.harnesses.includes(state.harness)) state.harness = '';
+    if (state.effort && !data.efforts.includes(state.effort)) state.effort = '';
+    initWindowState();
+    $('#load-error').hidden = true;
+    $('#lb-ui').hidden = false;
+    renderHero();
+    renderSummary();
+    renderNews();
+    buildControls();
+    buildWindowUI();
+    update();
+  }
+
+  function readMeta(src) {
+    const all = Object.assign({}, src, isObj(src.meta) ? src.meta : null, isObj(src.metadata) ? src.metadata : null);
+    const n = {};
+    for (const k of Object.keys(all)) n[normKey(k)] = all[k];
+    const first = (...keys) => { for (const k of keys) { const v = n[k]; if (v !== undefined && v !== null && v !== '') return v; } return undefined; };
+    const text = v => (typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '');
+    let tasks = first('numtasks', 'ntasks', 'taskcount', 'totaltasks', 'tasks');
+    tasks = Array.isArray(tasks) ? tasks.length : parseNum(tasks);
+    return {
+      name: text(first('benchmark', 'title', 'name')),
+      description: text(first('description', 'tagline', 'summary')),
+      updated: text(first('lastupdated', 'updated', 'updatedat', 'date', 'asof')),
+      tasks: tasks && tasks > 0 ? tasks : null,
+      news: [],   // News section disabled for now; was readNews(first('news', 'changelog', 'updates'))
+    };
+  }
+
+  function readNews(v) {
+    if (!Array.isArray(v)) return [];
+    const out = [];
+    for (const item of v) {
+      if (typeof item === 'string') {
+        const m = /^\s*\[?(\d{4}-\d{2}-\d{2})\]?\s*:?\s*(.+)$/.exec(item);
+        out.push(m ? { date: m[1], text: m[2].trim() } : { date: '', text: item.trim() });
+      } else if (isObj(item)) {
+        const t = item.text ?? item.title ?? item.message ?? item.description;
+        if (t != null) out.push({ date: String(item.date ?? item.when ?? ''), text: String(t) });
+      }
+    }
+    return out.filter(x => x.text);
+  }
+
+  // "providers" (or "icons") maps a provider or model name to an icon path,
+  // either as a string or as { "icon": "...", "icon_dark": "..." }.
+  function readIconMap(v) {
+    const map = new Map();
+    if (!isObj(v)) return map;
+    for (const [name, val] of Object.entries(v)) {
+      const key = name.trim().toLowerCase();
+      if (typeof val === 'string') map.set(key, { icon: val.trim(), iconDark: '' });
+      else if (isObj(val)) {
+        const get = getter(val, { icon: ['icon', 'iconurl', 'logo', 'src'], iconDark: ['icondark', 'iconurldark', 'logodark'] });
+        map.set(key, { icon: String(get('icon') ?? '').trim(), iconDark: String(get('iconDark') ?? '').trim() });
+      }
+    }
+    return map;
+  }
+
+  function readTasks(v) {
+    const table = new Map();
+    if (!Array.isArray(v)) return table;
+    for (const t of v) {
+      if (!isObj(t)) continue;
+      const get = getter(t, TASK_KEYS);
+      const id = get('id');
+      if (id == null) continue;
+      const repo = get('repo');
+      table.set(String(id), { day: parseDay(get('date')), repo: repo == null ? '' : String(repo) });
+    }
+    return table;
+  }
+
+  // Per-task results: an array of records, or an object keyed by task id.
+  function readResults(v, taskTable) {
+    let list = null;
+    if (Array.isArray(v)) list = v;
+    else if (isObj(v)) list = Object.keys(v).map(task => (isObj(v[task]) ? Object.assign({ task }, v[task]) : { task, resolved: v[task] }));
+    if (!list) return null;
+    const out = [];
+    for (const r of list) {
+      if (!isObj(r)) continue;
+      const get = getter(r, RESULT_KEYS);
+      const task = get('task') == null ? null : String(get('task'));
+      let day = parseDay(get('date'));
+      if (day == null && task != null && taskTable.has(task)) day = taskTable.get(task).day;
+      out.push({
+        task, day, ok: parseBool(get('resolved')) ? 1 : 0,
+        cost: nonNeg(parseNum(get('cost'))), tokens: nonNeg(parseNum(get('tokens'))), turns: nonNeg(parseNum(get('turns'))),
+      });
+    }
+    return out;
+  }
+
+  // Pre-bucketed windows: {start, end, n, resolve[, resolveStd]} per entry,
+  // used when there's a resolve rate broken down by date range but no raw
+  // per-task rows to build one from (see TIME_WINDOW_KEYS above).
+  function readTimeWindows(v) {
+    if (!Array.isArray(v)) return null;
+    const out = [];
+    for (const w of v) {
+      if (!isObj(w)) continue;
+      const get = getter(w, TIME_WINDOW_KEYS);
+      const start = parseDay(get('start')), end = parseDay(get('end'));
+      const n = parseNum(get('n'));
+      const resolve = parseNum(get('resolve'));
+      if (start == null || end == null || n == null || resolve == null) continue;
+      out.push({ start, end, n, resolve, resolveStd: parseNum(get('resolveStd')) });
+    }
+    return out.length ? out : null;
+  }
+
+  function normalize(raw) {
+    let list = null, top = {};
+    if (Array.isArray(raw)) list = raw;
+    else if (isObj(raw)) {
+      top = raw;
+      for (const k of ['entries', 'results', 'leaderboard', 'data', 'rows']) if (Array.isArray(raw[k])) { list = raw[k]; break; }
+    }
+    if (!list) throw new DataError('schema', 'The file should contain a JSON array of entries, or an object with an "entries" array.');
+    const getters = list.filter(isObj).map(obj => getter(obj, FIELD_KEYS));
+    if (!getters.length) throw new DataError('schema', 'The results file has no entries yet. Add one object per configuration.');
+
+    const meta = readMeta(top);
+    const icons = readIconMap(top.providers ?? top.icons);
+    const taskTable = readTasks(top.tasks);
+
+    // Summary resolve rates may be fractions (0–1) or percentages (0–100); "%" strings are always percentages.
+    const rates = getters.map(get => parseRate(get('resolve')));
+    const plain = rates.filter(r => r && !r.pct).map(r => r.n);
+    const asFraction = plain.length > 0 && plain.every(v => v <= 1);
+    const toPct = r => (r == null ? null : r.pct || !asFraction ? r.n : r.n * 100);
+    const asText = v => (isObj(v) ? String(v.name ?? v.id ?? v.label ?? '').trim() : v == null ? '' : String(v).trim());
+
+    const entries = getters.map((get, i) => {
+      const model = asText(get('model')) || 'Unnamed model';
+      const provider = asText(get('provider')) || guessProvider(model);
+      const mapped = icons.get(model.toLowerCase()) || (provider ? icons.get(provider.toLowerCase()) : null) || null;
+      const ownIcon = asText(get('icon'));
+      const err = parseErr(get('err'));
+      return {
+        id: i, model, provider,
+        icon: ownIcon || (mapped ? mapped.icon : ''),
+        iconDark: ownIcon ? asText(get('iconDark')) : (mapped ? mapped.iconDark : ''),
+        harness: asText(get('harness')),
+        effort: asText(get('effort')),
+        base: {
+          resolve: toPct(rates[i]),
+          err: err == null ? null : Math.abs(toPct(err)),
+          cost: nonNeg(parseNum(get('cost'))),
+          tokens: nonNeg(parseNum(get('tokens'))),
+          turns: nonNeg(parseNum(get('turns'))),
+          turnsErr: nonNeg(parseNum(get('turnsErr'))),
+        },
+        results: readResults(get('results'), taskTable),
+        timeWindows: readTimeWindows(get('time')),
+        acc: null,
+        resolve: null, err: null, cost: null, tokens: null, turns: null, turnsErr: null,
+        rank: null, covered: null, partial: false,
+      };
+    });
+
+    const time = buildTimeIndex(entries, taskTable);
+    for (const e of entries) { e.results = null; e.timeWindows = null; }   // only the per-step totals are needed from here on
+
+    const harnesses = Array.from(new Set(entries.map(e => e.harness).filter(Boolean))).sort(collate);
+    // Color by model family (provider) rather than harness, so e.g. every
+    // claude-* config shares one color across claude-code/codex/gemini-cli/
+    // mini-swe, instead of each harness getting its own color regardless of model.
+    const providers = Array.from(new Set(entries.map(e => e.provider).filter(Boolean))).sort(collate);
+    return {
+      meta, entries, time,
+      byId: new Map(entries.map(e => [e.id, e])),
+      models: Array.from(new Set(entries.map(e => e.model))),
+      harnesses,
+      efforts: Array.from(new Set(entries.map(e => e.effort).filter(Boolean))).sort((a, b) => (effortRank(a) - effortRank(b)) || collate(a, b)),
+      colorOf: new Map(providers.map((p, i) => [p, i % PALETTE_SIZE])),
+      totalTasks: meta.tasks || (time && time.universe) || null,
+      totalRepos: time ? time.repoTotal : 0,
+      hasErr: false, scale: null, domains: {}, yDomain: [0, 100], window: null,
+    };
+  }
+
+  // Buckets per-task results into half-month steps. Returns null when no entry
+  // has per-task results or pre-bucketed time windows (then the page uses
+  // each entry's summary numbers).
+  function buildTimeIndex(entries, taskTable) {
+    const withResults = entries.filter(e => e.results && e.results.length);
+    const withWindows = entries.filter(e => e.timeWindows && e.timeWindows.length);
+    if (!withResults.length && !withWindows.length) return null;
+
+    // The task universe is the "tasks" table when given, else every task seen in results.
+    const universe = new Map(taskTable);
+    for (const e of withResults) for (const r of e.results) if (r.task != null && !universe.has(r.task)) universe.set(r.task, { day: r.day, repo: '' });
+
+    let minD = Infinity, maxD = -Infinity;
+    const see = d => { if (d != null) { if (d < minD) minD = d; if (d > maxD) maxD = d; } };
+    for (const t of universe.values()) see(t.day);
+    for (const e of withResults) for (const r of e.results) see(r.day);
+    for (const e of withWindows) for (const w of e.timeWindows) { see(w.start); see(w.end); }
+    const dated = minD !== Infinity;
+    const h0 = dated ? halfOf(minD) : 0;
+    const steps = dated ? halfOf(maxD) + 1 - h0 : 1;
+    const stepOf = day => (dated ? (day == null ? -1 : halfOf(day) - h0) : 0);
+    const bounds = [];
+    if (dated) for (let i = 0; i <= steps; i++) bounds.push(dayOfHalf(h0 + i));
+
+    const taskCount = new Array(steps).fill(0);
+    const repos = Array.from({ length: steps }, () => new Set());
+    const allRepos = new Set();
+    for (const t of universe.values()) {
+      const s = stepOf(t.day);
+      if (s < 0) continue;
+      taskCount[s]++;
+      if (t.repo) { repos[s].add(t.repo); allRepos.add(t.repo); }
+    }
+    // Per step: attempts, resolved, cost sum/count, token sum/count, turn sum/count, distinct tasks.
+    for (const e of withResults) {
+      const acc = new Float64Array(steps * 9);
+      const seen = new Set();
+      for (const r of e.results) {
+        const s = stepOf(r.day);
+        if (s < 0) continue;
+        const o = s * 9;
+        acc[o] += 1;
+        acc[o + 1] += r.ok;
+        if (r.cost != null) { acc[o + 2] += r.cost; acc[o + 3] += 1; }
+        if (r.tokens != null) { acc[o + 4] += r.tokens; acc[o + 5] += 1; }
+        if (r.turns != null) { acc[o + 6] += r.turns; acc[o + 7] += 1; }
+        if (r.task == null) acc[o + 8] += 1;
+        else if (!seen.has(r.task)) { seen.add(r.task); acc[o + 8] += 1; }
+      }
+      e.acc = acc;
+    }
+    // Entries with only pre-bucketed windows (no per-task rows, so cost/tokens/
+    // turns can't be re-sliced): attempts + resolved per step, from n * resolve.
+    for (const e of withWindows) {
+      if (e.acc) continue;
+      const wAcc = new Float64Array(steps * 2);
+      for (const w of e.timeWindows) {
+        const s = stepOf(w.start);
+        if (s < 0 || s >= steps) continue;
+        wAcc[s * 2] += w.n;
+        wAcc[s * 2 + 1] += w.n * w.resolve / 100;
+      }
+      e.windowAcc = wAcc;
+    }
+    return { dated, h0, steps, bounds, taskCount, repos, universe: universe.size, repoTotal: allRepos.size };
+  }
+
+  // Recomputes every configuration's numbers for the current time window.
+  function applyWindow() {
+    const T = data.time;
+    const lo = T ? state.lo : 0, hi = T ? state.hi : 0;
+    const full = !T || (lo === 0 && hi === T.steps);
+    let windowTasks = 0;
+    const windowRepos = new Set();
+    if (T) for (let s = lo; s < hi; s++) { windowTasks += T.taskCount[s]; for (const r of T.repos[s]) windowRepos.add(r); }
+
+    for (const e of data.entries) {
+      if (e.acc) {
+        let n = 0, ok = 0, cs = 0, cn = 0, ks = 0, kn = 0, ts = 0, tn = 0, uniq = 0;
+        for (let s = lo; s < hi; s++) {
+          const o = s * 9, a = e.acc;
+          n += a[o]; ok += a[o + 1]; cs += a[o + 2]; cn += a[o + 3]; ks += a[o + 4]; kn += a[o + 5]; ts += a[o + 6]; tn += a[o + 7]; uniq += a[o + 8];
+        }
+        e.resolve = n ? ok / n * 100 : null;
+        e.cost = cn ? cs / cn : null;
+        e.tokens = kn ? ks / kn : null;
+        e.turns = tn ? ts / tn : null;
+        // Run-to-run std (across repeated runs of the same config, e.g. run1/run2/run3)
+        // isn't recomputable per time-slice from per-task rows alone, so it only
+        // surfaces for the full window — same convention as the summary-only
+        // fallback below.
+        e.err = full ? (e.base.err ?? null) : null;
+        e.turnsErr = full ? (e.base.turnsErr ?? null) : null;
+        e.covered = uniq;
+        e.partial = n > 0 && windowTasks > 0 && uniq < windowTasks;
+      } else if (e.windowAcc) {
+        // Pre-bucketed windows only carry attempts + resolved per step, so
+        // cost/tokens/turns/std stay at their all-time values regardless of
+        // the slider position -- same "can't re-slice" convention as above.
+        let n = 0, ok = 0;
+        for (let s = lo; s < hi; s++) { n += e.windowAcc[s * 2]; ok += e.windowAcc[s * 2 + 1]; }
+        e.resolve = n ? ok / n * 100 : null;
+        e.cost = e.base.cost ?? null; e.tokens = e.base.tokens ?? null; e.turns = e.base.turns ?? null;
+        e.err = full ? (e.base.err ?? null) : null;
+        e.turnsErr = full ? (e.base.turnsErr ?? null) : null;
+        e.covered = n ? Math.round(n) : null;
+        e.partial = n > 0 && windowTasks > 0 && Math.round(n) < windowTasks;
+      } else {
+        // Summary-only entries can't be split by date, so they only appear for the full range.
+        const b = full ? e.base : {};
+        e.resolve = b.resolve ?? null; e.err = b.err ?? null; e.cost = b.cost ?? null; e.tokens = b.tokens ?? null; e.turns = b.turns ?? null;
+        e.turnsErr = b.turnsErr ?? null;
+        e.covered = null; e.partial = false;
+      }
+    }
+    data.window = { tasks: windowTasks, repos: windowRepos.size, full };
+    data.hasErr = data.entries.some(e => e.err != null);
+    data.scale = resolveScale(data.entries);
+    data.yDomain = resolveDomain(data.entries);
+    for (const k of Object.keys(METRICS)) data.domains[k] = metricDomain(data.entries, k, METRICS[k].log);
+  }
+
+  // Shared scale for the resolve-rate bars, so bars stay comparable while filtering.
+  function resolveScale(entries) {
+    let max = 0;
+    for (const e of entries) if (e.resolve != null) max = Math.max(max, e.resolve + (e.err || 0));
+    let top = clamp(Math.ceil(max / 10) * 10, 10, 100);
+    const step = top > 60 ? 20 : 10;
+    top = Math.min(100, Math.ceil(top / step) * step);
+    const ticks = [];
+    for (let t = 0; t <= top; t += step) ticks.push(t);
+    return { max: top, ticks };
+  }
+  function resolveDomain(entries) {
+    const vals = [];
+    for (const e of entries) if (e.resolve != null) { vals.push(e.resolve); if (e.err != null) vals.push(e.resolve - e.err, e.resolve + e.err); }
+    if (!vals.length) return [0, 100];
+    let lo = Math.max(0, Math.floor((Math.min(...vals) - 3) / 10) * 10);
+    let hi = Math.min(100, Math.ceil((Math.max(...vals) + 3) / 10) * 10);
+    if (hi - lo < 20) { if (hi <= 90) hi += 10; if (hi - lo < 20) lo = Math.max(0, lo - 10); }
+    return [lo, hi];
+  }
+  function metricDomain(entries, key, log) {
+    const vals = entries.map(e => e[key]).filter(v => v != null && (!log || v > 0));
+    if (!vals.length) return null;
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (log) {
+      if (hi / lo < 1.5) { const mid = Math.sqrt(lo * hi); lo = mid / 1.8; hi = mid * 1.8; }
+      const f = Math.pow(hi / lo, 0.06);
+      return [lo / f, hi * f];
+    }
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    const span = hi - lo;
+    return [Math.max(0, lo - span * 0.07), hi + span * 0.07];
+  }
+
+  /* =================================================================
+     Filtering, ranking, sorting
+     ================================================================= */
+  const SORT_GET = {
+    model: e => e.model.toLowerCase(),
+    harness: e => (e.harness ? e.harness.toLowerCase() : null),
+    effort: e => effortRank(e.effort),
+    resolve: e => e.resolve,
+    cost: e => e.cost,
+    tokens: e => e.tokens,
+    turns: e => e.turns,
+  };
+  const tieBreak = (a, b) => ((b.resolve ?? -1) - (a.resolve ?? -1)) || ((a.cost ?? Infinity) - (b.cost ?? Infinity)) || (a.id - b.id);
+  function comparator(key, dir) {
+    const get = SORT_GET[key] || SORT_GET.resolve;
+    const sign = dir === 'asc' ? 1 : -1;
+    return (a, b) => {
+      const va = get(a), vb = get(b);
+      if (va == null || vb == null) return va == null && vb == null ? tieBreak(a, b) : va == null ? 1 : -1;
+      const c = typeof va === 'string' ? collate(va, vb) : va - vb;
+      return c ? c * sign : tieBreak(a, b);
+    };
+  }
+  const beats = (a, b) => ((a.resolve ?? -1) !== (b.resolve ?? -1) ? (a.resolve ?? -1) > (b.resolve ?? -1) : (a.cost ?? Infinity) < (b.cost ?? Infinity));
+
+  function computeRows() {
+    const q = state.q.trim().toLowerCase();
+    let out = data.entries.filter(e =>
+      (!state.harness || e.harness === state.harness) &&
+      (!state.effort || e.effort === state.effort) &&
+      (!q || e.model.toLowerCase().includes(q) || e.harness.toLowerCase().includes(q) || e.provider.toLowerCase().includes(q)));
+    if (state.view === 'best') {
+      const best = new Map();
+      for (const e of out) { const cur = best.get(e.model); if (!cur || beats(e, cur)) best.set(e.model, e); }
+      out = Array.from(best.values());
+    }
+    // Competition ranking by resolve rate: equal rates share a rank (1, 2, 2, 4).
+    for (const e of out) e.rank = null;
+    const ranked = out.filter(e => e.resolve != null).sort((a, b) => b.resolve - a.resolve);
+    ranked.forEach((e, i) => { e.rank = i > 0 && Math.abs(e.resolve - ranked[i - 1].resolve) < 1e-9 ? ranked[i - 1].rank : i + 1; });
+    return out.sort(comparator(state.sort, state.dir));
+  }
+
+  let rafId = 0;
+  const scheduleUpdate = () => { if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; update(); }); };
+
+  function update() {
+    if (!data) return;
+    applyWindow();
+    rows = computeRows();
+    renderWindowState();
+    renderTable();
+    renderChart();
+    renderCount();
+    syncControls();
+    scheduleURL();
+  }
+
+  function resetFilters() {
+    state.q = ''; state.harness = ''; state.effort = ''; state.view = 'all';
+    update();
+  }
+
+  /* =================================================================
+     Time window control
+     ================================================================= */
+  function initWindowState() {
+    const T = data.time;
+    state.lo = 0;
+    state.hi = T ? T.steps : 0;
+    if (T && T.dated) {
+      const f = parseDay(state.fromParam), t = parseDay(state.toParam);
+      if (f != null) state.lo = clamp(halfOf(f) - T.h0, 0, T.steps - 1);
+      if (t != null) state.hi = clamp(halfOf(t) - T.h0 + 1, state.lo + 1, T.steps);
+    }
+    state.fromParam = state.toParam = '';
+  }
+
+  function buildWindowUI() {
+    const T = data.time;
+    const panel = $('#window-panel');
+    panel.hidden = !(T && T.dated && T.steps >= 2);
+    if (panel.hidden) return;
+    $('#range-lo').max = $('#range-hi').max = String(T.steps);
+    const max = Math.max(1, ...T.taskCount);
+    $('#hist').innerHTML = T.taskCount.map((c, s) =>
+      `<i style="height:${c ? Math.max(6, Math.round(c / max * 100)) : 0}%" title="${esc(fmtSpan(T.bounds[s], T.bounds[s + 1] - 1))}: ${c} ${plural(c, 'task')}"></i>`).join('');
+    renderAxis();
+  }
+
+  // Month labels under the slider, thinned out to fit the width.
+  function renderAxis() {
+    const T = data && data.time;
+    const axis = $('#range-axis');
+    if (!T || !T.dated || $('#window-panel').hidden) return;
+    const W = axis.clientWidth;
+    if (!W) return;
+    const perMonth = W / (T.steps / 2);
+    const every = [1, 2, 3, 4, 6, 12].find(k => k * perMonth >= 60) || 12;
+    let html = '', first = true;
+    for (let i = 0; i <= T.steps; i++) {
+      const h = T.h0 + i;
+      if (h % 2) continue;
+      const ym = Math.floor(h / 2), month = ym % 12, year = Math.floor(ym / 12);
+      if (month % every) continue;
+      html += `<span style="left:${(i / T.steps * 100).toFixed(3)}%">${MONTHS[month]}${first || month === 0 ? ' ' + year : ''}</span>`;
+      first = false;
+    }
+    axis.innerHTML = html;
+  }
+
+  function renderWindowState() {
+    const T = data.time;
+    if (!T || $('#window-panel').hidden) return;
+    const lo = $('#range-lo'), hi = $('#range-hi');
+    if (+lo.value !== state.lo) lo.value = state.lo;
+    if (+hi.value !== state.hi) hi.value = state.hi;
+    // When the handles meet, keep the one that can still move on top.
+    const loOnTop = state.lo > T.steps / 2;
+    lo.style.zIndex = loOnTop ? 3 : 2;
+    hi.style.zIndex = loOnTop ? 2 : 3;
+    const from = T.bounds[state.lo], to = T.bounds[state.hi] - 1;
+    lo.setAttribute('aria-valuetext', `From ${fmtDay(from)}`);
+    hi.setAttribute('aria-valuetext', `Through ${fmtDay(to)}`);
+    const fill = $('#range-fill');
+    fill.style.left = (state.lo / T.steps * 100) + '%';
+    fill.style.width = ((state.hi - state.lo) / T.steps * 100) + '%';
+    $$('#hist i').forEach((b, s) => b.classList.toggle('in', s >= state.lo && s < state.hi));
+    $('#window-range').textContent = fmtSpan(from, to);
+    const w = data.window;
+    $('#window-stats').textContent =
+      `${fmtInt(w.tasks)} ${plural(w.tasks, 'task')}` +
+      (w.repos ? ` from ${fmtInt(w.repos)} ${plural(w.repos, 'repository', 'repositories')}` : '') +
+      (w.full ? ' across the full range.' : ' in this window.');
+    $('#window-reset').hidden = w.full;
+  }
+
+  function initWindow() {
+    const lo = $('#range-lo'), hi = $('#range-hi');
+    lo.addEventListener('input', () => {
+      const v = Math.min(+lo.value, state.hi - 1);
+      lo.value = v;
+      if (v !== state.lo) { state.lo = v; scheduleUpdate(); }
+    });
+    hi.addEventListener('input', () => {
+      const v = Math.max(+hi.value, state.lo + 1);
+      hi.value = v;
+      if (v !== state.hi) { state.hi = v; scheduleUpdate(); }
+    });
+    $('#window-reset').addEventListener('click', () => { state.lo = 0; state.hi = data.time.steps; update(); });
+    // Clicking the track or the histogram moves the nearer handle there.
+    $('#range').addEventListener('pointerdown', ev => {
+      if (!data || !data.time || ev.target.tagName === 'INPUT') return;
+      const T = data.time, box = $('#hist').getBoundingClientRect();
+      const v = clamp(Math.round((ev.clientX - box.left) / box.width * T.steps), 0, T.steps);
+      if (Math.abs(v - state.lo) <= Math.abs(v - state.hi)) state.lo = Math.min(v, state.hi - 1);
+      else state.hi = Math.max(v, state.lo + 1);
+      update();
+    });
+    let lastW = 0;
+    const onResize = () => { const w = $('#range-axis').clientWidth; if (w && w !== lastW) { lastW = w; renderAxis(); } };
+    if ('ResizeObserver' in window) new ResizeObserver(onResize).observe($('#range-axis'));
+    else window.addEventListener('resize', onResize);
+  }
+
+  /* =================================================================
+     Table
+     ================================================================= */
+  function renderSkeleton() {
+    const widths = [[140, 90, 60, 72], [120, 110, 52, 64], [156, 84, 60, 58], [104, 96, 44, 52], [132, 90, 60, 47], [118, 104, 52, 40]];
+    $('#lb-body').innerHTML = widths.map(([m, h, e, r]) =>
+      '<tr aria-hidden="true">' +
+      '<td class="c-rank"><span class="sk" style="width:18px"></span></td>' +
+      `<td class="c-model"><span class="sk" style="width:${m}px"></span></td>` +
+      `<td class="c-harness"><span class="sk" style="width:${h}px"></span></td>` +
+      `<td class="c-effort"><span class="sk" style="width:${e}px"></span></td>` +
+      `<td class="c-resolve"><span class="sk" style="width:${r}%"></span></td>` +
+      '<td class="num c-cost"><span class="sk" style="width:40px;margin-left:auto"></span></td>' +
+      '<td class="num c-tokens"><span class="sk" style="width:44px;margin-left:auto"></span></td>' +
+      '<td class="num c-turns"><span class="sk" style="width:34px;margin-left:auto"></span></td></tr>').join('');
+  }
+
+  function resolveHTML(e) {
+    if (e.resolve == null) return `<div class="rr"><span class="rr-val">${DASH}</span><span class="rr-track"></span></div>`;
+    const max = data.scale.max;
+    const w = clamp(e.resolve / max * 100, 0, 100);
+    let pm = '', whisker = '';
+    if (e.err != null) {
+      const lo = clamp((e.resolve - e.err) / max * 100, 0, 100);
+      const hi = clamp((e.resolve + e.err) / max * 100, 0, 100);
+      pm = `<span class="pm">±${e.err.toFixed(1)}</span>`;
+      whisker = `<span class="rr-err" style="left:${r1(lo)}%;width:${r1(hi - lo)}%"></span>`;
+    }
+    const mark = e.partial ? `<span class="partial" title="Run on ${fmtInt(e.covered)} of ${fmtInt(data.window.tasks)} tasks in this window">†</span>` : '';
+    return `<div class="rr"><span class="rr-val">${e.resolve.toFixed(1)}<span class="pct">%</span>${pm}${mark}</span>` +
+      `<span class="rr-track"><span class="rr-bar" style="width:${r1(w)}%"></span>${whisker}</span></div>`;
+  }
+
+  const numTD = (cls, label, text, title) =>
+    `<td class="num ${cls}" data-label="${label}">${text == null ? DASH : title ? `<span title="${esc(title)}">${esc(text)}</span>` : esc(text)}</td>`;
+
+  function rowHTML(e) {
+    const rank = e.rank == null ? DASH : `<span class="rank${e.rank <= 3 ? ' r' + e.rank : ''}">${e.rank}</span>`;
+    const harness = e.harness ? `<span class="harness"><i class="swatch" style="--sw:${colorVar(e.provider)}"></i>${esc(e.harness)}</span>` : DASH;
+    const cls = [state.active === e.id ? 'is-active' : '', e.resolve == null ? 'na' : ''].filter(Boolean).join(' ');
+    return `<tr data-id="${e.id}"${cls ? ` class="${cls}"` : ''}>` +
+      `<td class="c-rank">${rank}</td>` +
+      `<td class="c-model"><span class="model-cell">${iconHTML(e)}<span class="model">${esc(e.model)}</span></span></td>` +
+      `<td class="c-harness">${harness}</td>` +
+      `<td class="c-effort">${effortHTML(e.effort)}</td>` +
+      `<td class="c-resolve">${resolveHTML(e)}</td>` +
+      numTD('c-cost', 'Cost / task', fmtCost(e.cost), e.cost != null ? `$${+e.cost.toFixed(4)} per task` : '') +
+      numTD('c-tokens', 'Output tokens', fmtTokens(e.tokens), e.tokens != null ? `${fmtInt(e.tokens)} output tokens per task` : '') +
+      numTD('c-turns', 'Turns', fmtTurns(e.turns), '') +
+      '</tr>';
+  }
+
+  function renderTable() {
+    const table = $('#lb');
+    table.classList.toggle('has-err', data.hasErr);
+    table.style.setProperty('--n', String(data.scale.ticks.length - 1));
+    $('#lb-body').innerHTML = rows.length
+      ? rows.map(rowHTML).join('')
+      : '<tr class="empty"><td colspan="8"><p>No configurations match these filters.</p><button type="button" class="btn" data-reset>Reset filters</button></td></tr>';
+    const { max, ticks } = data.scale;
+    $('#lb-foot').innerHTML = rows.length
+      ? '<tr aria-hidden="true"><td colspan="4"></td><td class="c-resolve"><div class="rr"><span class="rr-val"></span><span class="rr-track rr-axis">' +
+        ticks.map(t => `<span style="left:${r1(t / max * 100)}%">${t}%</span>`).join('') +
+        '</span></div></td><td colspan="3"></td></tr>'
+      : '';
+    $('#table-note').hidden = !rows.some(e => e.partial);
+  }
+
+  /* =================================================================
+     Chart: resolve rate against cost, output tokens or turns
+     ================================================================= */
+  function linTicks(lo, hi, count) {
+    const raw = (hi - lo) / Math.max(1, count);
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || 10 * mag;
+    const out = [];
+    for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + step * 1e-9; i++) out.push(+(i * step).toFixed(10));
+    return out;
+  }
+  function logTicks(lo, hi, count) {
+    for (const seq of [[1, 2, 5], [1, 3], [1]]) {
+      const out = [];
+      for (let p = Math.floor(Math.log10(lo)); p <= Math.ceil(Math.log10(hi)); p++) {
+        for (const m of seq) { const v = +(m * Math.pow(10, p)).toPrecision(6); if (v >= lo && v <= hi) out.push(v); }
+      }
+      if (out.length <= count || seq.length === 1) return out;
+    }
+    return [];
+  }
+  // Groups of points that share model+harness and differ only by effort level,
+  // each sorted by ascending resolve rate so the connecting line is always
+  // monotonically increasing — these are what the chart connects with a
+  // line, never two different models/harnesses.
+  function effortGroups(pts) {
+    const byKey = new Map();
+    for (const p of pts) {
+      const key = p.model + '\u0000' + p.harness;
+      (byKey.get(key) || byKey.set(key, []).get(key)).push(p);
+    }
+    return Array.from(byKey.values())
+      .filter(g => g.length > 1)
+      .map(g => g.slice().sort((a, b) => a.resolve - b.resolve));
+  }
+
+  const labelInner = p => esc(p.model) + (p.effort ? ` <tspan class="eff">${esc(effortLabel(p.effort))}</tspan>` : '');
+  const labelCache = new Map();
+  let measureEl = null;
+  function labelWidth(p) {
+    const key = p.model + '\u0000' + p.effort;
+    if (labelCache.has(key)) return labelCache.get(key);
+    if (!measureEl) {
+      const svg = document.createElementNS(SVGNS, 'svg');
+      svg.setAttribute('class', 'measure');
+      svg.setAttribute('aria-hidden', 'true');
+      measureEl = document.createElementNS(SVGNS, 'text');
+      measureEl.setAttribute('class', 'pt-label');
+      svg.appendChild(measureEl);
+      document.body.appendChild(svg);
+    }
+    measureEl.innerHTML = labelInner(p);
+    let w;
+    try { w = measureEl.getComputedTextLength(); } catch (e) { w = (p.model.length + p.effort.length + 1) * 6.4; }
+    labelCache.set(key, w);
+    return w;
+  }
+
+  // Greedy label placement, highest resolve rate first -- but each provider's
+  // best-performing point is promoted to the front of the queue first, so a
+  // low-scoring family (e.g. DeepSeek) still gets at least one label instead
+  // of being crowded out entirely by higher-scoring configs from other models.
+  // A label is skipped when every candidate position collides with something.
+  function placeLabels(pts, sx, sy, key, bounds, reserved, maxLabels) {
+    const byRate = pts.slice().sort((a, b) => b.resolve - a.resolve);
+    const seenProvider = new Set();
+    const leaders = [], rest = [];
+    for (const p of byRate) {
+      if (p.provider && !seenProvider.has(p.provider)) { seenProvider.add(p.provider); leaders.push(p); }
+      else rest.push(p);
+    }
+    const order = leaders.concat(rest);
+    const boxes = reserved.slice();
+    const dots = pts.map(p => ({ id: p.id, x: sx(p[key]) - 6, y: sy(p.resolve) - 6, w: 12, h: 12 }));
+    const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const H = 13;
+    let out = '', placed = 0;
+    for (const p of order) {
+      if (placed >= maxLabels) break;
+      const px = sx(p[key]), py = sy(p.resolve), w = labelWidth(p);
+      const options = [
+        { bx: px + 9, by: py - H / 2, tx: px + 9, anchor: 'start' },
+        { bx: px - 9 - w, by: py - H / 2, tx: px - 9, anchor: 'end' },
+        { bx: px - w / 2, by: py - 9 - H, tx: px, anchor: 'middle' },
+        { bx: px - w / 2, by: py + 9, tx: px, anchor: 'middle' },
+      ];
+      for (const o of options) {
+        const box = { x: o.bx - 2, y: o.by - 1, w: w + 4, h: H + 2 };
+        if (box.x < bounds.l || box.x + box.w > bounds.r || box.y < bounds.t || box.y + box.h > bounds.b) continue;
+        if (boxes.some(b => hit(b, box)) || dots.some(d => d.id !== p.id && hit(d, box))) continue;
+        boxes.push(box);
+        out += `<text class="pt-label" data-id="${p.id}" x="${r1(o.tx)}" y="${r1(o.by + H - 3)}" text-anchor="${o.anchor}">${labelInner(p)}</text>`;
+        placed++;
+        break;
+      }
+    }
+    return out;
+  }
+
+  function renderChart() {
+    const plot = $('#plot');
+    const W = Math.floor(plot.clientWidth);
+    if (!data || !W) return;
+    const key = state.x, M = METRICS[key];
+    const small = W < 620;
+    const H = Math.round(clamp(W * 0.42, 280, 430));
+    const pad = { t: 30, r: small ? 10 : 18, b: 46, l: 46 };
+    const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+    const xd = data.domains[key], yd = data.yDomain;
+
+    $('#chart-title').textContent = `Resolve rate vs. ${M.label}`;
+    const pts = rows.filter(e => e.resolve != null && e[key] != null && (!M.log || e[key] > 0));
+    const noRate = rows.filter(e => e.resolve == null).length;
+    const noX = rows.length - pts.length - noRate;
+
+    if (!xd || !pts.length) {
+      plot.innerHTML = `<div class="chart-empty">${rows.length ? `No configuration has ${M.label} in this view.` : 'No configurations match these filters.'}</div>`;
+      plot.setAttribute('aria-label', 'Empty chart');
+      $('#chart-note').textContent = '';
+      hideTip();
+      return;
+    }
+
+    const lx = M.log ? Math.log10 : v => v;
+    const x0 = lx(xd[0]), x1 = lx(xd[1]);
+    const sx = v => pad.l + (lx(v) - x0) / (x1 - x0) * iw;
+    const sy = v => pad.t + (1 - (v - yd[0]) / (yd[1] - yd[0])) * ih;
+    const groups = effortGroups(pts);
+    const yTicks = linTicks(yd[0], yd[1], small ? 4 : 6);
+    const xTicks = M.log
+      ? logTicks(xd[0], xd[1], Math.max(3, Math.floor(iw / 72)))
+      : linTicks(xd[0], xd[1], Math.max(3, Math.floor(iw / 90)));
+
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="${SVGNS}">`;
+    s += '<g class="grid">';
+    for (const t of yTicks) { const y = r1(sy(t)); s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}"${Math.abs(t - yd[0]) < 1e-9 ? ' class="base"' : ''}/>`; }
+    for (const t of xTicks) { const x = r1(sx(t)); s += `<line x1="${x}" x2="${x}" y1="${pad.t}" y2="${pad.t + ih}"/>`; }
+    s += '</g>';
+    for (const t of yTicks) s += `<text class="tick" x="${pad.l - 8}" y="${r1(sy(t)) + 4}" text-anchor="end">${+t.toFixed(2)}%</text>`;
+    for (const t of xTicks) s += `<text class="tick" x="${r1(sx(t))}" y="${pad.t + ih + 18}" text-anchor="middle">${esc(tickLabel(key, t))}</text>`;
+    s += '<text class="axis-title" x="0" y="13">Resolve rate</text>';
+    s += `<text class="axis-title" x="${W - pad.r}" y="${H - 5}" text-anchor="end">${esc(M.axis)}</text>`;
+    s += `<g class="better" transform="translate(${pad.l + 10},${pad.t + 10})"><path d="M8 8 1 1M1 5.6V1h4.6"/><text x="14" y="9">More efficient</text></g>`;
+    s += '<g class="effort-lines">';
+    for (const g of groups) {
+      s += `<polyline class="effort-line" style="stroke:${colorVar(g[0].provider)}" points="${g.map(p => `${r1(sx(p[key]))},${r1(sy(p.resolve))}`).join(' ')}"/>`;
+    }
+    s += '</g>';
+    const rDot = small ? 6.5 : 8;
+    s += '<g class="pts">';
+    for (const p of pts) {
+      const x = r1(sx(p[key])), y = r1(sy(p.resolve));
+      s += `<g class="pt" data-id="${p.id}" data-x="${x}" data-y="${y}" transform="translate(${x},${y})">` +
+        `<circle class="hit" r="12"/><circle class="pt-dot" r="${rDot}" style="fill:${colorVar(p.provider)}"/></g>`;
+    }
+    s += '</g>';
+    const reserved = [{ x: pad.l + 6, y: pad.t + 4, w: 104, h: 20 }];
+    const bounds = { l: pad.l + 2, r: W - 2, t: 18, b: pad.t + ih - 2 };
+    const providerCount = new Set(pts.map(p => p.provider).filter(Boolean)).size;
+    const baseMax = small ? 5 : W < 900 ? 9 : 12;
+    s += '<g class="labels">' + placeLabels(pts, sx, sy, key, bounds, reserved, Math.max(baseMax, providerCount)) + '</g>';
+    s += '</svg>';
+    plot.innerHTML = s;
+
+    plot.setAttribute('aria-label', `Scatter plot of resolve rate against ${M.label} for ${pts.length} ${plural(pts.length, 'configuration')}.`);
+    let note = `Lines connect the same model and harness across effort levels.`;
+    const windowed = data.time && data.time.dated;
+    const skipped = [];
+    if (noX) skipped.push(`${noX} ${plural(noX, 'configuration')} without ${M.label}`);
+    if (noRate) skipped.push(`${noRate} ${noX ? '' : plural(noRate, 'configuration') + ' '}${windowed ? 'without results in this window' : 'without a resolve rate'}`);
+    if (skipped.length) note += ` ${skipped.join(' and ')} ${noX + noRate === 1 ? "isn't" : "aren't"} plotted.`;
+    $('#chart-note').textContent = note;
+
+    if (state.active != null) setActive(state.active, false);
+  }
+
+  /* ---------- Linked highlight and tooltip ---------- */
+  function setActive(id, withTip) {
+    state.active = id;
+    for (const tr of $$('#lb-body tr.is-active')) tr.classList.remove('is-active');
+    const svg = $('#plot svg');
+    if (svg) for (const n of svg.querySelectorAll('.is-active')) n.classList.remove('is-active');
+    if (id == null) { if (svg) svg.classList.remove('has-active'); hideTip(); return; }
+    const tr = $(`#lb-body tr[data-id="${id}"]`);
+    if (tr) tr.classList.add('is-active');
+    const g = svg ? svg.querySelector(`.pt[data-id="${id}"]`) : null;
+    if (svg) svg.classList.toggle('has-active', !!g);
+    if (g) {
+      g.classList.add('is-active');
+      const label = svg.querySelector(`.pt-label[data-id="${id}"]`);
+      if (label) label.classList.add('is-active');
+    }
+    if (withTip && g) showTip(data.byId.get(id), g); else hideTip();
+  }
+
+  function tipHTML(e) {
+    const k = state.x;
+    const line = (key, label, value) =>
+      `<dt${key === k ? ' class="hl"' : ''}>${label}</dt><dd${key === k ? ' class="hl"' : ''}>${value == null ? '—' : esc(value)}</dd>`;
+    const sub = (e.provider ? `<span>${esc(e.provider)}</span>` : '') +
+      (e.harness ? `<span class="harness"><i class="swatch" style="--sw:${colorVar(e.provider)}"></i>${esc(e.harness)}</span>` : '') +
+      (e.effort ? effortHTML(e.effort) : '');
+    return `<div class="tip-head">${iconHTML(e)}${e.rank != null ? `<span class="tip-rank">#${e.rank}</span>` : ''}<span class="tip-model">${esc(e.model)}</span></div>` +
+      (sub ? `<div class="tip-sub">${sub}</div>` : '') +
+      '<dl>' +
+      line('resolve', 'Resolve rate', e.resolve == null ? null : fmtPct(e.resolve) + (e.err != null ? ` ± ${e.err.toFixed(1)}` : '')) +
+      line('cost', 'Cost per task', fmtCost(e.cost)) +
+      line('tokens', 'Output tokens per task', e.tokens == null ? null : fmtInt(e.tokens)) +
+      line('turns', 'Turns per task', e.turns == null ? null : fmtTurns(e.turns) + (e.turnsErr != null ? ` ± ${e.turnsErr.toFixed(1)}` : '')) +
+      '</dl>' +
+      (e.partial ? `<p class="tip-note">Run on ${fmtInt(e.covered)} of ${fmtInt(data.window.tasks)} tasks in this window.</p>` : '');
+  }
+  function showTip(e, g) {
+    const tip = $('#tip'), plot = $('#plot');
+    tip.innerHTML = tipHTML(e);
+    tip.hidden = false;
+    const x = +g.dataset.x, y = +g.dataset.y;
+    const cw = plot.clientWidth, ch = plot.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = x + 16;
+    if (left + tw > cw) left = x - 16 - tw;
+    left = clamp(left, 0, Math.max(0, cw - tw));
+    const top = clamp(y - th / 2, 0, Math.max(0, ch - th));
+    tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+  }
+  function hideTip() { const tip = $('#tip'); if (tip) tip.hidden = true; }
+
+  /* =================================================================
+     Page chrome
+     ================================================================= */
+  function renderHero() {
+    const { meta, entries, models, harnesses } = data;
+    const name = meta.name || 'SWE-ristretto';
+    for (const n of $$('[data-bind="name"]')) n.textContent = name;
+    document.title = `${name} leaderboard`;
+    if (meta.description) $('#lede').textContent = meta.description;
+    $('#stat-tasks-wrap').hidden = !data.totalTasks;
+    $('#stat-tasks').textContent = data.totalTasks ? fmtInt(data.totalTasks) : '—';
+    $('#stat-repos-wrap').hidden = !data.totalRepos;
+    $('#stat-repos').textContent = data.totalRepos ? fmtInt(data.totalRepos) : '—';
+    $('#stat-models').textContent = fmtInt(models.length);
+    $('#stat-harnesses').textContent = fmtInt(harnesses.length);
+    $('#stat-configs').textContent = fmtInt(entries.length);
+    const updated = fmtDate(meta.updated);
+    $('#foot-updated').textContent = updated ? `Updated ${updated}.` : '';
+  }
+
+  function renderSummary() {
+    const { entries, models, harnesses, meta } = data;
+    let s = `${fmtInt(entries.length)} ${plural(entries.length, 'configuration')} of ${fmtInt(models.length)} ${plural(models.length, 'model')}`;
+    if (harnesses.length) s += ` across ${fmtInt(harnesses.length)} ${plural(harnesses.length, 'harness', 'harnesses')}`;
+    if (data.totalTasks) s += `, evaluated on ${fmtInt(data.totalTasks)} ${plural(data.totalTasks, 'task')}`;
+    s += '.';
+    const updated = fmtDate(meta.updated);
+    if (updated) s += ` Updated ${updated}.`;
+    if (data.local) s += ` Showing ${data.source} from your computer.`;
+    $('#summary').textContent = s;
+  }
+
+  function renderNews() {
+    const items = data.meta.news, LIMIT = 5;
+    $('#news').hidden = !items.length;
+    $('#nav-news').hidden = !items.length;
+    $('#news-list').innerHTML = items.map((n, i) => {
+      const date = n.date ? `<time datetime="${esc(n.date)}">${esc(fmtDate(n.date, 'short'))}</time>` : '<span></span>';
+      return `<li${i >= LIMIT ? ' hidden data-more' : ''}>${date}<p>${esc(n.text)}</p></li>`;
+    }).join('');
+    const more = $('#news-more');
+    more.hidden = items.length <= LIMIT;
+    more.onclick = () => { for (const li of $$('#news-list [data-more]')) li.hidden = false; more.hidden = true; };
+  }
+
+  function renderCount() {
+    const total = data.entries.length;
+    const filtered = !!(state.q.trim() || state.harness || state.effort);
+    $('#count').textContent = state.view === 'best'
+      ? `${fmtInt(rows.length)} ${plural(rows.length, 'model')}, best configuration each`
+      : filtered ? `${fmtInt(rows.length)} of ${fmtInt(total)} configurations` : `${fmtInt(total)} ${plural(total, 'configuration')}`;
+    $('#reset').hidden = !(filtered || state.view !== 'all');
+  }
+
+  function showError(err) {
+    const kind = err && err.kind;
+    let title, msg, hint = '';
+    if (kind === 'network') {
+      title = `${DATA_URL} couldn't be loaded`;
+      msg = location.protocol === 'file:'
+        ? 'This page was opened straight from disk, and browsers stop pages opened that way from reading other files.'
+        : `The request for ${DATA_URL} failed before the server answered.`;
+      hint = 'Serve this folder over HTTP instead: run <code>python3 -m http.server</code> inside it, then open <code>http://localhost:8000</code>.';
+    } else if (kind === 'http') {
+      title = err.status === 404 ? `${DATA_URL} not found` : `${DATA_URL} couldn't be loaded`;
+      msg = err.status === 404
+        ? `The page reads its results from ${DATA_URL} in its own folder, and the server answered 404. Place the file next to this page.`
+        : `The server answered HTTP ${err.status} when the page requested ${DATA_URL}.`;
+    } else if (kind === 'parse') {
+      title = `${err.source || DATA_URL} isn't valid JSON`;
+      msg = `The parser stopped with: ${err.message}`;
+      hint = 'Look for a trailing comma, a comment or an unquoted key near that position.';
+    } else if (kind === 'schema') {
+      title = 'No results to show';
+      msg = err.message;
+      hint = 'Each entry looks like <code>{"model": "…", "harness": "…", "effort": "MEDIUM", "results": [{"task": "…", "resolved": true, "cost": 1.84, "output_tokens": 24100, "turns": 41}]}</code>.';
+    } else {
+      title = "Results couldn't be displayed";
+      msg = String((err && err.message) || err);
+    }
+    $('#err-title').textContent = title;
+    $('#err-msg').textContent = msg;
+    $('#err-hint').innerHTML = hint;
+    $('#err-hint').hidden = !hint;
+    $('#lb-ui').hidden = true;
+    $('#load-error').hidden = false;
+    $('#summary').textContent = 'No results loaded.';
+    hideTip();
+  }
+
+  /* =================================================================
+     Controls, URL state, theme, file drop
+     ================================================================= */
+  function buildControls() {
+    const seg = $('#harness-seg');
+    seg.hidden = data.harnesses.length === 0;
+    // No swatch here: color now encodes model family (provider), not harness,
+    // so a per-harness swatch would be misleading (every harness button would
+    // just show the neutral fallback color).
+    seg.innerHTML = '<button type="button" data-h="">All</button>' +
+      data.harnesses.map(h => `<button type="button" data-h="${esc(h)}">${esc(h)}</button>`).join('');
+    $('#effort-select').innerHTML = '<option value="">All levels</option>' +
+      data.efforts.map(e => `<option value="${esc(e)}">${esc(effortLabel(e))}</option>`).join('');
+    $('#effort-wrap').hidden = data.efforts.length === 0;
+  }
+
+  function syncControls() {
+    for (const b of $$('#harness-seg button')) b.setAttribute('aria-pressed', String((b.dataset.h || '') === state.harness));
+    for (const b of $$('#view-seg button')) b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
+    for (const b of $$('#x-seg button')) b.setAttribute('aria-pressed', String(b.dataset.x === state.x));
+    $('#effort-select').value = state.effort;
+    $('#sort-select').value = `${state.sort}:${state.dir}`;
+    const q = $('#q');
+    if (q.value !== state.q) q.value = state.q;
+    for (const th of $$('#lb thead th[data-sort]')) {
+      if (th.dataset.sort === state.sort) th.setAttribute('aria-sort', state.dir === 'asc' ? 'ascending' : 'descending');
+      else th.removeAttribute('aria-sort');
+    }
+  }
+
+  function readURL() {
+    const p = new URLSearchParams(location.search);
+    state.q = p.get('q') || '';
+    state.harness = p.get('harness') || '';
+    state.effort = p.get('effort') || '';
+    state.view = p.get('view') === 'best' ? 'best' : 'all';
+    const sort = p.get('sort');
+    if (sort && DEFAULT_DIR[sort]) {
+      state.sort = sort;
+      const dir = p.get('dir');
+      state.dir = dir === 'asc' || dir === 'desc' ? dir : DEFAULT_DIR[sort];
+    }
+    const x = p.get('x');
+    if (x && METRICS[x]) state.x = x;
+    state.fromParam = p.get('from') || '';
+    state.toParam = p.get('to') || '';
+  }
+
+  // Keeps the current view in the address bar so it can be shared. Debounced,
+  // because browsers limit how often history.replaceState may be called.
+  let urlTimer = 0;
+  function scheduleURL() { clearTimeout(urlTimer); urlTimer = setTimeout(writeURL, 300); }
+  function writeURL() {
+    const p = new URLSearchParams();
+    const T = data && data.time;
+    if (T && T.dated && !(state.lo === 0 && state.hi === T.steps)) {
+      p.set('from', isoDay(T.bounds[state.lo]));
+      p.set('to', isoDay(T.bounds[state.hi] - 1));
+    }
+    if (state.q.trim()) p.set('q', state.q.trim());
+    if (state.harness) p.set('harness', state.harness);
+    if (state.effort) p.set('effort', state.effort);
+    if (state.view !== 'all') p.set('view', state.view);
+    if (state.sort !== 'resolve' || state.dir !== 'desc') { p.set('sort', state.sort); p.set('dir', state.dir); }
+    if (state.x !== 'turns') p.set('x', state.x);
+    const next = p.toString() ? '?' + p.toString() : '';
+    if (next === location.search) return;
+    try { history.replaceState(history.state, '', location.pathname + next + location.hash); } catch (e) { /* sandboxed or file: pages may refuse */ }
+  }
+
+  function initControls() {
+    $('#sort-select').innerHTML = SORT_OPTIONS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+    $('#q').addEventListener('input', ev => { state.q = ev.target.value; update(); });
+    $('#q').addEventListener('keydown', ev => { if (ev.key === 'Escape' && ev.target.value) { state.q = ''; update(); } });
+    $('#harness-seg').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { state.harness = b.dataset.h || ''; update(); } });
+    $('#view-seg').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { state.view = b.dataset.view; update(); } });
+    $('#x-seg').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { state.x = b.dataset.x; update(); } });
+    $('#effort-select').addEventListener('change', ev => { state.effort = ev.target.value; update(); });
+    $('#sort-select').addEventListener('change', ev => { const [k, d] = ev.target.value.split(':'); state.sort = k; state.dir = d; update(); });
+    $('#lb thead').addEventListener('click', ev => {
+      const th = ev.target.closest('th[data-sort]');
+      if (!th) return;
+      const k = th.dataset.sort;
+      if (state.sort === k) state.dir = state.dir === 'asc' ? 'desc' : 'asc';
+      else { state.sort = k; state.dir = DEFAULT_DIR[k]; }
+      update();
+    });
+    $('#reset').addEventListener('click', resetFilters);
+    $('#lb-body').addEventListener('click', ev => { if (ev.target.closest('[data-reset]')) resetFilters(); });
+    document.addEventListener('keydown', ev => {
+      if (ev.key !== '/' || ev.metaKey || ev.ctrlKey || ev.altKey || $('#lb-ui').hidden) return;
+      const t = ev.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      ev.preventDefault();
+      $('#q').focus();
+    });
+
+    // Hovering a row highlights its point; hovering a point highlights its row.
+    const body = $('#lb-body'), plot = $('#plot');
+    body.addEventListener('pointerover', ev => {
+      if (ev.pointerType === 'touch' || !data) return;
+      const tr = ev.target.closest('tr[data-id]');
+      if (tr && +tr.dataset.id !== state.active) setActive(+tr.dataset.id, false);
+    });
+    body.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'touch' && data) setActive(null); });
+    plot.addEventListener('pointerover', ev => {
+      if (ev.pointerType === 'touch' || !data) return;
+      const g = ev.target.closest('.pt');
+      if (g) setActive(+g.dataset.id, true);
+    });
+    plot.addEventListener('pointerout', ev => {
+      if (ev.pointerType === 'touch' || !data || !ev.target.closest('.pt')) return;
+      const to = ev.relatedTarget;
+      if (to && to.closest && to.closest('.pt')) return;
+      setActive(null);
+    });
+    plot.addEventListener('pointerdown', ev => {
+      if (ev.pointerType !== 'touch' || !data) return;
+      const g = ev.target.closest('.pt');
+      setActive(g ? +g.dataset.id : null, true);
+    });
+    document.addEventListener('pointerdown', ev => {
+      if (ev.pointerType === 'touch' && state.active != null && !ev.target.closest('#plot')) setActive(null);
+    });
+
+    // A model icon that fails to load is swapped for its monogram.
+    document.addEventListener('error', ev => {
+      const img = ev.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      const box = img.closest('.mi');
+      if (!box) return;
+      failedIcons.add(img.getAttribute('src'));
+      box.classList.add('failed');
+    }, true);
+
+    // Redraw the chart when its width changes.
+    let lastW = 0;
+    const onResize = () => {
+      const w = Math.floor(plot.clientWidth);
+      if (w && w !== lastW) { lastW = w; requestAnimationFrame(renderChart); }
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(plot);
+    else window.addEventListener('resize', onResize);
+  }
+
+  function initTheme() {
+    const btn = $('#theme-toggle');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const current = () => document.documentElement.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light');
+    const sync = () => {
+      const label = current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    };
+    btn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* storage unavailable */ }
+      sync();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+    sync();
+  }
+
+  // A results file can also be dropped anywhere on the page, or picked from the error panel.
+  function initDrop() {
+    const drop = $('#drop'), input = $('#file-input');
+    const hasFiles = ev => !!ev.dataTransfer && Array.from(ev.dataTransfer.types || []).includes('Files');
+    input.addEventListener('change', () => { const f = input.files && input.files[0]; if (f) readFile(f); input.value = ''; });
+    drop.addEventListener('dragenter', ev => { if (hasFiles(ev)) drop.classList.add('is-over'); });
+    drop.addEventListener('dragleave', ev => { if (!drop.contains(ev.relatedTarget)) drop.classList.remove('is-over'); });
+    window.addEventListener('dragover', ev => { if (hasFiles(ev)) ev.preventDefault(); });
+    window.addEventListener('drop', ev => {
+      if (!hasFiles(ev)) return;
+      ev.preventDefault();
+      drop.classList.remove('is-over');
+      const f = ev.dataTransfer.files[0];
+      if (f) readFile(f);
+    });
+  }
+
+  /* =================================================================
+     Start
+     ================================================================= */
+  readURL();
+  initTheme();
+  initControls();
+  initWindow();
+  initDrop();
+  syncControls();
+  load();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { labelCache.clear(); if (data) { renderChart(); renderAxis(); } });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+You are fixing a bug in this Java repository. Resolve the issue described below by editing the source code.
+
+<pr_description>
+{{ problem_statement }}
+</pr_description>
+
+You have shell access and can edit files. A suggested workflow:
+
+1. Explore the repository to understand its layout and locate the code the issue references.
+2. Reproduce the issue (write a small script or run the failing test that demonstrates it).
+3. Edit the source code to fix the bug.
+4. Re-run your reproduction to confirm the fix works, and consider edge cases.
+
+Rules:
+- Edit source code only. Do not add, remove, or modify test files - the harness will apply its own tests to validate your fix.
+- Do not access the internet. Never fetch or search github.com, githubusercontent.com, codeload.github.com, api.github.com, or any other GitHub-hosted domain or mirror - this includes looking up the issue's own pull request, diff, patch, or commit history. Solve the issue using only the repository contents already in your working directory.
+- You may run the project's existing build and test commands (mvn, ./mvnw, gradle, ./gradlew, etc.) as many times as you need to verify your fix.
+- When done, leave your changes uncommitted in the working tree. The harness captures your patch via git diff.

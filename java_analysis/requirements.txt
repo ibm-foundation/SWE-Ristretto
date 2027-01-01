@@ -1,0 +1,13 @@
+tqdm
+
+# Complexity backend: tree-sitter (default, used by --complexity-backend treesitter)
+tree-sitter
+tree-sitter-java
+
+# Complexity backend: cldk (optional, used by --complexity-backend cldk)
+# Pulls in its own Java/WALA-backed analysis engine.
+# cldk
+
+# PR task classification (label_pr.py)
+openai
+python-dotenv

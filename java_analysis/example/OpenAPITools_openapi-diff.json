@@ -1,0 +1,130 @@
+{
+  "repo_name": "OpenAPITools/openapi-diff",
+  "repo_url": "https://github.com/OpenAPITools/openapi-diff",
+  "language": "Java",
+  "instance_id": 0,
+  "analysis_timestamp": "2026-08-26T19:21:13.353141",
+  "build_system": "Maven",
+  "java_version": "1.8",
+  "dependencies": [],
+  "tags": {
+    "platform": [
+      "java-ee"
+    ],
+    "architecture": [],
+    "java-version": [
+      "java-8"
+    ],
+    "framework": [
+      "oauth2",
+      "kubernetes",
+      "docker",
+      "slf4j",
+      "logback",
+      "junit-5",
+      "maven",
+      "apache-commons"
+    ]
+  },
+  "frameworks": {
+    "java-ee": {
+      "detected": true,
+      "confidence": "low",
+      "version": "",
+      "dimension": "platform",
+      "category": "platform"
+    },
+    "java-8": {
+      "detected": true,
+      "confidence": "high",
+      "version": "1.8",
+      "dimension": "java-version",
+      "category": "java-version"
+    },
+    "oauth2": {
+      "detected": true,
+      "confidence": "low",
+      "version": "",
+      "dimension": "framework",
+      "category": "security"
+    },
+    "kubernetes": {
+      "detected": true,
+      "confidence": "low",
+      "version": "",
+      "dimension": "framework",
+      "category": "cloud-infrastructure"
+    },
+    "docker": {
+      "detected": true,
+      "confidence": "low",
+      "version": "",
+      "dimension": "framework",
+      "category": "cloud-infrastructure"
+    },
+    "slf4j": {
+      "detected": true,
+      "confidence": "low",
+      "version": "",
+      "dimension": "framework",
+      "category": "observability"
+    },
+    "logback": {
+      "detected": true,
+      "confidence": "medium",
+      "version": "",
+      "dimension": "framework",
+      "category": "observability"
+    },
+    "junit-5": {
+      "detected": true,
+      "confidence": "low",
+      "version": "",
+      "dimension": "framework",
+      "category": "testing"
+    },
+    "maven": {
+      "detected": true,
+      "confidence": "low",
+      "version": "",
+      "dimension": "framework",
+      "category": "build"
+    },
+    "apache-commons": {
+      "detected": true,
+      "confidence": "low",
+      "version": "",
+      "dimension": "framework",
+      "category": "utility"
+    }
+  },
+  "patterns": {
+    "dependency_injection": {
+      "detected": true,
+      "count": 0
+    }
+  },
+  "status": "success",
+  "complexity_treesitter": {
+    "is_multi_module": true,
+    "build_system": "Maven",
+    "modules": [
+      "core",
+      "cli",
+      "maven",
+      "maven-example"
+    ],
+    "module_count": 4,
+    "total_java_files": 166,
+    "total_lines": 16408,
+    "total_classes": 171,
+    "total_methods": 1464,
+    "total_fields": 550,
+    "total_cyclomatic_complexity": 2532,
+    "avg_methods_per_class": 8.56,
+    "avg_fields_per_class": 3.22,
+    "avg_cyclomatic_complexity": 1.73,
+    "max_cyclomatic_complexity": 62
+  },
+  "html_report": "OpenAPITools_openapi-diff.html"
+}

@@ -1,7 +1,5 @@
 # MAINTAINERS
 
-Mo McElaney - mmcelaney@us.ibm.com
+Michele Merler - mimerler@us.ibm.com
 
-JJ Asghar - jja@ibm.com
-
-Brad Topol - btopol@us.ibm.com
+Andrew De Angelis - Andrew.De.Angelis@ibm.com

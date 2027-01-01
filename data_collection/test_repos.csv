@@ -1,0 +1,3 @@
+project,status,java-version,build-system
+TheAlgorithms_Java,success,11.0.26-sem,maven
+dromara_liteflow,success,8.0.452-tem,maven
