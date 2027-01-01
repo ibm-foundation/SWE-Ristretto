@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Java SWE-Bench Datasets — Comparative Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --logo: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOsAAAEUCAMAAAD9ZzGfAAAAwFBMVEUAAACbaNr59PqaaNioW6uRa82aatF4drp7e/wAAP/QqeD/AP9+fX3//v65iNjEg8iaa7asn+5/P7/8fvyaabnsnKN9FPzjeHK8gc7/AADSnNupqazVd51/Bn/xnHChZ3X//wAA///yaRW/P7+yO+6QY7zBf8j/oRX//3E/P78ZXV0A/wB/AACodhIAAH8zZpkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD87M7cAAAAMHRSTlMA/f8hCF6iBQMB/wECAf9OVgwEApQSAhFWARUDIAILDwEBBwQE31YHBAQEAQIFAgVoS1rpAAAOzklEQVR42u1dB3fbug6mCopDpByPjCZpRtu71/v//+5JtqQQIDXsWLZEG+fc29pxan8GiA2QsZFJQfl/q1n8pBiDghgz0UMFBiIpSDypPHKonEGyI8Fs7AJcQ02SlEHMUC3sBHhHoHTUh9WBmkAh0RFDTZMLwQrOYS1plUeribXCUFO2ipatG3RYCxGOWIJzdFgTnsfsS2Culs5irA6TFPiw/hIt1Bzr4JTJSzGtImb30Kw4VsER6yWO2BqzZS3oHUlw1FCRZoKog7k1EmHYxOxFoFguZi+CYlUs5hDdsifXEY5aMXFXNaXF6Y0aa+pijZqxyj2uUbvCl4Y1uRis9oKwEhm+JN0UdWkD2RzBo668btgKhTlRg11j3//+Ynx/EbdywikYKIT6UvISIm5NrFEtJ+5GiRVOD5uYWyXe1Qblh1XMDT8XlPdnVkNyMWlTCbhXImp/Atdf45ZiTptgInYoHkhrCKztxTC2cIsfYwYrLqa2Lg1tcHq+FIei1E/xesY5zxHW5B/5Ei1YdY+lOOqwnfbppRFLMekgLiOeeK2s1iy5GF9RqRWR4og7CrhneCImhcGmkXcACayeIpZisyY9p/xypBjyuDNt4mJO7DOKeKKvyLrFLB71eChogTrZYgarSJNt1Iw1uPocdTULrlgvAau5Yo0QK79ijYRy7dTZRR51dxfyJUTcXfEKd8XH7ftfTpwDm/RCyjpMG5QkjnoOS5EJ0YjzTWvaOREvX8noeswWJ1cc5/0jbk4E2jUR75CzJeWcVbyJNb9lIlrFlOdPyaX0/QDt54q50kxKdPJiCs08au9wg6e5o47lXOsa+eB6EeI0YFN2H/v6VqMYiILgEeJf3npZZMudvPb6PVzpSle60pWudKUrzdFLBzkf+iTSecWKn6gJKca+pTOi4hMfGg1zxvEczeSpQPtyIFchmRuJu5dDStYbxpP5kTgkK5lbmcyRlgcUrTlbzhJrku9venA3w4yI781YPUPFVAux3FszzRWr2HtnBWer2WLdXzXdXChWmDqlR8MqJu/1PxwPKwCfNh0R68RrpJbdXRDW1yvWKLE+XLFeDtZcqUpNK5t3YmXzxmrJkr51e2F7vnxNvhdPbJMTDzwVW0pB/r7NKvHoZNiUQd03gfOCQpRA79XcsSo3NSZsCTQcFsA2Wo0Ia1emV6QFtLwL6+2ssKbdIR9n9N5k7t52Myu+9ge4tNsTYb2NCmuZfrtvzcFMHavcN22fIg2FsIqJN6nvjbW8Hc84WGFOWPeuUdw6ZzZ2rO5AxSYOrOly+W25XIogWBsPVpHKZppLFq6xp411XqvxmWPd+oNMyiKiqxopUl8/zRIrBCrsSpmmo8DoVc6eCdr6GnuDsaqJY009b8Ef+gFDXiZ+NG7DfPhKN0uKVfgD066IZbPnGd0TYmaEVbA2OVwxhV4o732sbNpY8dCa+Kt9aA3Yt6Cv6Dz3zh7ng3XFOkYm8LrNytFHa3N/TJ2vydArSBVa4JHw7ew46pd4Y3Y2WJemc2rtF3ITFVCsfNrbHxDWbz2f9fvKa4eaLda7nmUr2BhvD6dyldPEBzcR1qcerM8o2JW73/86m4lyhLWPLUa/0rUAgJcrTRqrdm9H6B2ola7Z2bb0AZbhKWPNcVm9Dyt4K7JgPoPWqHWyP7+LFgwJD+u0Ax3EqP6cp8VVAkWw3k56xx3Bynux0tAcJdd+nXRIh7Aue9sRrSexONb/azZYv/YeNx+rQdEPnw1WOABrQWJo8HB2cj6p2her3H5bt/MwsI+ueS0ksC8k457NKZ66ncfirBxlTHnvnkXw/CZ8W+tywoEOXlPXv+4W+Yg32/QaYFZPF6vdz+sx+t1bCbbGWPVkM04b//x1H1eOsoae2zjllWjkLvM+rFJ7sXrhFcp5YJXYOPYZjHv81VSw7K+zwIoypnfsoe/VELpa+PHWfXKqBjZn7yg53GNyfpKjyQ+RjfNFr2/u+esJyHLuaibxygNu5nQj2DWuxpi+ww2hu+JIclFNVjWle2BVIJAIv9T/yBLdRzVRrKt9xE+SG9514488zMHoaKxWYLjOTlLdYFL5PNbm/urr1VYXi+Pq+0vQIZlqKjEn9rIL6yNee+xOj+K7tyYarcs9XNkNrr+7oS4Oat/09LGKTvNK2lGR64zdKTnNejPyeG47PR6yuBuMcgND1/tXk7xY4VH7WYYhxomaJ8P+mPx9tIoNvdSDXCiQ3HGLf4zkYz1JEcZq2A4L0UsRWHcIOCgzdawdiRrNu6+IlsH4p/wSzjzGDCroCAnTdswMbHCf6Z1W1E7fTb1pQg86rmbtXenuv1IHJfyX8y8eqA6mJqpJtlkb2rC48YyKwZ6TrryP868UqbtBcSfit/CmKkOhJq8B+0liw5AHeq4FXDLAsPA1yDqnUHmI/1hRv9bMPj/Wp5DXFE7YW/OeJr2HtYT1il7zXMnE2dew/VN/Ptk6YfThBIuw/HfGtkJD8KSfgTb1cVI9QQ4PQP3Z5ljduq/atRYrfXYhzllATUrfa1ozSaGCbYmFaHVdVdw+u2ramb8XzArpm1XKFdHerqiRkNTaT5kzH9hVrrwKnW9dZWBO5a6jdUQ/BHwwfmZNXDuz2EyQPgcj2Z3woXaUQP4MJYnPjtXIUFbXlU5bthkmPlTbGcu7X93D7rX6zMqpQZUj62qQ+PpT6yLv6X1STwErfGar88FBF4lusBYxDPgfUDz3ZVZIJXczAayC78yGJY0SvNG+oVUEKVN9iRVcXv+3GV6ZgDO80qGCeoGYBzixZJveVIMKFra47WLsIsuyxWI8R0LVXpObVtPbL4AXbm3oow3aEJkj5VTba9kuxNmXhjLnqQy/xH24aH78xafAOzQeDdDEdrnfJg2vWRhUPkY9XQm3u2aKzVMLS/EnrSCRD00ell/FIvDLLVjr61NxFv9/7L9N4cKm4RHmgSkVCAzvkA6LIFPdz9qNtXk4DGud90JxSfpSfq4g0lJ+B6Z774OOWIsQV9xcFJRlGOsC8z5rw5phCgwsy60WzvUrYV1wLL0cEL0fnL66R0Jch7mKt7F14T4MHdgMM+zjuC7IuW7Rwjwgb3/wtO3l++TwcfMTNJohDbMV6d+Fw0nCfP+4kpe1ULBPKUnbTDFT+5RmLPGwIZDVSno+awDrwv/ZEKyCbyqoA3aFLNm+7Tu4DluHuoEgtl0GXXAZNkh7Yt3DTS2YuvftYTxYzuV+ENuONSPW1gHl/NIQrJVmYrLv7oFy6cIhq8Mh8et+gfX/7Z/V/UmJjX08/DiuQ7DW5f3esDL9gx3UumPe0DdbXQQBnoldeLopCQvq9vHCO8oDsNYhDuhOEV5KdmBFBsi177JKvKZB85p1Y81qrFkQa9bDVl4nh7qQcnZw7QlXpIWsD/xzi9sUcPwz5PPWiGuRHszXtOmVbNXCIuXbEOBQsgzLkamCHdHl+GetWLNakonW8nxEj8l5zlrOT4OUMfapuxuxJk71rq1rY6HbIc4WvhAvqpNaI3FZuejzhkWzwYW3WRmm+ecadiwJ7FaBakoYrYe1Ft4v5M9BWKEKXWVb5MbM52vEyJ0oYsVdYUe1ROyLzAebffCTYs6SgTLc5B5MPoLwNrUCvQxkJ/KufGIV5yywjkVx+eJDpAfpYdA22NJSAIVSeI/VlIRi8x8t9epQ3I6FeEH0b7YPVqZD3aJb2WXqeH3r2Ow0PVO2M8e28LEiW/OFBAU9NgcqnUgKwKI4YvyYLToP9g7981VMCKbTfXE/+46D7T5FL18bPwKrxMK1OXbPCpA34MxP0QZ1MgaCHf3FYg+sUF3Jlr+4X3vC5dH76bCrL3LbY9TDYSsjQo2FtgdrFXWvdBrSzcdsJNJ/Y9+pdophKFYSy3mPe7A2Y0PYFeZjrCCyyOw0hwepYqJZshDWrO1xD9ZmGgxfxDVOixgn3+dOooyCYEReg8mSttxLshfWOh+Bc/OFvwrjYO1hbNZ4/VvyvDz6hPeCQH64gc5hZ1Y2uImSj9MQmuOrzXjVvZjzpgUo605lk1yp97grF970JClqcMbqSxYhG+s64lmXP0tz4FTGu7DWpVNOxxNG6vMlzXlQV6lRRjELh3Sh2oaXTm7Hmto6H/E3di9G2wOH89+i7uJVCvya5JEr6WsW6JBI7sxoWGXOk0D2tMehOEp1efdOj+pRhPTj6AMiiVC27uSEkaFCMK7iZsRxC4sD1lRXWhC+j9o/AZW9MfjthR512mJNVHFV8DCj3rTZeIeA8yB3404MWYV3n5p6DfWIHU8CKqgWX0k7+qg1SQmsmnhnvKud21Qgz8fGaiD43Y7XGP/hs1iO642jD+SSGnMzgDdWe5eoHWEqUtyMPhqVU8ZWJi6HJzGqBBM3Ij3FtBBhbGP7zCjqKeWy1oo41c/zU0y8rbAs/VCNWw7jHdbC9xahvMjYjCUWvXnXl6MfWQF14ox7b3qaMWtJpViykfQTq7PfhigmaU40eJwrXE7h6kPQ0qNytblQjnyLJ1yJJumQuwwXLz/r8TfRqcKr6k96/9YzamVz7j8oe+bTIzGVrRs5XWGvjJ9yVbvRb1iKmTN8y6C62vAztN2UG25RO/UKE8CGXTiRpDlOoOU0rFOVx+G0qy6IuRPsz4/3NwCfK/pKAOXmanlyBtPq6GL+RhtU3klN5HAiaek70mN48nsVgHhJon9M4kAvDZKTRq0DItmy5Ht8lZED4WphzM+xIWCtBG1D0eujOuSqUMVLanTPcjOI32S0bUU5Vvxhyg4IGDiTfGq/eNuPUpr/7VIEFSAppRpA298vFRT4V4+pc21WWvs5cCH478f5x98CQxlP5mx32+TBxrWCu0eg0D/Mz3mNT57/e8IJ5zMvfLbfrTgd1J/srGQZE6eCevb9UdacBKyYxJYhzU4w+CvkNBYqPUrGR6+/TmZ31Io9pOPKr5rOckarmR0LbZmimNZCsMJN/R1uR9C+/Ejd3kcOaIv/lkeFuyzbvdUUrzx83PrrHLhcPd3cfE2/fr0pKL3Z/Vk8U/yt/vsH/XYTeOa3ryvF4Q2nnSZGyh41cbs+yTLr/wO1N7mn98sPRwAAAABJRU5ErkJggg==");
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; -webkit-font-smoothing: antialiased; }
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #1e293b;
+    background: #f1f4f9;
+    line-height: 1.6;
+    padding: 0;
+}
+
+.page {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    border-radius: 16px;
+    padding: 2.5rem 3rem;
+    margin-bottom: 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.header::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+    position: relative;
+}
+.header .subtitle {
+    font-size: 1rem;
+    color: #94a3b8;
+    position: relative;
+}
+.header .meta-pills {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+    position: relative;
+}
+.header .meta-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.35em 0.8em;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #cbd5e1;
+}
+.header .home-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+    text-decoration: none;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.15s ease;
+}
+.header .home-link:hover { opacity: 1; }
+.header .home-link .logo {
+    display: inline-block;
+    flex: none;
+    width: 26px;
+    aspect-ratio: 235 / 276;
+    background: var(--logo) center / contain no-repeat;
+}
+
+/* ── Section nav ─────────────────────────────────────── */
+.section-nav {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #f1f4f9;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+.nav-btn {
+    padding: 0.5rem 1.1rem;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #64748b;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+.nav-btn:hover { color: #2563eb; border-color: #93c5fd; }
+.nav-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+
+/* ── Panel sections ──────────────────────────────────── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── At a Glance table ───────────────────────────────── */
+.glance-wrapper {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.glance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 1100px;
+}
+.glance-table thead th {
+    position: sticky;
+    top: 0;
+    background: #f8fafc;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: #475569;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+}
+.glance-table thead th:first-child {
+    min-width: 160px;
+    color: #94a3b8;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.glance-table thead th .ds-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+}
+.glance-table tbody td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+}
+.glance-table tbody tr:hover {
+    background: #fafbfd;
+}
+.glance-table .row-label {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+.glance-table .val-big {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #0f172a;
+}
+.glance-table .val-sub {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    display: block;
+    margin-top: 0.15rem;
+}
+
+/* ── Dim cards (color-coded sections like AdoptOpenJDK) ─── */
+.dim-card {
+    background: var(--dim-bg);
+    border: 1px solid color-mix(in srgb, var(--dim-color) 18%, transparent);
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+}
+.dim-card:hover {
+    box-shadow: 0 6px 28px rgba(0,0,0,0.06);
+}
+.dim-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+}
+.dim-icon {
+    font-size: 1.2rem;
+    color: var(--dim-color);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.dim-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--dim-color);
+    flex: 1;
+}
+
+/* ── Bar charts ──────────────────────────────────────── */
+.bar-group { margin-bottom: 1.25rem; }
+.bar-group-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #64748b;
+    margin-bottom: 0.6rem;
+}
+.bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.45rem;
+    gap: 0.75rem;
+}
+.bar-label-text {
+    min-width: 140px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #334155;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+}
+.bar-track {
+    flex: 1;
+    height: 26px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.04);
+}
+.bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    padding: 0 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: white;
+    transition: width 0.4s ease;
+    min-width: fit-content;
+    white-space: nowrap;
+}
+.bar-value-text {
+    min-width: 80px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #64748b;
+    text-align: right;
+}
+
+/* ── Grouped bars (multi-dataset) ────────────────────── */
+.grouped-bar-section { margin-bottom: 1.75rem; }
+.grouped-bar-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+.mini-bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.3rem;
+    gap: 0.5rem;
+}
+.mini-bar-ds {
+    min-width: 120px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #64748b;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mini-bar-track {
+    flex: 1;
+    height: 18px;
+    background: rgba(0,0,0,0.03);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.mini-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 0.4rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: white;
+    transition: width 0.4s ease;
+}
+.mini-bar-val {
+    min-width: 65px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+/* ── Legend ───────────────────────────────────────────── */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #475569;
+}
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+/* ── Issue type mini-bars in table ────────────────────── */
+.issue-bars {
+    min-width: 120px;
+}
+.issue-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 0.2rem;
+}
+.issue-bar-label {
+    font-size: 0.65rem;
+    color: #94a3b8;
+    min-width: 45px;
+    text-align: right;
+}
+.issue-bar-track {
+    flex: 1;
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.issue-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+}
+.issue-bar-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: #94a3b8;
+    min-width: 32px;
+}
+
+/* ── Repo overlap table ──────────────────────────────── */
+.overlap-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+.overlap-table th {
+    text-align: left;
+    padding: 0.65rem 0.75rem;
+    background: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.78rem;
+}
+.overlap-table td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+.overlap-table tr:hover { background: #fafbfd; }
+.overlap-dot {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    text-align: center;
+    line-height: 20px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: white;
+}
+.overlap-dot.present { background: var(--ds-color); }
+.overlap-dot.absent { background: #e2e8f0; color: #94a3b8; }
+
+.repo-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+}
+.repo-link:hover { text-decoration: underline; }
+
+/* ── Footer ──────────────────────────────────────────── */
+.footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* ── Year distribution chart ─────────────────────────── */
+.year-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 80px;
+    padding-top: 4px;
+}
+.year-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+}
+.year-bar {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    min-height: 2px;
+}
+.year-label-text {
+    font-size: 0.55rem;
+    color: #94a3b8;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+/* ── Confidence badges ───────────────────────────────── */
+.conf-badge {
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-weight: 600;
+    margin-left: 0.3rem;
+}
+.conf-high { background: #dcfce7; color: #166534; }
+.conf-medium { background: #fef9c3; color: #854d0e; }
+.conf-low { background: #fee2e2; color: #991b1b; }
+
+/* ── Two column layout ───────────────────────────────── */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+@media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ── Print ───────────────────────────────────────────── */
+@media print {
+    body { background: #fff; }
+    .section-nav { display: none; }
+    .panel { display: block !important; page-break-inside: avoid; }
+    .dim-card:hover { box-shadow: none; }
+}
+
+/* ── Selection criteria cells ────────────────────────── */
+.view-toggle {
+    display: inline-flex;
+    gap: 0;
+    margin-bottom: 1.25rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+.view-toggle-btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    background: transparent;
+    transition: all 0.15s;
+}
+.view-toggle-btn:hover { color: #334155; background: #f1f5f9; }
+.view-toggle-btn.active {
+    background: var(--dim-color, #2563eb);
+    color: white;
+    font-weight: 600;
+}
+.view-pane { display: none; }
+.view-pane.active { display: block; }
+
+.criteria-cell {
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+.criteria-cell .criteria-aspect {
+    margin-bottom: 0.4rem;
+}
+.criteria-cell .criteria-aspect:last-child {
+    margin-bottom: 0;
+}
+.criteria-label {
+    font-weight: 600;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    display: block;
+    margin-bottom: 0.1rem;
+}
+.criteria-text {
+    color: #334155;
+    font-size: 0.76rem;
+}
+.criteria-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+}
+.criteria-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 0.15em 0.5em;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="header">
+    <a class="home-link" href="index.html"><span class="logo" aria-hidden="true"></span>SWE-ristretto</a>
+    <h1>Java SWE-Bench Datasets</h1>
+    <p class="subtitle">Comparative analysis of Java components across eight multilingual software engineering benchmarks</p>
+    <div class="meta-pills">
+        <span class="meta-pill">8 Datasets</span>
+        <span class="meta-pill">267 Unique Repos</span>
+        <span class="meta-pill">3,064 Java Instances</span>
+        <span class="meta-pill">100+ Frameworks Detected</span>
+        <span class="meta-pill">Updated August 2026</span>
+    </div>
+</header>
+
+<nav class="section-nav">
+    <button class="nav-btn active" onclick="showPanel('glance')">At a Glance</button>
+    <button class="nav-btn" onclick="showPanel('repos')">Repositories</button>
+    <button class="nav-btn" onclick="showPanel('build')">Build Systems</button>
+    <button class="nav-btn" onclick="showPanel('java-ver')">Java Versions</button>
+    <button class="nav-btn" onclick="showPanel('frameworks')">Frameworks</button>
+    <button class="nav-btn" onclick="showPanel('testing')">Testing</button>
+    <button class="nav-btn" onclick="showPanel('patterns')">Patterns</button>
+    <button class="nav-btn" onclick="showPanel('issues')">Issue Types</button>
+    <button class="nav-btn" onclick="showPanel('complexity')">Complexity</button>
+    <button class="nav-btn" onclick="showPanel('timeline')">Timeline</button>
+</nav>
+
+<div class="legend" id="ds-legend"></div>
+
+<!-- ═══════════════════ AT A GLANCE ═══════════════════ -->
+<div id="panel-glance" class="panel active">
+<div class="glance-wrapper">
+<table class="glance-table" id="glance-table">
+<thead><tr><th>Dimension</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+
+<!-- ═══════════════════ REPOSITORIES ═══════════════════ -->
+<div id="panel-repos" class="panel">
+<section class="dim-card" style="--dim-color: #2563eb; --dim-bg: #f0f6ff;">
+    <div class="dim-header">
+        <span class="dim-icon">📦</span>
+        <h3 class="dim-title">Repositories per Dataset</h3>
+    </div>
+    <div id="repos-bars"></div>
+</section>
+<section class="dim-card" style="--dim-color: #7c3aed; --dim-bg: #f6f3ff;">
+    <div class="dim-header">
+        <span class="dim-icon">🔗</span>
+        <h3 class="dim-title">Repository Overlap Across Datasets</h3>
+    </div>
+    <div style="overflow-x:auto;" id="overlap-container"></div>
+</section>
+</div>
+
+<!-- ═══════════════════ BUILD SYSTEMS ═══════════════════ -->
+<div id="panel-build" class="panel">
+<section class="dim-card" style="--dim-color: #e25b45; --dim-bg: #fff5f4;">
+    <div class="dim-header">
+        <span class="dim-icon">🔧</span>
+        <h3 class="dim-title">Build System Distribution</h3>
+    </div>
+    <div class="view-toggle" style="--dim-color: #e25b45;">
+        <button class="view-toggle-btn active" onclick="toggleView('build','cat',this)">By Build System</button>
+        <button class="view-toggle-btn" onclick="toggleView('build','ds',this)">By Dataset</button>
+    </div>
+    <div id="build-bars-cat" class="view-pane active"></div>
+    <div id="build-bars-ds" class="view-pane"></div>
+</section>
+</div>
+
+<!-- ═══════════════════ JAVA VERSIONS ═══════════════════ -->
+<div id="panel-java-ver" class="panel">
+<section class="dim-card" style="--dim-color: #0891b2; --dim-bg: #ecfeff;">
+    <div class="dim-header">
+        <span class="dim-icon">☕</span>
+        <h3 class="dim-title">Java Version Distribution</h3>
+    </div>
+    <div class="view-toggle" style="--dim-color: #0891b2;">
+        <button class="view-toggle-btn active" onclick="toggleView('jv','cat',this)">By Version</button>
+        <button class="view-toggle-btn" onclick="toggleView('jv','ds',this)">By Dataset</button>
+    </div>
+    <div id="jv-bars-cat" class="view-pane active"></div>
+    <div id="jv-bars-ds" class="view-pane"></div>
+</section>
+</div>
+
+<!-- ═══════════════════ FRAMEWORKS ═══════════════════ -->
+<div id="panel-frameworks" class="panel">
+<section class="dim-card" style="--dim-color: #2bb5a0; --dim-bg: #eefbf8;">
+    <div class="dim-header">
+        <span class="dim-icon">🏗️</span>
+        <h3 class="dim-title">Top 15 Frameworks per Dataset</h3>
+    </div>
+    <div id="fw-bars"></div>
+</section>
+
+<div class="grid-2" id="fw-category-grid"></div>
+</div>
+
+<!-- ═══════════════════ TESTING ═══════════════════ -->
+<div id="panel-testing" class="panel">
+<section class="dim-card" style="--dim-color: #6366f1; --dim-bg: #eef2ff;">
+    <div class="dim-header">
+        <span class="dim-icon">🧪</span>
+        <h3 class="dim-title">Testing Frameworks</h3>
+    </div>
+    <div class="view-toggle" style="--dim-color: #6366f1;">
+        <button class="view-toggle-btn active" onclick="toggleView('testing','cat',this)">By Framework</button>
+        <button class="view-toggle-btn" onclick="toggleView('testing','ds',this)">By Dataset</button>
+    </div>
+    <div id="testing-bars-cat" class="view-pane active"></div>
+    <div id="testing-bars-ds" class="view-pane"></div>
+</section>
+</div>
+
+<!-- ═══════════════════ PATTERNS ═══════════════════ -->
+<div id="panel-patterns" class="panel">
+<section class="dim-card" style="--dim-color: #7c3aed; --dim-bg: #f6f3ff;">
+    <div class="dim-header">
+        <span class="dim-icon">🧩</span>
+        <h3 class="dim-title">Design Pattern Detection</h3>
+    </div>
+    <div class="view-toggle" style="--dim-color: #7c3aed;">
+        <button class="view-toggle-btn active" onclick="toggleView('patterns','cat',this)">By Pattern</button>
+        <button class="view-toggle-btn" onclick="toggleView('patterns','ds',this)">By Dataset</button>
+    </div>
+    <div id="patterns-bars-cat" class="view-pane active"></div>
+    <div id="patterns-bars-ds" class="view-pane"></div>
+</section>
+</div>
+
+<!-- ═══════════════════ ISSUE TYPES ═══════════════════ -->
+<div id="panel-issues" class="panel">
+<section class="dim-card" style="--dim-color: #d97706; --dim-bg: #fffbeb;">
+    <div class="dim-header">
+        <span class="dim-icon">🐛</span>
+        <h3 class="dim-title">Issue Type Distribution</h3>
+    </div>
+    <p style="font-size:0.85rem;color:#64748b;margin:0.25rem 0 0.75rem 1rem">
+        Six-LLM consensus tags (DeepSeek V3.2, Kimi K2.5, MiniMax M2.5, Claude Sonnet 4.6, Gemini 3.1 Pro, GPT-5.4) — a category is assigned when ≥ 2 of 6 models agree. Categories are <strong>not mutually exclusive</strong>: an instance can carry multiple tags. Each percentage is <em>coverage</em> = <code>#instances tagged / #instances in dataset</code>, so per-dataset rows can sum to more than 100%.
+    </p>
+    <div class="view-toggle" style="--dim-color: #d97706;">
+        <button class="view-toggle-btn active" onclick="toggleView('issue','cat',this)">By Type</button>
+        <button class="view-toggle-btn" onclick="toggleView('issue','ds',this)">By Dataset</button>
+    </div>
+    <div id="issue-bars-cat" class="view-pane active"></div>
+    <div id="issue-bars-ds" class="view-pane"></div>
+</section>
+</div>
+
+<!-- ═══════════════════ COMPLEXITY ═══════════════════ -->
+<div id="panel-complexity" class="panel">
+<section class="dim-card" style="--dim-color: #db2777; --dim-bg: #fdf2f8;">
+    <div class="dim-header">
+        <span class="dim-icon">📐</span>
+        <h3 class="dim-title">Repository Size &amp; Complexity (tree-sitter)</h3>
+    </div>
+    <p style="font-size:0.85rem;color:#64748b;margin:0.25rem 0 0.75rem 1rem">
+        Per-repo static metrics from a tree-sitter AST scan of each repo's default
+        branch (lines of code, class/method counts, cyclomatic complexity) — not
+        specific to any one PR/instance. Averaged per repo, then per dataset.
+        Coverage note shows how many of a dataset's repos have a tree-sitter scan.
+    </p>
+    <div class="view-toggle" style="--dim-color: #db2777;">
+        <button class="view-toggle-btn active" onclick="toggleView('complexity','cat',this)">By Metric</button>
+        <button class="view-toggle-btn" onclick="toggleView('complexity','ds',this)">By Dataset</button>
+    </div>
+    <div id="complexity-bars-cat" class="view-pane active"></div>
+    <div id="complexity-bars-ds" class="view-pane"></div>
+</section>
+<section class="dim-card" style="--dim-color: #db2777; --dim-bg: #fdf2f8;">
+    <div class="dim-header">
+        <span class="dim-icon">🧱</span>
+        <h3 class="dim-title">Multi-Module Repos</h3>
+    </div>
+    <div id="complexity-multimodule-bars"></div>
+</section>
+</div>
+
+<!-- ═══════════════════ TIMELINE ═══════════════════ -->
+<div id="panel-timeline" class="panel">
+<section class="dim-card" style="--dim-color: #2563eb; --dim-bg: #f0f6ff;">
+    <div class="dim-header">
+        <span class="dim-icon">📅</span>
+        <h3 class="dim-title">Java Issue Created Year Distribution</h3>
+    </div>
+    <p style="font-size:0.85rem;color:#64748b;margin:0.25rem 0 0.75rem 1rem">
+        Year the linked GitHub <em>issue</em> was originally filed. Can predate the
+        dataset's PR-mining window — long-tail bugs reported years before they were fixed.
+    </p>
+    <div id="timeline-charts"></div>
+</section>
+<section class="dim-card" style="--dim-color: #16a34a; --dim-bg: #f0fdf4; margin-top:1.5rem;">
+    <div class="dim-header">
+        <span class="dim-icon">🔀</span>
+        <h3 class="dim-title">PR Merge Year Distribution</h3>
+    </div>
+    <p style="font-size:0.85rem;color:#64748b;margin:0.25rem 0 0.75rem 1rem">
+        Year the PR was actually merged — the date the harness filtered on. Datasets
+        without merged_at fall back to issue-creation; those rows are flagged below.
+    </p>
+    <div id="timeline-merged-charts"></div>
+</section>
+</div>
+
+<footer class="footer">
+    Generated by Java Repository Analyzer · Data sourced from HuggingFace dataset cards, benchmark documentation, and arXiv papers · OmniCode data via <a href="https://github.com/seal-research/OmniCode" target="_blank" style="color:#64748b">seal-research/OmniCode</a> &amp; <a href="https://arxiv.org/abs/2602.02262" target="_blank" style="color:#64748b">arXiv:2602.02262</a> · May 2026
+</footer>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
+// DATA (auto-generated by build_java_datasets_html.py)
+// ═══════════════════════════════════════════════════════
+const DS = [
+    { label: "SWE-Ristretto", org: "sweglue", color: "#7c3aed", repos: 90 },
+    { label: "SWE-rebench V2", org: "nebius", color: "#3F3F46", repos: 184 },
+    { label: "Multi-SWE-bench", org: "ByteDance-Seed", color: "#2B7FFF", repos: 9 },
+    { label: "SWE-bench-java", org: "Daoguang", color: "#0891b2", repos: 6 },
+    { label: "SWE-bench-Multilingual", org: "SWE-bench", color: "#e25b45", repos: 6 },
+    { label: "SWE-PolyBench", org: "disk:java_analysis", color: "#F54927", repos: 6 },
+    { label: "OmniGIRL", org: "Deep-Software-Analytics", color: "#2bb5a0", repos: 3 },
+    { label: "OmniCode", org: "json:java_analysis", color: "#db2777", repos: 11 },
+];
+
+const GLANCE = [
+    {"label": "SWE-Ristretto", "org": "sweglue", "color": "#7c3aed", "total_size": "839 tasks \u00b7 1 lang (Java)", "java_instances": "839", "java_repos": "90", "date_range": "2024\u20132026"},
+    {"label": "SWE-rebench V2", "org": "nebius", "color": "#3F3F46", "total_size": "1748 tasks \u00b7 1 lang (Java)", "java_instances": "1748", "java_repos": "174", "date_range": "2015\u20132026"},
+    {"label": "Multi-SWE-bench", "org": "ByteDance-Seed", "color": "#2B7FFF", "total_size": "128 tasks \u00b7 1 lang (Java)", "java_instances": "128", "java_repos": "9", "date_range": "2014\u20132025"},
+    {"label": "SWE-bench-java", "org": "Daoguang", "color": "#0891b2", "total_size": "91 tasks \u00b7 1 lang (Java)", "java_instances": "91", "java_repos": "6", "date_range": "2014\u20132024"},
+    {"label": "SWE-bench-Multilingual", "org": "SWE-bench", "color": "#e25b45", "total_size": "43 tasks \u00b7 1 lang (Java)", "java_instances": "43", "java_repos": "6", "date_range": "2017\u20132024"},
+    {"label": "SWE-PolyBench", "org": "disk:java_analysis", "color": "#F54927", "total_size": "165 tasks \u00b7 1 lang (Java)", "java_instances": "165", "java_repos": "6", "date_range": "2016\u20132024"},
+    {"label": "OmniGIRL", "org": "Deep-Software-Analytics", "color": "#2bb5a0", "total_size": "105 tasks \u00b7 1 lang (Java)", "java_instances": "105", "java_repos": "3", "date_range": "2014\u20132024"},
+    {"label": "OmniCode", "org": "json:java_analysis", "color": "#db2777", "total_size": "109 tasks \u00b7 1 lang (Java)", "java_instances": "109", "java_repos": "10", "date_range": "2014\u20132025"},
+];
+
+// ISSUE_TYPES values are COVERAGE (% of dataset instances carrying the tag),
+// computed from the six-LLM consensus (≥2-of-6) in tag_summary_final.csv.
+// Categories are NOT mutually exclusive — a single instance can carry multiple
+// tags — so rows per dataset can sum to more than 100%.
+const ISSUE_TYPES = {
+    "SWE-rebench V2": {"Bug fix": 43.0, "Feature": 31.5, "Documentation": 16.4, "Refactoring": 28.2, "Performance": 1.4, "Testing": 2.7, "Security": 1.3},
+    "Multi-SWE-bench": {"Bug fix": 71.9, "Feature": 25.0, "Documentation": 0.0, "Refactoring": 1.6, "Performance": 2.3, "Testing": 0.8, "Security": 3.9},
+    "SWE-bench-java": {"Bug fix": 79.1, "Feature": 18.7, "Documentation": 0.0, "Refactoring": 1.1, "Performance": 2.2, "Testing": 0.0, "Security": 3.3},
+    "SWE-bench-Multilingual": {"Bug fix": 86.0, "Feature": 18.6, "Documentation": 4.7, "Refactoring": 14.0, "Performance": 0.0, "Testing": 0.0, "Security": 0.0},
+    "SWE-PolyBench": {"Bug fix": 66.7, "Feature": 21.2, "Documentation": 5.5, "Refactoring": 6.7, "Performance": 4.8, "Testing": 0.0, "Security": 1.2},
+    "OmniGIRL": {"Bug fix": 93.3, "Feature": 8.6, "Documentation": 2.9, "Refactoring": 1.9, "Performance": 0.0, "Testing": 0.0, "Security": 0.0},
+    "OmniCode": {"Bug fix": 80.7, "Feature": 20.2, "Documentation": 1.8, "Refactoring": 0.9, "Performance": 1.8, "Testing": 0.0, "Security": 4.6},
+    "SWE-Ristretto": {"Bug fix": 50.8, "Feature": 36.9, "Documentation": 8.2, "Refactoring": 21.6, "Performance": 1.9, "Testing": 1.8, "Security": 0.7},
+};
+
+const ISSUE_COLORS = {
+    'Bug fix': '#ef4444', 'Feature': '#3b82f6', 'Documentation': '#8b5cf6',
+    'Refactoring': '#f59e0b', 'Performance': '#10b981', 'Testing': '#6366f1', 'Security': '#ec4899'
+};
+
+const YEAR_DISTS = {
+    "SWE-rebench V2": {"2015": 18, "2016": 48, "2017": 44, "2018": 67, "2019": 132, "2020": 181, "2021": 116, "2022": 140, "2023": 288, "2024": 482, "2025": 200, "2026": 21},
+    "Multi-SWE-bench": {"2014": 1, "2015": 1, "2017": 2, "2018": 3, "2019": 2, "2020": 6, "2021": 1, "2022": 24, "2023": 47, "2024": 37, "2025": 4},
+    "SWE-bench-java": {"2014": 2, "2015": 1, "2016": 1, "2017": 4, "2018": 4, "2019": 2, "2020": 6, "2021": 2, "2022": 12, "2023": 35, "2024": 22},
+    "SWE-bench-Multilingual": {"2017": 3, "2021": 5, "2022": 7, "2023": 17, "2024": 11},
+    "SWE-PolyBench": {"2016": 1, "2018": 6, "2019": 39, "2020": 35, "2021": 12, "2022": 30, "2023": 33, "2024": 9},
+    "OmniGIRL": {"2014": 1, "2016": 2, "2017": 1, "2018": 14, "2019": 12, "2020": 15, "2021": 14, "2022": 18, "2023": 21, "2024": 7},
+    "OmniCode": {"2014": 1, "2015": 1, "2017": 3, "2018": 3, "2019": 2, "2020": 4, "2021": 1, "2022": 22, "2023": 44, "2024": 26, "2025": 2},
+    "SWE-Ristretto": {"2011": 1, "2012": 2, "2015": 11, "2016": 4, "2018": 23, "2019": 5, "2020": 10, "2021": 13, "2022": 16, "2023": 60, "2024": 314, "2025": 276, "2026": 104},
+};
+
+const YEAR_DISTS_MERGED = {
+    "SWE-rebench V2": {"2015": 18, "2016": 47, "2017": 43, "2018": 65, "2019": 131, "2020": 180, "2021": 121, "2022": 131, "2023": 291, "2024": 453, "2025": 210, "2026": 21},
+    "Multi-SWE-bench": {"2014": 1, "2015": 1, "2017": 2, "2018": 2, "2019": 1, "2020": 3, "2021": 2, "2022": 26, "2023": 45, "2024": 39, "2025": 4},
+    "SWE-bench-java": {"2014": 2, "2015": 1, "2016": 1, "2017": 4, "2018": 3, "2019": 1, "2020": 3, "2021": 2, "2022": 17, "2023": 34, "2024": 23},
+    "SWE-bench-Multilingual": {"2017": 3, "2021": 5, "2022": 5, "2023": 18, "2024": 12},
+    "SWE-PolyBench": {"2016": 1, "2018": 4, "2019": 34, "2020": 38, "2021": 13, "2022": 32, "2023": 30, "2024": 12},
+    "OmniGIRL": {"2014": 1, "2016": 2, "2017": 1, "2018": 14, "2019": 12, "2020": 13, "2021": 13, "2022": 21, "2023": 18, "2024": 10},
+    "OmniCode": {"2014": 1, "2015": 1, "2017": 2, "2018": 2, "2019": 1, "2020": 2, "2021": 1, "2022": 24, "2023": 41, "2024": 28, "2025": 2},
+    "SWE-Ristretto": {"2024": 337, "2025": 322, "2026": 180},
+};
+
+const SELECTION_CRITERIA = {
+    "SWE-rebench V2": {"repo": "Automated mining from GitHub Archive; permissive-licensed repos; star & issue count thresholds tuned per language for yield vs. diversity", "pr": "Merged PRs referencing issues; must modify or add tests; interactive LLM-driven setup agent synthesizes install & test procedures per repo", "filter": "Execution-based: containerized fail-to-pass validation. Quality: LLM ensemble judges filter underspecified instances, calibrated against human-verified SWE-bench annotations", "curation": "Fully automated pipeline; no per-instance human review. Rich metadata flags confounders (flaky tests, underspecified descriptions)", "patch_complexity": null, "tags": ["automated", "RL-scale", "LLM-filtered"]},
+    "Multi-SWE-bench": {"repo": "Repos with \u2265500 GitHub stars, active maintenance \u22656 months, CI/CD configs present (.github/workflows), latest commit must build & test cleanly", "pr": "All merged PRs crawled; filtered to those linked to issues with test-file changes", "filter": "Execution-based: test outcome transitions across patch configs (FAIL\u2192PASS required, no regressions). Semantic filtering eliminates anomalous transitions", "curation": "68 expert annotators, dual review per instance. 5-phase pipeline: repo selection \u2192 PR crawling \u2192 env setup \u2192 PR filtering \u2192 manual verification. 2,456 candidates \u2192 1,632 retained", "patch_complexity": {"files_max": 105, "lines_max": 186, "funcs_max": 230, "note": "Java patches up to 105 files; JS/TS typically < 2 files"}, "tags": ["expert-annotated", "dual-review", "5-phase"]},
+    "SWE-bench-java": {"repo": "Same pipeline as Multi-SWE-bench; Java-specific repos selected for CI/CD support and build viability", "pr": "Merged PRs linked to issues with test-file modifications; same attribute-based filtering as Multi-SWE-bench", "filter": "Execution-based: Docker environments manually configured; FAIL\u2192PASS test transitions validated", "curation": "Manual Docker env setup; expert data annotation. Predecessor/subset of Multi-SWE-bench pipeline. 91 tasks from 6 Java repos", "patch_complexity": {"note": "Per-repo stats in paper Table 1: avg files, lines & functions per gold patch vary by repo; repos range 296\u20134,387 files"}, "tags": ["manual-docker", "expert-annotated", "Java-only"]},
+    "SWE-bench-Multilingual": {"repo": "Top 100 most-starred repos per language from GitHub-Ranking; English-primary; large pool of candidate issues required", "pr": "SWE-bench collection pipeline: issue-PR pairs where PR contains \u22651 test file", "filter": "Reject if: issue lacks sufficient detail, PR implements a different approach than the issue, PR bundles changes from multiple issues, or tests filter out valid solutions (e.g. checking specific error messages)", "curation": "Manual per-instance verification by single curator. 300 curated tasks from 42 repos across 9 languages", "patch_complexity": {"lines_median": 10, "lines_p95": 110, "note": "Gold patch: median 10 lines, P95 110 lines (all langs). Selects for small, well-defined PRs"}, "tags": ["manually-verified", "SWE-bench-compatible", "strict-rejection"]},
+    "SWE-PolyBench": {"repo": "Implementation-focused repos (not guides/tutorials); \u2265100 PRs; updated in last 12 months; permissive license; English-primary. Explicitly excludes all SWE-Bench repos", "pr": "PRs that close a linked issue; metadata filter applied before test execution", "filter": "Containerized test execution: compare test outcomes before/after patch. Must have \u22651 fail-to-pass (F2P) test and be \"testable\". PB500 stratified by task category & repo", "curation": "Automated pipeline + manual Docker env setup per repo. Verified subset (incl. 72 Java) manually curated. Task categories classified: bug fix, feature, refactoring", "patch_complexity": {"files_avg": 3.6, "cst_nodes_avg": 9.81, "mixed_pct": 66, "note": "Java highest complexity of all 4 langs: avg 3.6 files, 9.81 CST nodes, 66% mixed class+function. 63% more files than SWE-bench"}, "tags": ["contamination-firewall", "stratified-subset", "CST-metrics"]},
+    "OmniGIRL": {"repo": "Popular repos across 4 languages (JS, Python, TS, Java) covering 8 domains; selected from top GitHub repos per language", "pr": "GitHub API collection; only merged PRs before July 31, 2024 cutoff. Attribute-based filter: must resolve \u22651 issue, with test-file changes", "filter": "Execution-based verification in Docker. Additionally filters unnecessary images from multimodal issue descriptions", "curation": "SWE-Factory automated benchmark construction pipeline (multi-agent). Pre-built Docker images for reproducibility. Multimodal focus: text + web content + images", "patch_complexity": {"files_avg": 1.2, "funcs_avg": 2.2, "lines_avg": 46, "note": "Avg 1.2 files, 2.2 functions, 46 lines per gold patch (all langs)"}, "tags": ["multimodal", "multi-domain", "SWE-Factory"]},
+    "OmniCode": {"repo": "Java repos sourced from existing SWE benchmarks (Multi-SWE-Bench + onboarded extras); 11 well-known Java repos including alibaba/fastjson2, apache/dubbo, elastic/logstash, jackson family, gson, guava, jib, mockito, spring-boot", "pr": "Base bug-fixing PR instances from Multi-SWE-Bench format; only merged PRs that resolve linked issues; uniform sampling (5 instances per repo for this aggregate)", "filter": "Execution-based via Docker/Apptainer harness (built atop SWE-bench + Multi-SWE-Bench). Manually validated to eliminate ill-defined problems; bad-patch generation pipeline ensures test discrimination", "curation": "Synthetic task expansion from base instances: each bug-fix PR is augmented into Bug Fixing, Test Generation, Review Response, and Style Review (Checkstyle/PMD) variants. 494 base instances \u2192 1,794 total tasks. ACL 2026", "patch_complexity": {"note": "Patch complexity inherited from upstream Multi-SWE-Bench instances; OmniCode focuses on task-category diversity rather than patch-size variation"}, "tags": ["multi-task", "synthetic-augmentation", "manually-validated", "review-response", "style-review"]},
+    "SWE-Ristretto": {"repo": "Permissively-licensed Java repos with Maven (pom.xml) or Gradle (build.gradle/.kts) build files, \u22651 modified test file per PR, exactly one linked closing issue, non-bot author. Built across 3 GitHub crawl years (2024, 2025, 2026)", "pr": "Merged PRs touching BOTH source and test files; linked-issue references parsed from PR title/body; small-to-medium changes (1\u201310 files)", "filter": "Execution-based per-method validation in throwaway Podman/Docker containers: applies test_patch then gold patch, parses JUnit XML, requires \u22651 method to go FAIL\u2192PASS while every PASS_TO_PASS method stays green. JDK sweep (8/11/17/21) finds and records the working java_version per instance", "curation": "Fully automated; no per-instance human review. 1,272 candidates harnessed \u2192 839 validated kept. Each instance ships a reproducible Dockerfile recipe + verified working JDK + per-method FAIL_TO_PASS / PASS_TO_PASS test ids", "patch_complexity": {"files_avg": 3.2, "files_median": 2, "files_max": 14, "lines_avg": 100.5, "lines_median": 41, "lines_max": 2009, "note": "Source-only counts (test files excluded). Median 2 files / 41 lines per fix; max 14 files / 2,009 lines (long tail)"}, "tags": ["enterprise-Java", "per-method-validation", "JDK-swept", "reproducible-Dockerfile", "3-year-coverage"]},
+};
+
+const BUILD = {
+    "SWE-rebench V2": {"Gradle": 26, "Maven": 146, "Both": 2},
+    "Multi-SWE-bench": {"Maven": 6, "Gradle": 3},
+    "SWE-bench-java": {"Maven": 5, "Gradle": 1},
+    "SWE-bench-Multilingual": {"Maven": 3, "Gradle": 2},
+    "SWE-PolyBench": {"Maven": 6},
+    "OmniGIRL": {"Maven": 3},
+    "OmniCode": {"Maven": 7, "Gradle": 4},
+    "SWE-Ristretto": {"Maven": 67, "Gradle": 23},
+};
+
+const JAVA_VER = {
+    "SWE-rebench V2": {"21": 15, "8": 26, "17": 30, "11": 15, "1": 3, "25": 2},
+    "Multi-SWE-bench": {"8": 3, "17": 1, "1": 1},
+    "SWE-bench-java": {"8": 2, "1": 1},
+    "SWE-bench-Multilingual": {"21": 1, "8": 2, "26": 1},
+    "SWE-PolyBench": {"8": 3, "17": 1},
+    "OmniGIRL": {"17": 1, "8": 2},
+    "OmniCode": {"8": 3, "17": 1, "1": 1},
+    "SWE-Ristretto": {"17": 52, "21": 13, "8": 13, "11": 12},
+};
+
+const TOP_FW = {
+    "SWE-rebench V2": [["java-ee", 167], ["apache-commons", 118], ["slf4j", 116], ["guava", 81], ["web-api", 75], ["docker", 61], ["jdbc", 59], ["logback", 58], ["kubernetes", 52], ["jakarta-servlet", 44], ["spring-boot", 37], ["jax-rs", 37], ["spring-mvc", 30], ["jwt", 30], ["oauth2", 29]],
+    "Multi-SWE-bench": [["java-ee", 8], ["guava", 6], ["jdbc", 5], ["apache-commons", 4], ["spring-boot", 3], ["kotlin-multiplatform", 3], ["web-api", 3], ["spring-mvc", 3], ["jax-rs", 3], ["jakarta-servlet", 3], ["hibernate", 3], ["library", 3], ["android", 2], ["spring-webflux", 2], ["spring-security", 2]],
+    "SWE-bench-java": [["java-ee", 5], ["guava", 4], ["hibernate", 3], ["jdbc", 3], ["library", 3], ["spring-boot", 2], ["web-api", 2], ["spring-mvc", 2], ["jax-rs", 2], ["jakarta-servlet", 2], ["oauth2", 2], ["slf4j", 2], ["apache-commons", 2], ["spring-webflux", 1], ["grpc-java", 1]],
+    "SWE-bench-Multilingual": [["guava", 6], ["java-ee", 5], ["jdbc", 2], ["kubernetes", 2], ["docker", 2], ["slf4j", 2], ["apache-commons", 2], ["desktop", 2], ["swing", 2], ["messaging", 1], ["microservice", 1], ["web-api", 1], ["jax-rs", 1], ["vert-x", 1], ["jakarta-servlet", 1]],
+    "SWE-PolyBench": [["java-ee", 6], ["guava", 6], ["jdbc", 5], ["web-api", 4], ["apache-commons", 4], ["jakarta-servlet", 3], ["grpc-java", 3], ["oauth2", 3], ["kubernetes", 3], ["docker", 3], ["opentelemetry", 3], ["slf4j", 3], ["spring-boot", 2], ["spring-mvc", 2], ["jax-rs", 2]],
+    "OmniGIRL": [["java-ee", 3], ["jdbc", 3], ["guava", 2], ["apache-commons", 2], ["web-api", 1], ["jax-rs", 1], ["jakarta-servlet", 1], ["jpa", 1], ["hibernate", 1], ["spring-data", 1], ["android", 1], ["desktop", 1], ["kubernetes", 1], ["docker", 1], ["slf4j", 1]],
+    "OmniCode": [["java-ee", 10], ["guava", 7], ["jdbc", 6], ["kotlin-multiplatform", 5], ["apache-commons", 5], ["spring-boot", 4], ["web-api", 4], ["spring-mvc", 4], ["jax-rs", 4], ["jakarta-servlet", 4], ["hibernate", 4], ["spring-webflux", 3], ["spring-security", 3], ["logback", 3], ["oauth2", 3]],
+    "SWE-Ristretto": [["java-ee", 81], ["slf4j", 61], ["apache-commons", 56], ["web-api", 42], ["guava", 38], ["jdbc", 29], ["jakarta-servlet", 26], ["logback", 26], ["spring-boot", 23], ["spring-mvc", 23], ["kubernetes", 22], ["docker", 22], ["oauth2", 17], ["desktop", 16], ["swing", 16]],
+};
+
+const TOP_TESTING = {
+    "SWE-rebench V2": [["junit-5", 129], ["mockito", 121], ["junit-4", 120], ["testcontainers", 41], ["testng", 19], ["arquillian", 7], ["spock", 5], ["cucumber", 5]],
+    "Multi-SWE-bench": [["junit-5", 7], ["junit-4", 6], ["mockito", 6], ["spock", 2]],
+    "SWE-bench-java": [["junit-5", 5], ["junit-4", 3], ["mockito", 3], ["spock", 2]],
+    "SWE-bench-Multilingual": [["junit-4", 6], ["junit-5", 5], ["mockito", 3], ["testcontainers", 1], ["testng", 1]],
+    "SWE-PolyBench": [["junit-4", 6], ["junit-5", 5], ["mockito", 4], ["spock", 1], ["testng", 1], ["testcontainers", 1]],
+    "OmniGIRL": [["junit-5", 3], ["junit-4", 3], ["mockito", 2]],
+    "OmniCode": [["junit-5", 8], ["junit-4", 8], ["mockito", 8], ["spock", 3], ["testng", 1], ["testcontainers", 1]],
+    "SWE-Ristretto": [["junit-5", 72], ["mockito", 60], ["junit-4", 47], ["testcontainers", 16], ["testng", 8], ["cucumber", 3], ["spock", 2], ["arquillian", 1]],
+};
+
+const PATTERNS = {
+    "SWE-rebench V2": {"dependency_injection": [171, 0], "factory_pattern": [148, 851], "reactive_programming": [25, 0], "builder_pattern": [89, 0], "aop": [2, 0], "singleton_pattern": [3, 3]},
+    "Multi-SWE-bench": {"dependency_injection": [9, 0], "factory_pattern": [9, 73], "builder_pattern": [6, 0], "reactive_programming": [1, 0]},
+    "SWE-bench-java": {"dependency_injection": [6, 0], "factory_pattern": [6, 68], "builder_pattern": [5, 0]},
+    "SWE-bench-Multilingual": {"dependency_injection": [6, 0], "factory_pattern": [2, 41], "builder_pattern": [4, 0], "reactive_programming": [2, 0]},
+    "SWE-PolyBench": {"dependency_injection": [6, 0], "factory_pattern": [5, 42], "builder_pattern": [3, 0], "aop": [1, 0]},
+    "OmniGIRL": {"factory_pattern": [3, 29], "dependency_injection": [2, 0]},
+    "OmniCode": {"dependency_injection": [11, 0], "factory_pattern": [11, 78], "builder_pattern": [6, 0], "reactive_programming": [1, 0]},
+    "SWE-Ristretto": {"dependency_injection": [88, 0], "builder_pattern": [42, 0], "factory_pattern": [65, 357], "reactive_programming": [9, 0], "singleton_pattern": [3, 3]},
+};
+const COMPLEXITY = {
+    "SWE-rebench V2": {"n_repos": 184, "total_repos": 184, "averages": {"total_java_files": 1012.9, "total_lines": 158186.1, "total_classes": 1363.7, "total_methods": 8867.2, "avg_cyclomatic_complexity": 1.7, "max_cyclomatic_complexity": 108.1}, "multi_module_pct": 63.6},
+    "Multi-SWE-bench": {"n_repos": 9, "total_repos": 9, "averages": {"total_java_files": 1422.2, "total_lines": 202394.7, "total_classes": 2820.8, "total_methods": 12460.3, "avg_cyclomatic_complexity": 1.7, "max_cyclomatic_complexity": 91.4}, "multi_module_pct": 66.7},
+    "SWE-bench-java": {"n_repos": 6, "total_repos": 6, "averages": {"total_java_files": 1146.3, "total_lines": 180360.2, "total_classes": 2206.2, "total_methods": 11096.8, "avg_cyclomatic_complexity": 1.7, "max_cyclomatic_complexity": 66.8}, "multi_module_pct": 50.0},
+    "SWE-bench-Multilingual": {"n_repos": 6, "total_repos": 6, "averages": {"total_java_files": 3509.0, "total_lines": 695797.3, "total_classes": 5133.5, "total_methods": 36719.3, "avg_cyclomatic_complexity": 1.8, "max_cyclomatic_complexity": 323.0}, "multi_module_pct": 66.7},
+    "SWE-PolyBench": {"n_repos": 6, "total_repos": 6, "averages": {"total_java_files": 3544.3, "total_lines": 621382.0, "total_classes": 5188.0, "total_methods": 37447.3, "avg_cyclomatic_complexity": 1.6, "max_cyclomatic_complexity": 87.5}, "multi_module_pct": 100.0},
+    "OmniGIRL": {"n_repos": 3, "total_repos": 3, "averages": {"total_java_files": 2968.7, "total_lines": 387073.3, "total_classes": 3782.3, "total_methods": 25164.3, "avg_cyclomatic_complexity": 1.5, "max_cyclomatic_complexity": 62.0}, "multi_module_pct": 100.0},
+    "OmniCode": {"n_repos": 11, "total_repos": 11, "averages": {"total_java_files": 2211.5, "total_lines": 314640.2, "total_classes": 4246.5, "total_methods": 20319.3, "avg_cyclomatic_complexity": 1.6, "max_cyclomatic_complexity": 81.1}, "multi_module_pct": 72.7},
+    "SWE-Ristretto": {"n_repos": 87, "total_repos": 90, "averages": {"total_java_files": 1345.0, "total_lines": 181811.7, "total_classes": 1756.0, "total_methods": 10811.9, "avg_cyclomatic_complexity": 1.7, "max_cyclomatic_complexity": 61.4}, "multi_module_pct": 66.7},
+};
+const COMPLEXITY_METRICS = [["total_java_files", "Java Files"], ["total_lines", "Lines of Code"], ["total_classes", "Classes"], ["total_methods", "Methods"], ["avg_cyclomatic_complexity", "Avg Cyclomatic Complexity"], ["max_cyclomatic_complexity", "Max Cyclomatic Complexity"]];
+
+
+const REPO_OVERLAP = {
+    "alibaba/fastjson2": ["SWE-rebench V2", "OmniCode"],
+    "apache/dubbo": ["SWE-bench-java", "SWE-PolyBench", "OmniCode"],
+    "apache/rocketmq": ["SWE-PolyBench", "SWE-Ristretto"],
+    "assertj/assertj": ["SWE-rebench V2", "OmniGIRL"],
+    "deepjavalibrary/djl": ["SWE-rebench V2", "SWE-Ristretto"],
+    "dropwizard/metrics": ["SWE-rebench V2", "SWE-Ristretto"],
+    "fasterxml/jackson-core": ["SWE-bench-java", "OmniCode", "SWE-Ristretto"],
+    "fasterxml/jackson-databind": ["SWE-bench-java", "OmniCode"],
+    "fasterxml/jackson-dataformat-xml": ["SWE-bench-java", "OmniCode", "SWE-Ristretto"],
+    "firebase/firebase-admin-java": ["SWE-rebench V2", "SWE-Ristretto"],
+    "google/gson": ["SWE-bench-java", "SWE-bench-Multilingual", "SWE-PolyBench", "OmniGIRL", "OmniCode"],
+    "google/guava": ["SWE-PolyBench", "OmniCode"],
+    "googleapis/google-http-java-client": ["SWE-rebench V2", "SWE-Ristretto"],
+    "googlecontainertools/jib": ["SWE-bench-java", "OmniCode"],
+    "graphhopper/graphhopper": ["SWE-rebench V2", "SWE-Ristretto"],
+    "hibernate/hibernate-reactive": ["SWE-rebench V2", "SWE-Ristretto"],
+    "hub4j/github-api": ["SWE-rebench V2", "SWE-Ristretto"],
+    "jtablesaw/tablesaw": ["SWE-rebench V2", "SWE-Ristretto"],
+    "knowm/xchart": ["SWE-rebench V2", "SWE-Ristretto"],
+    "moquette-io/moquette": ["SWE-rebench V2", "SWE-Ristretto"],
+    "mvel/mvel": ["SWE-rebench V2", "SWE-Ristretto"],
+    "networknt/json-schema-validator": ["SWE-rebench V2", "SWE-Ristretto"],
+    "projectlombok/lombok": ["SWE-rebench V2", "SWE-bench-Multilingual"],
+    "rest-assured/rest-assured": ["SWE-rebench V2", "SWE-Ristretto"],
+    "runelite/runelite": ["SWE-rebench V2", "SWE-Ristretto"],
+    "springdoc/springdoc-openapi": ["SWE-rebench V2", "SWE-Ristretto"],
+    "swagger-api/swagger-parser": ["SWE-rebench V2", "SWE-Ristretto"],
+    "thealgorithms/java": ["SWE-rebench V2", "SWE-Ristretto"],
+};
+
+// RENDER
+// ═══════════════════════════════════════════════════════
+
+function showPanel(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    event.target.classList.add('active');
+}
+
+function toggleView(prefix, view, btn) {
+    const card = btn.closest('.dim-card');
+    card.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+    card.querySelectorAll('.view-toggle-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(prefix + '-bars-' + view).classList.add('active');
+    btn.classList.add('active');
+}
+
+// Legend
+(function() {
+    const el = document.getElementById('ds-legend');
+    el.innerHTML = DS.map(d =>
+        `<span class="legend-item"><span class="legend-dot" style="background:${d.color}"></span>${d.label} <span style="color:#94a3b8;font-size:0.7rem">(${d.org})</span></span>`
+    ).join('');
+})();
+
+// ── At a Glance Table ───────────────────────────────
+(function() {
+    const table = document.getElementById('glance-table');
+    const thead = table.querySelector('thead tr');
+    GLANCE.forEach(g => {
+        const th = document.createElement('th');
+        th.innerHTML = `<span class="ds-dot" style="background:${g.color}"></span>${g.label}<br><span style="font-weight:400;font-size:0.68rem;color:#94a3b8">${g.org}</span>`;
+        thead.appendChild(th);
+    });
+
+    const tbody = table.querySelector('tbody');
+    const rows = [
+        { label: 'Benchmark Size', key: 'total_size' },
+        { label: 'Java Instances', key: 'java_instances', big: true },
+        { label: 'Java Repos', key: 'java_repos', big: true },
+        { label: 'Issue Date Range', key: 'date_range' }];
+
+    rows.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="row-label">${row.label}</td>`;
+        GLANCE.forEach(g => {
+            const td = document.createElement('td');
+            if (row.big) {
+                td.innerHTML = `<span class="val-big" style="color:${g.color}">${g[row.key]}</span>`;
+            } else {
+                td.textContent = g[row.key];
+            }
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    });
+
+    // Issue types row with mini bars
+    const itr = document.createElement('tr');
+    itr.innerHTML = `<td class="row-label">Issue Types</td>`;
+    GLANCE.forEach(g => {
+        const td = document.createElement('td');
+        const types = ISSUE_TYPES[g.label];
+        if (!types || Object.keys(types).length === 0) {
+            td.innerHTML = '<span style="color:#94a3b8;font-style:italic;font-size:0.78rem">Not yet classified</span>';
+            itr.appendChild(td);
+            return;
+        }
+        let html = '<div class="issue-bars">';
+        Object.entries(types).forEach(([type, pct]) => {
+            if (pct > 0) {
+                html += `<div class="issue-bar-row">
+                    <span class="issue-bar-label">${type.replace('Bug fix','Bug')}</span>
+                    <div class="issue-bar-track"><div class="issue-bar-fill" style="width:${pct}%;background:${ISSUE_COLORS[type]}"></div></div>
+                    <span class="issue-bar-pct">${pct}%</span>
+                </div>`;
+            }
+        });
+        html += '</div>';
+        td.innerHTML = html;
+        itr.appendChild(td);
+    });
+    tbody.appendChild(itr);
+
+    // Build systems row
+    const btr = document.createElement('tr');
+    btr.innerHTML = `<td class="row-label">Build Systems</td>`;
+    GLANCE.forEach(g => {
+        const td = document.createElement('td');
+        const b = BUILD[g.label];
+        if (Object.keys(b).length === 0) {
+            td.innerHTML = '<span style="color:#94a3b8;font-style:italic">N/A</span>';
+        } else {
+            let html = Object.entries(b).map(([k,v]) => `<span style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">${k}: ${v}</span>`).join('<br>');
+            if (g.label === 'SWE-bench-Multilingual') {
+                html += '<br><span style="font-size:0.65rem;color:#94a3b8;font-style:italic">† cross-ref: gson→Maven, lombok→Ant</span>';
+            }
+            td.innerHTML = html;
+        }
+        btr.appendChild(td);
+    });
+    tbody.appendChild(btr);
+
+    // Java versions row
+    const jtr = document.createElement('tr');
+    jtr.innerHTML = `<td class="row-label">Java Versions</td>`;
+    GLANCE.forEach(g => {
+        const td = document.createElement('td');
+        const j = JAVA_VER[g.label];
+        if (Object.keys(j).length === 0) {
+            td.innerHTML = '<span style="color:#94a3b8;font-style:italic">N/A</span>';
+        } else {
+            const sorted = Object.entries(j).sort((a,b) => b[1]-a[1]);
+            let html = sorted.map(([k,v]) => `<span style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">Java ${k}: ${v}</span>`).join('<br>');
+            if (g.label === 'SWE-bench-Multilingual') {
+                html += '<br><span style="font-size:0.65rem;color:#94a3b8;font-style:italic">† cross-ref: gson→Java 8; 4 repos unmatched</span>';
+            }
+            td.innerHTML = html;
+        }
+        jtr.appendChild(td);
+    });
+    tbody.appendChild(jtr);
+
+    // Complexity (tree-sitter) row
+    const ctr = document.createElement('tr');
+    ctr.innerHTML = `<td class="row-label">Avg Repo Size (LOC)</td>`;
+    GLANCE.forEach(g => {
+        const td = document.createElement('td');
+        const c = COMPLEXITY[g.label];
+        if (!c || !c.n_repos) {
+            td.innerHTML = '<span style="color:#94a3b8;font-style:italic">N/A</span>';
+        } else {
+            const loc = (c.averages.total_lines || 0).toLocaleString();
+            const cls = (c.averages.total_classes || 0).toLocaleString();
+            const cc = c.averages.avg_cyclomatic_complexity || 0;
+            const coverage = c.n_repos === c.total_repos ? '' :
+                `<br><span style="font-size:0.65rem;color:#94a3b8;font-style:italic">${c.n_repos}/${c.total_repos} repos scanned</span>`;
+            td.innerHTML = `<span style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">${loc} lines · ${cls} classes · ${cc} avg CC</span>${coverage}`;
+        }
+        ctr.appendChild(td);
+    });
+    tbody.appendChild(ctr);
+
+    // Selection criteria rows
+    const criteriaAspects = [
+        { label: 'Repo Selection', key: 'repo' },
+        { label: 'PR Filtering', key: 'pr' },
+        { label: 'Validation', key: 'filter' },
+        { label: 'Curation Method', key: 'curation' }];
+
+    criteriaAspects.forEach(aspect => {
+        const cr = document.createElement('tr');
+        cr.innerHTML = `<td class="row-label">${aspect.label}</td>`;
+        GLANCE.forEach(g => {
+            const td = document.createElement('td');
+            const criteria = SELECTION_CRITERIA[g.label];
+            let html = '<div class="criteria-cell">';
+            html += `<span class="criteria-text">${criteria[aspect.key]}</span>`;
+            if (aspect.key === 'curation') {
+                html += '<div class="criteria-tags">';
+                criteria.tags.forEach(tag => {
+                    html += `<span class="criteria-tag" style="border-color:${g.color}40;color:${g.color}">${tag}</span>`;
+                });
+                html += '</div>';
+            }
+            html += '</div>';
+            td.innerHTML = html;
+            cr.appendChild(td);
+        });
+        tbody.appendChild(cr);
+    });
+
+    // Patch complexity row
+    const pcr = document.createElement('tr');
+    pcr.innerHTML = `<td class="row-label">Patch Complexity</td>`;
+    GLANCE.forEach(g => {
+        const td = document.createElement('td');
+        const pc = SELECTION_CRITERIA[g.label].patch_complexity;
+        if (!pc) {
+            td.innerHTML = '<span style="color:#94a3b8;font-style:italic;font-size:0.78rem">Not reported in paper</span>';
+        } else {
+            let html = '<div class="criteria-cell">';
+            const stats = [];
+            if (pc.files_avg) stats.push(`<strong>${pc.files_avg}</strong> files avg`);
+            if (pc.files_max) stats.push(`≤<strong>${pc.files_max}</strong> files max`);
+            if (pc.lines_avg) stats.push(`<strong>${pc.lines_avg}</strong> lines avg`);
+            if (pc.lines_median) stats.push(`<strong>${pc.lines_median}</strong> lines median`);
+            if (pc.lines_max) stats.push(`≤<strong>${pc.lines_max}</strong> lines max`);
+            if (pc.lines_p95) stats.push(`<strong>${pc.lines_p95}</strong> lines P95`);
+            if (pc.funcs_avg) stats.push(`<strong>${pc.funcs_avg}</strong> funcs avg`);
+            if (pc.funcs_max) stats.push(`≤<strong>${pc.funcs_max}</strong> funcs max`);
+            if (pc.cst_nodes_avg) stats.push(`<strong>${pc.cst_nodes_avg}</strong> CST nodes avg`);
+            if (pc.mixed_pct) stats.push(`<strong>${pc.mixed_pct}%</strong> mixed changes`);
+            if (stats.length > 0) {
+                html += `<div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#0f172a;line-height:1.5;margin-bottom:0.3rem">${stats.join('<br>')}</div>`;
+            }
+            if (pc.note) {
+                html += `<span style="font-size:0.68rem;color:#64748b;font-style:italic;display:block">${pc.note}</span>`;
+            }
+            html += '</div>';
+            td.innerHTML = html;
+        }
+        pcr.appendChild(td);
+    });
+    tbody.appendChild(pcr);
+})();
+
+// ── Repos bar chart ─────────────────────────────────
+(function() {
+    const el = document.getElementById('repos-bars');
+    const total = DS.reduce((s, d) => s + d.repos, 0);
+    el.innerHTML = DS.map(d => {
+        const pct = (d.repos / total * 100);
+        return `
+        <div class="bar-row">
+            <span class="bar-label-text">${d.label}</span>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%;background:${d.color}">${pct > 8 ? pct.toFixed(1)+'%' : ''}</div>
+            </div>
+            <span class="bar-value-text">${pct.toFixed(1)}% (${d.repos})</span>
+        </div>`;
+    }).join('');
+})();
+
+// ── Repo overlap table ──────────────────────────────
+(function() {
+    const el = document.getElementById('overlap-container');
+    // Only show repos in 2+ datasets
+    const multiRepos = Object.entries(REPO_OVERLAP).filter(([r,dss]) => dss.length >= 2).sort((a,b) => b[1].length - a[1].length);
+
+    let html = `<table class="overlap-table"><thead><tr><th>Repository</th><th style="text-align:center">In # Datasets</th>`;
+    DS.forEach(d => {
+        html += `<th style="text-align:center;font-size:0.68rem;max-width:80px;overflow:hidden;text-overflow:ellipsis" title="${d.label}"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${d.color};margin-right:2px;vertical-align:middle"></span>${d.label.split(' ')[0]}</th>`;
+    });
+    html += '</tr></thead><tbody>';
+
+    multiRepos.forEach(([repo, dss]) => {
+        html += `<tr><td><a href="https://github.com/${repo}" target="_blank" class="repo-link">${repo}</a></td>`;
+        html += `<td style="text-align:center;font-family:'JetBrains Mono',monospace;font-weight:600;color:#0f172a">${dss.length}</td>`;
+        DS.forEach(d => {
+            const present = dss.includes(d.label);
+            html += `<td style="text-align:center"><span class="overlap-dot ${present ? 'present' : 'absent'}" style="${present ? '--ds-color:'+d.color : ''}">
+                ${present ? '✓' : '·'}</span></td>`;
+        });
+        html += '</tr>';
+    });
+    html += '</tbody></table>';
+    el.innerHTML = html;
+})();
+
+// ── Build systems grouped bars ──────────────────────
+(function() {
+    // BY CATEGORY view
+    const el = document.getElementById('build-bars-cat');
+    const allSystems = new Set();
+    Object.values(BUILD).forEach(b => Object.keys(b).forEach(k => allSystems.add(k)));
+    const systems = [...allSystems].sort();
+
+    let html = '';
+    systems.forEach(sys => {
+        const hasAny = DS.some(d => (BUILD[d.label][sys] || 0) > 0);
+        if (!hasAny) return;
+        html += `<div class="grouped-bar-section"><div class="grouped-bar-title">${sys}</div>`;
+        DS.forEach(d => {
+            const val = BUILD[d.label][sys] || 0;
+            if (Object.keys(BUILD[d.label]).length === 0) {
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:0;background:${d.color}"></div></div><span class="mini-bar-val" style="color:#cbd5e1">N/A</span></div>`;
+            } else {
+                const pct = (val / d.repos * 100);
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 8 ? pct.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pct.toFixed(1)}% (${val})</span></div>`;
+            }
+        });
+        html += '</div>';
+    });
+    el.innerHTML = html;
+
+    // BY DATASET view
+    const elDs = document.getElementById('build-bars-ds');
+    let htmlDs = '';
+    DS.forEach(d => {
+        const b = BUILD[d.label];
+        if (Object.keys(b).length === 0) {
+            htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div><div style="color:#94a3b8;font-style:italic;font-size:0.85rem;padding:0.5rem 0">No build system data</div></div>`;
+            return;
+        }
+        const sorted = Object.entries(b).sort((a,b) => b[1]-a[1]);
+        htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div>`;
+        sorted.forEach(([sys, count]) => {
+            const pct = (count / d.repos * 100);
+            htmlDs += `<div class="mini-bar-row"><span class="mini-bar-ds">${sys}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 8 ? pct.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pct.toFixed(1)}% (${count})</span></div>`;
+        });
+        htmlDs += '</div>';
+    });
+    elDs.innerHTML = htmlDs;
+})();
+
+// ── Java versions grouped bars ──────────────────────
+(function() {
+    const allVer = new Set();
+    Object.values(JAVA_VER).forEach(j => Object.keys(j).forEach(k => allVer.add(k)));
+    const versions = [...allVer].sort((a,b) => parseInt(a)-parseInt(b));
+
+    // BY CATEGORY view
+    const el = document.getElementById('jv-bars-cat');
+    let html = '';
+    versions.forEach(ver => {
+        const hasAny = DS.some(d => (JAVA_VER[d.label][ver] || 0) > 0);
+        if (!hasAny) return;
+        html += `<div class="grouped-bar-section"><div class="grouped-bar-title">Java ${ver}</div>`;
+        DS.forEach(d => {
+            const val = JAVA_VER[d.label][ver] || 0;
+            if (Object.keys(JAVA_VER[d.label]).length === 0) {
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:0;background:${d.color}"></div></div><span class="mini-bar-val" style="color:#cbd5e1">N/A</span></div>`;
+            } else {
+                const pct = (val / d.repos * 100);
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 8 ? pct.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pct.toFixed(1)}% (${val})</span></div>`;
+            }
+        });
+        html += '</div>';
+    });
+    el.innerHTML = html;
+
+    // BY DATASET view
+    const elDs = document.getElementById('jv-bars-ds');
+    let htmlDs = '';
+    DS.forEach(d => {
+        const j = JAVA_VER[d.label];
+        if (Object.keys(j).length === 0) {
+            htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div><div style="color:#94a3b8;font-style:italic;font-size:0.85rem;padding:0.5rem 0">No Java version data</div></div>`;
+            return;
+        }
+        const sorted = Object.entries(j).sort((a,b) => b[1]-a[1]);
+        htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div>`;
+        sorted.forEach(([ver, count]) => {
+            const pct = (count / d.repos * 100);
+            htmlDs += `<div class="mini-bar-row"><span class="mini-bar-ds">Java ${ver}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 8 ? pct.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pct.toFixed(1)}% (${count})</span></div>`;
+        });
+        htmlDs += '</div>';
+    });
+    elDs.innerHTML = htmlDs;
+})();
+
+// ── Top frameworks per dataset ──────────────────────
+(function() {
+    const el = document.getElementById('fw-bars');
+    let html = '';
+    DS.forEach(d => {
+        const fws = TOP_FW[d.label];
+        if (!fws || fws.length === 0) {
+            html += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label}</div><div style="color:#94a3b8;font-style:italic;font-size:0.85rem;padding:0.5rem 0">Minimal framework data available</div></div>`;
+            return;
+        }
+        html += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div>`;
+        fws.forEach(([fw, count]) => {
+            const pctOfRepos = (count / d.repos * 100);
+            html += `<div class="mini-bar-row"><span class="mini-bar-ds">${fw}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pctOfRepos}%;background:${d.color}">${pctOfRepos > 8 ? pctOfRepos.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pctOfRepos.toFixed(1)}% (${count})</span></div>`;
+        });
+        html += '</div>';
+    });
+    el.innerHTML = html;
+})();
+
+// ── Testing frameworks ─────────────────────────────
+(function() {
+    const testColor = '#6366f1';
+    // Collect all testing framework names across datasets
+    const allTestFw = new Set();
+    Object.values(TOP_TESTING).forEach(arr => arr.forEach(([name]) => allTestFw.add(name)));
+    const testFws = [...allTestFw].sort();
+
+    // BY CATEGORY view
+    const el = document.getElementById('testing-bars-cat');
+    let html = '';
+    testFws.forEach(fw => {
+        html += `<div class="grouped-bar-section"><div class="grouped-bar-title">${fw}</div>`;
+        DS.forEach(d => {
+            const items = TOP_TESTING[d.label] || [];
+            const found = items.find(([n]) => n === fw);
+            const count = found ? found[1] : 0;
+            if (items.length === 0) {
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:0;background:${d.color}"></div></div><span class="mini-bar-val" style="color:#cbd5e1">N/A</span></div>`;
+            } else {
+                const pct = (count / d.repos * 100);
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 8 ? pct.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pct.toFixed(1)}% (${count})</span></div>`;
+            }
+        });
+        html += '</div>';
+    });
+    el.innerHTML = html;
+
+    // BY DATASET view
+    const elDs = document.getElementById('testing-bars-ds');
+    let htmlDs = '';
+    DS.forEach(d => {
+        const items = TOP_TESTING[d.label] || [];
+        if (items.length === 0) {
+            htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div><div style="color:#94a3b8;font-style:italic;font-size:0.85rem;padding:0.5rem 0">No testing framework data</div></div>`;
+            return;
+        }
+        htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div>`;
+        items.forEach(([fw, count]) => {
+            const pct = (count / d.repos * 100);
+            htmlDs += `<div class="mini-bar-row"><span class="mini-bar-ds">${fw}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 8 ? pct.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pct.toFixed(1)}% (${count})</span></div>`;
+        });
+        htmlDs += '</div>';
+    });
+    elDs.innerHTML = htmlDs;
+})();
+
+// ── Patterns bars ───────────────────────────────────
+(function() {
+    const allPats = new Set();
+    Object.values(PATTERNS).forEach(p => Object.keys(p).forEach(k => allPats.add(k)));
+    const pats = [...allPats].sort();
+
+    // BY CATEGORY view
+    const el = document.getElementById('patterns-bars-cat');
+    let html = '';
+    pats.forEach(pat => {
+        const hasAny = DS.some(d => (PATTERNS[d.label][pat] || [0])[0] > 0);
+        if (!hasAny) return;
+        const niceName = pat.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        html += `<div class="grouped-bar-section"><div class="grouped-bar-title">${niceName}</div>`;
+        DS.forEach(d => {
+            const vals = PATTERNS[d.label][pat];
+            if (!vals) {
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:0;background:${d.color}"></div></div><span class="mini-bar-val" style="color:#cbd5e1">—</span></div>`;
+            } else {
+                const pctOfRepos = (vals[0] / d.repos * 100);
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pctOfRepos}%;background:${d.color}">${pctOfRepos > 8 ? pctOfRepos.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pctOfRepos.toFixed(1)}%${vals[1] > 0 ? ' · '+vals[1]+' occ' : ''}</span></div>`;
+            }
+        });
+        html += '</div>';
+    });
+    el.innerHTML = html;
+
+    // BY DATASET view
+    const elDs = document.getElementById('patterns-bars-ds');
+    let htmlDs = '';
+    DS.forEach(d => {
+        const p = PATTERNS[d.label];
+        if (!p || Object.keys(p).length === 0) {
+            htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div><div style="color:#94a3b8;font-style:italic;font-size:0.85rem;padding:0.5rem 0">No pattern data</div></div>`;
+            return;
+        }
+        const sorted = Object.entries(p).sort((a,b) => b[1][0]-a[1][0]);
+        htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${d.repos} repos)</span></div>`;
+        sorted.forEach(([pat, vals]) => {
+            const niceName = pat.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+            const pctOfRepos = (vals[0] / d.repos * 100);
+            htmlDs += `<div class="mini-bar-row"><span class="mini-bar-ds">${niceName}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pctOfRepos}%;background:${d.color}">${pctOfRepos > 8 ? pctOfRepos.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pctOfRepos.toFixed(1)}%${vals[1] > 0 ? ' · '+vals[1]+' occ' : ''}</span></div>`;
+        });
+        htmlDs += '</div>';
+    });
+    elDs.innerHTML = htmlDs;
+})();
+
+// ── Issue type bars ─────────────────────────────────
+(function() {
+    const types = ['Bug fix','Feature','Documentation','Refactoring','Performance','Testing','Security'];
+    const hasTypes = (label) => {
+        const it = ISSUE_TYPES[label];
+        return it && Object.keys(it).length > 0;
+    };
+
+    // BY CATEGORY view
+    const el = document.getElementById('issue-bars-cat');
+    let html = '';
+    types.forEach(type => {
+        html += `<div class="grouped-bar-section"><div class="grouped-bar-title"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${ISSUE_COLORS[type]};margin-right:0.4rem;vertical-align:middle"></span>${type}</div>`;
+        DS.forEach(d => {
+            if (!hasTypes(d.label)) {
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"></div><span class="mini-bar-val" style="color:#94a3b8;font-style:italic">n/a</span></div>`;
+                return;
+            }
+            const pct = ISSUE_TYPES[d.label][type] || 0;
+            html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${ISSUE_COLORS[type]};opacity:0.85">${pct > 8 ? pct+'%' : ''}</div></div><span class="mini-bar-val">${pct}%</span></div>`;
+        });
+        html += '</div>';
+    });
+    el.innerHTML = html;
+
+    // BY DATASET view
+    const elDs = document.getElementById('issue-bars-ds');
+    let htmlDs = '';
+    DS.forEach(d => {
+        htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label}</div>`;
+        if (!hasTypes(d.label)) {
+            htmlDs += `<div class="mini-bar-row" style="color:#94a3b8;font-style:italic;font-size:0.8rem">Not yet classified</div></div>`;
+            return;
+        }
+        const it = ISSUE_TYPES[d.label];
+        const sorted = Object.entries(it).filter(([t,p]) => p > 0).sort((a,b) => b[1]-a[1]);
+        sorted.forEach(([type, pct]) => {
+            htmlDs += `<div class="mini-bar-row"><span class="mini-bar-ds">${type}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${ISSUE_COLORS[type]};opacity:0.85">${pct > 8 ? pct+'%' : ''}</div></div><span class="mini-bar-val">${pct}%</span></div>`;
+        });
+        htmlDs += '</div>';
+    });
+    elDs.innerHTML = htmlDs;
+})();
+
+// ── Complexity (tree-sitter) ────────────────────────
+(function() {
+    const hasData = (label) => COMPLEXITY[label] && COMPLEXITY[label].n_repos > 0;
+    const fmt = (v) => v >= 1000 ? v.toLocaleString(undefined, {maximumFractionDigits: 0}) : v;
+
+    const el = document.getElementById('complexity-bars-cat');
+    let html = '';
+    COMPLEXITY_METRICS.forEach(([key, niceName]) => {
+        const maxVal = Math.max(0, ...DS.map(d => hasData(d.label) ? (COMPLEXITY[d.label].averages[key] || 0) : 0));
+        if (maxVal <= 0) return;
+        html += `<div class="grouped-bar-section"><div class="grouped-bar-title">${niceName} <span style="color:#94a3b8;font-weight:400;font-size:0.72rem">(avg per repo)</span></div>`;
+        DS.forEach(d => {
+            if (!hasData(d.label)) {
+                html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"></div><span class="mini-bar-val" style="color:#94a3b8;font-style:italic">n/a</span></div>`;
+                return;
+            }
+            const val = COMPLEXITY[d.label].averages[key] || 0;
+            const pct = (val / maxVal * 100);
+            html += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 15 ? fmt(val) : ''}</div></div><span class="mini-bar-val">${fmt(val)}</span></div>`;
+        });
+        html += '</div>';
+    });
+    el.innerHTML = html || '<div style="color:#94a3b8;font-style:italic;font-size:0.85rem;padding:0.5rem 0">No tree-sitter complexity data available</div>';
+
+    const elDs = document.getElementById('complexity-bars-ds');
+    let htmlDs = '';
+    DS.forEach(d => {
+        if (!hasData(d.label)) {
+            htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label}</div><div style="color:#94a3b8;font-style:italic;font-size:0.85rem;padding:0.5rem 0">No tree-sitter complexity data</div></div>`;
+            return;
+        }
+        const c = COMPLEXITY[d.label];
+        const coverage = c.n_repos === c.total_repos ? `${c.n_repos} repos` : `${c.n_repos}/${c.total_repos} repos scanned`;
+        htmlDs += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${coverage})</span></div>`;
+        COMPLEXITY_METRICS.forEach(([key, niceName]) => {
+            const val = c.averages[key] || 0;
+            const maxVal = Math.max(0, ...DS.map(dd => hasData(dd.label) ? (COMPLEXITY[dd.label].averages[key] || 0) : 0)) || 1;
+            const pct = (val / maxVal * 100);
+            htmlDs += `<div class="mini-bar-row"><span class="mini-bar-ds">${niceName}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 15 ? fmt(val) : ''}</div></div><span class="mini-bar-val">${fmt(val)}</span></div>`;
+        });
+        htmlDs += '</div>';
+    });
+    elDs.innerHTML = htmlDs;
+
+    const elMm = document.getElementById('complexity-multimodule-bars');
+    let htmlMm = '';
+    DS.forEach(d => {
+        if (!hasData(d.label)) {
+            htmlMm += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"></div><span class="mini-bar-val" style="color:#94a3b8;font-style:italic">n/a</span></div>`;
+            return;
+        }
+        const pct = COMPLEXITY[d.label].multi_module_pct || 0;
+        htmlMm += `<div class="mini-bar-row"><span class="mini-bar-ds">${d.label}</span><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%;background:${d.color}">${pct > 8 ? pct.toFixed(0)+'%' : ''}</div></div><span class="mini-bar-val">${pct.toFixed(1)}%</span></div>`;
+    });
+    elMm.innerHTML = htmlMm;
+})();
+
+// ── Timeline charts (issue-created + PR-merged) ─────
+function renderTimeline(targetId, dataDict, fallbackData, fallbackLabel) {
+    // dataDict = primary distribution; fallbackData (optional) = used if a row
+    // is missing from dataDict; fallbackLabel = human-readable note shown next
+    // to the dataset title when the fallback is used (e.g. "falls back to PR
+    // merge date" when this is the issue-created chart and the dataset's HF
+    // rows ship empty created_at).
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    fallbackLabel = fallbackLabel || 'fallback distribution';
+    const allYears = new Set();
+    Object.values(dataDict).forEach(yd => Object.keys(yd || {}).forEach(y => allYears.add(parseInt(y))));
+    if (fallbackData) {
+        Object.values(fallbackData).forEach(yd => Object.keys(yd || {}).forEach(y => allYears.add(parseInt(y))));
+    }
+    const years = [...allYears].sort();
+
+    let html = '';
+    DS.forEach(d => {
+        let dist = dataDict[d.label];
+        let usedFallback = false;
+        if ((!dist || Object.keys(dist).length === 0) && fallbackData && fallbackData[d.label]) {
+            dist = fallbackData[d.label]; usedFallback = true;
+        }
+        dist = dist || {};
+        const total = Object.values(dist).reduce((a,b) => a+b, 0);
+
+        html += `<div class="grouped-bar-section"><div class="grouped-bar-title" style="border-left:4px solid ${d.color};padding-left:0.5rem">${d.label} <span style="color:#94a3b8;font-weight:400;font-size:0.78rem">(${total} instances)${usedFallback ? ` <span style="color:#dc2626">⚠ ${fallbackLabel}</span>` : ''}</span></div>`;
+        html += '<div style="display:flex;align-items:flex-end;gap:4px;height:110px;padding:8px 0 20px 0;position:relative">';
+
+        years.forEach(y => {
+            const val = dist[y] || 0;
+            const pct = total > 0 ? (val / total * 100) : 0;
+            const h = pct * 0.8;
+            html += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative" title="${y}: ${val} (${pct.toFixed(1)}%)">`;
+            if (val > 0) {
+                html += `<span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#64748b;margin-bottom:2px">${pct.toFixed(1)}%</span>`;
+                html += `<div style="width:100%;max-width:45px;height:${h}px;background:${d.color};border-radius:4px 4px 0 0;opacity:0.8;min-height:3px"></div>`;
+            } else {
+                html += `<div style="width:100%;max-width:45px;height:3px;background:#e2e8f0;border-radius:2px"></div>`;
+            }
+            html += `<span style="font-size:0.62rem;color:#94a3b8;margin-top:3px;position:absolute;bottom:-18px">${y.toString().slice(-2)}</span>`;
+            html += '</div>';
+        });
+
+        html += '</div></div>';
+    });
+    el.innerHTML = html;
+}
+
+// Issue-created timeline. Falls back to PR-merge dates for datasets whose HF
+// rows ship empty `created_at` (e.g. OmniCode JSON, Multi-SWE-bench HF).
+renderTimeline('timeline-charts',
+               YEAR_DISTS,
+               typeof YEAR_DISTS_MERGED !== 'undefined' ? YEAR_DISTS_MERGED : {},
+               'falls back to PR-merge date');
+
+// PR-merged timeline. Falls back to YEAR_DISTS only for datasets where
+// merged_at couldn't be fetched (none in the current setup).
+renderTimeline('timeline-merged-charts',
+               typeof YEAR_DISTS_MERGED !== 'undefined' ? YEAR_DISTS_MERGED : {},
+               YEAR_DISTS,
+               'falls back to issue-created date');
+</script>
+</body>
+</html>

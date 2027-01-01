@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.xlsx
+*.xls
+*.csv
+!data_collection/test_repos.csv
+
+# Full dataset lives on Hugging Face, not in git — see huggingface_release/README.md
+huggingface_release/data/

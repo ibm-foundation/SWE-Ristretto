@@ -1,0 +1,4139 @@
+{
+  "benchmark": "SWE-ristretto",
+  "description": "A short, concentrated set of real-world Enterprise Java software engineering tasks for coding agents. Each configuration pairs a model with an agent harness and a reasoning-effort setting.",
+  "last_updated": "2026-12-31",
+  "news": [
+    {
+      "date": "2026-12-31",
+      "text": "Added half-month time-windowed resolve rates per entry (see \"time\" field), restricted to the model/harness/effort combinations already in this file."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Rebuilt from the 180-task cost/performance table (resolve rate, turns, tokens, cost)."
+    }
+  ],
+  "providers": {
+    "OpenAI": "https://www.google.com/s2/favicons?domain=openai.com&sz=64",
+    "Anthropic": "https://www.google.com/s2/favicons?domain=claude.ai&sz=64",
+    "Google": "https://www.google.com/s2/favicons?domain=deepmind.google&sz=64",
+    "DeepSeek": "https://www.google.com/s2/favicons?domain=deepseek.com&sz=64",
+    "Moonshot AI": "https://www.google.com/s2/favicons?domain=moonshot.ai&sz=64",
+    "Z.ai": "https://www.google.com/s2/favicons?domain=z.ai&sz=64",
+    "MiniMax": "https://www.google.com/s2/favicons?domain=minimax.io&sz=64"
+  },
+  "tasks": [
+    {
+      "id": "BaseXdb__basex-2593",
+      "repo": "BaseXdb/basex",
+      "date": "2026-02-11"
+    },
+    {
+      "id": "BaseXdb__basex-2595",
+      "repo": "BaseXdb/basex",
+      "date": "2026-02-11"
+    },
+    {
+      "id": "BaseXdb__basex-2631",
+      "repo": "BaseXdb/basex",
+      "date": "2026-04-01"
+    },
+    {
+      "id": "BaseXdb__basex-2638",
+      "repo": "BaseXdb/basex",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "BaseXdb__basex-2639",
+      "repo": "BaseXdb/basex",
+      "date": "2026-04-21"
+    },
+    {
+      "id": "BaseXdb__basex-2643",
+      "repo": "BaseXdb/basex",
+      "date": "2026-04-21"
+    },
+    {
+      "id": "BaseXdb__basex-2644",
+      "repo": "BaseXdb/basex",
+      "date": "2026-04-21"
+    },
+    {
+      "id": "BaseXdb__basex-2675",
+      "repo": "BaseXdb/basex",
+      "date": "2026-05-26"
+    },
+    {
+      "id": "FasterXML__jackson-core-1580",
+      "repo": "FasterXML/jackson-core",
+      "date": "2026-03-26"
+    },
+    {
+      "id": "FasterXML__jackson-core-1613",
+      "repo": "FasterXML/jackson-core",
+      "date": "2026-05-28"
+    },
+    {
+      "id": "FasterXML__jackson-core-1614",
+      "repo": "FasterXML/jackson-core",
+      "date": "2026-05-27"
+    },
+    {
+      "id": "FasterXML__jackson-core-1619",
+      "repo": "FasterXML/jackson-core",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "FasterXML__jackson-dataformat-xml-813",
+      "repo": "FasterXML/jackson-dataformat-xml",
+      "date": "2026-03-17"
+    },
+    {
+      "id": "FasterXML__jackson-dataformat-xml-821",
+      "repo": "FasterXML/jackson-dataformat-xml",
+      "date": "2026-03-18"
+    },
+    {
+      "id": "FasterXML__jackson-dataformat-xml-855",
+      "repo": "FasterXML/jackson-dataformat-xml",
+      "date": "2026-04-23"
+    },
+    {
+      "id": "FasterXML__jackson-dataformat-xml-856",
+      "repo": "FasterXML/jackson-dataformat-xml",
+      "date": "2026-04-24"
+    },
+    {
+      "id": "FasterXML__jackson-dataformat-xml-858",
+      "repo": "FasterXML/jackson-dataformat-xml",
+      "date": "2026-04-27"
+    },
+    {
+      "id": "Kong__unirest-java-566",
+      "repo": "Kong/unirest-java",
+      "date": "2026-05-05"
+    },
+    {
+      "id": "MovingBlocks__Terasology-5313",
+      "repo": "MovingBlocks/Terasology",
+      "date": "2026-04-02"
+    },
+    {
+      "id": "Multiverse__Multiverse-Core-3407",
+      "repo": "Multiverse/Multiverse-Core",
+      "date": "2026-01-01"
+    },
+    {
+      "id": "Multiverse__Multiverse-Core-3410",
+      "repo": "Multiverse/Multiverse-Core",
+      "date": "2026-01-03"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-22635",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-01-12"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23174",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-20"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23279",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-03-22"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23395",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-05"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23549",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-04-27"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23571",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-04-23"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23623",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-04-27"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23642",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-12"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23748",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-14"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23763",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-12"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23782",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-13"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23793",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-17"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23823",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-22"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23842",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-28"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23872",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-05-28"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23909",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-06-01"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23926",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-06-03"
+    },
+    {
+      "id": "OpenAPITools__openapi-generator-23946",
+      "repo": "OpenAPITools/openapi-generator",
+      "date": "2026-06-05"
+    },
+    {
+      "id": "TheAlgorithms__Java-7200",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-01-09"
+    },
+    {
+      "id": "TheAlgorithms__Java-7201",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-01-13"
+    },
+    {
+      "id": "TheAlgorithms__Java-7212",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-01-16"
+    },
+    {
+      "id": "TheAlgorithms__Java-7220",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-01-19"
+    },
+    {
+      "id": "TheAlgorithms__Java-7235",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-02-11"
+    },
+    {
+      "id": "TheAlgorithms__Java-7257",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-02-04"
+    },
+    {
+      "id": "TheAlgorithms__Java-7289",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-02-26"
+    },
+    {
+      "id": "TheAlgorithms__Java-7310",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-04-03"
+    },
+    {
+      "id": "TheAlgorithms__Java-7312",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-03-24"
+    },
+    {
+      "id": "TheAlgorithms__Java-7376",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-04-13"
+    },
+    {
+      "id": "TheAlgorithms__Java-7377",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "TheAlgorithms__Java-7430",
+      "repo": "TheAlgorithms/Java",
+      "date": "2026-05-21"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1338",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-02-23"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1349",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-01-27"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1353",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-01-27"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1398",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-03-09"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1414",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-03-09"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1446",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-03-12"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1447",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-03-12"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1474",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-03-30"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1476",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-03-30"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1569",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-05-15"
+    },
+    {
+      "id": "adorsys__keycloak-config-cli-1586",
+      "repo": "adorsys/keycloak-config-cli",
+      "date": "2026-05-21"
+    },
+    {
+      "id": "alibaba__spring-cloud-alibaba-4287",
+      "repo": "alibaba/spring-cloud-alibaba",
+      "date": "2026-04-02"
+    },
+    {
+      "id": "apache__casbin-jcasbin-499",
+      "repo": "apache/casbin-jcasbin",
+      "date": "2026-01-07"
+    },
+    {
+      "id": "apache__opennlp-1074",
+      "repo": "apache/opennlp",
+      "date": "2026-06-12"
+    },
+    {
+      "id": "apache__opennlp-1076",
+      "repo": "apache/opennlp",
+      "date": "2026-06-12"
+    },
+    {
+      "id": "apache__opennlp-1079",
+      "repo": "apache/opennlp",
+      "date": "2026-06-12"
+    },
+    {
+      "id": "apache__rocketmq-10078",
+      "repo": "apache/rocketmq",
+      "date": "2026-03-13"
+    },
+    {
+      "id": "apache__rocketmq-10155",
+      "repo": "apache/rocketmq",
+      "date": "2026-03-17"
+    },
+    {
+      "id": "apache__rocketmq-10175",
+      "repo": "apache/rocketmq",
+      "date": "2026-03-31"
+    },
+    {
+      "id": "apache__rocketmq-10224",
+      "repo": "apache/rocketmq",
+      "date": "2026-03-30"
+    },
+    {
+      "id": "apache__rocketmq-10239",
+      "repo": "apache/rocketmq",
+      "date": "2026-04-03"
+    },
+    {
+      "id": "apache__rocketmq-10261",
+      "repo": "apache/rocketmq",
+      "date": "2026-04-21"
+    },
+    {
+      "id": "apache__rocketmq-10267",
+      "repo": "apache/rocketmq",
+      "date": "2026-04-21"
+    },
+    {
+      "id": "apache__rocketmq-10271",
+      "repo": "apache/rocketmq",
+      "date": "2026-04-22"
+    },
+    {
+      "id": "apache__rocketmq-10287",
+      "repo": "apache/rocketmq",
+      "date": "2026-05-12"
+    },
+    {
+      "id": "apache__rocketmq-10386",
+      "repo": "apache/rocketmq",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "apache__rocketmq-10424",
+      "repo": "apache/rocketmq",
+      "date": "2026-06-08"
+    },
+    {
+      "id": "apache__rocketmq-9901",
+      "repo": "apache/rocketmq",
+      "date": "2026-01-14"
+    },
+    {
+      "id": "apache__rocketmq-9965",
+      "repo": "apache/rocketmq",
+      "date": "2026-01-04"
+    },
+    {
+      "id": "apache__rocketmq-9991",
+      "repo": "apache/rocketmq",
+      "date": "2026-01-13"
+    },
+    {
+      "id": "apache__rocketmq-9995",
+      "repo": "apache/rocketmq",
+      "date": "2026-01-08"
+    },
+    {
+      "id": "apache__shenyu-6269",
+      "repo": "apache/shenyu",
+      "date": "2026-01-05"
+    },
+    {
+      "id": "apache__shenyu-6330",
+      "repo": "apache/shenyu",
+      "date": "2026-04-24"
+    },
+    {
+      "id": "apache__shenyu-6375",
+      "repo": "apache/shenyu",
+      "date": "2026-06-12"
+    },
+    {
+      "id": "apache__shenyu-6378",
+      "repo": "apache/shenyu",
+      "date": "2026-06-11"
+    },
+    {
+      "id": "datafaker-net__datafaker-1794",
+      "repo": "datafaker-net/datafaker",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "dnsjava__dnsjava-405",
+      "repo": "dnsjava/dnsjava",
+      "date": "2026-05-10"
+    },
+    {
+      "id": "dropwizard__metrics-5229",
+      "repo": "dropwizard/metrics",
+      "date": "2026-05-25"
+    },
+    {
+      "id": "fabric8io__docker-maven-plugin-1897",
+      "repo": "fabric8io/docker-maven-plugin",
+      "date": "2026-01-29"
+    },
+    {
+      "id": "fabric8io__docker-maven-plugin-1902",
+      "repo": "fabric8io/docker-maven-plugin",
+      "date": "2026-02-24"
+    },
+    {
+      "id": "firebase__firebase-admin-java-1167",
+      "repo": "firebase/firebase-admin-java",
+      "date": "2026-02-05"
+    },
+    {
+      "id": "firebase__firebase-admin-java-1191",
+      "repo": "firebase/firebase-admin-java",
+      "date": "2026-03-12"
+    },
+    {
+      "id": "graphhopper__graphhopper-3243",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-02-16"
+    },
+    {
+      "id": "graphhopper__graphhopper-3259",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-01-05"
+    },
+    {
+      "id": "graphhopper__graphhopper-3266",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-01-20"
+    },
+    {
+      "id": "graphhopper__graphhopper-3280",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-02-25"
+    },
+    {
+      "id": "graphhopper__graphhopper-3294",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-03-02"
+    },
+    {
+      "id": "graphhopper__graphhopper-3295",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-02-28"
+    },
+    {
+      "id": "graphhopper__graphhopper-3304",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-03-09"
+    },
+    {
+      "id": "graphhopper__graphhopper-3305",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-03-09"
+    },
+    {
+      "id": "graphhopper__graphhopper-3313",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-03-16"
+    },
+    {
+      "id": "graphhopper__graphhopper-3326",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-03-31"
+    },
+    {
+      "id": "graphhopper__graphhopper-3330",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-03-31"
+    },
+    {
+      "id": "graphhopper__graphhopper-3331",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-03-31"
+    },
+    {
+      "id": "graphhopper__graphhopper-3338",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-04-09"
+    },
+    {
+      "id": "graphhopper__graphhopper-3349",
+      "repo": "graphhopper/graphhopper",
+      "date": "2026-05-12"
+    },
+    {
+      "id": "hibernate__hibernate-orm-12450",
+      "repo": "hibernate/hibernate-orm",
+      "date": "2026-05-19"
+    },
+    {
+      "id": "hub4j__github-api-2180",
+      "repo": "hub4j/github-api",
+      "date": "2026-01-24"
+    },
+    {
+      "id": "hub4j__github-api-2186",
+      "repo": "hub4j/github-api",
+      "date": "2026-03-24"
+    },
+    {
+      "id": "hub4j__github-api-2187",
+      "repo": "hub4j/github-api",
+      "date": "2026-03-24"
+    },
+    {
+      "id": "hub4j__github-api-2188",
+      "repo": "hub4j/github-api",
+      "date": "2026-03-24"
+    },
+    {
+      "id": "hub4j__github-api-2189",
+      "repo": "hub4j/github-api",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "hub4j__github-api-2195",
+      "repo": "hub4j/github-api",
+      "date": "2026-03-24"
+    },
+    {
+      "id": "immutables__immutables-1658",
+      "repo": "immutables/immutables",
+      "date": "2026-05-13"
+    },
+    {
+      "id": "infinilabs__analysis-ik-1147",
+      "repo": "infinilabs/analysis-ik",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "infinilabs__analysis-ik-1148",
+      "repo": "infinilabs/analysis-ik",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "infinilabs__analysis-ik-1149",
+      "repo": "infinilabs/analysis-ik",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "jMetal__jMetal-485",
+      "repo": "jMetal/jMetal",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "java-diff-utils__java-diff-utils-228",
+      "repo": "java-diff-utils/java-diff-utils",
+      "date": "2026-05-16"
+    },
+    {
+      "id": "jbangdev__jbang-2381",
+      "repo": "jbangdev/jbang",
+      "date": "2026-02-13"
+    },
+    {
+      "id": "jbangdev__jbang-2439",
+      "repo": "jbangdev/jbang",
+      "date": "2026-03-29"
+    },
+    {
+      "id": "jbangdev__jbang-2461",
+      "repo": "jbangdev/jbang",
+      "date": "2026-05-22"
+    },
+    {
+      "id": "knowm__XChart-953",
+      "repo": "knowm/XChart",
+      "date": "2026-05-27"
+    },
+    {
+      "id": "knowm__XChart-965",
+      "repo": "knowm/XChart",
+      "date": "2026-06-09"
+    },
+    {
+      "id": "maxmind__GeoIP2-java-693",
+      "repo": "maxmind/GeoIP2-java",
+      "date": "2026-05-11"
+    },
+    {
+      "id": "mvel__mvel-433",
+      "repo": "mvel/mvel",
+      "date": "2026-05-20"
+    },
+    {
+      "id": "networknt__json-schema-validator-1241",
+      "repo": "networknt/json-schema-validator",
+      "date": "2026-04-05"
+    },
+    {
+      "id": "networknt__json-schema-validator-1244",
+      "repo": "networknt/json-schema-validator",
+      "date": "2026-04-20"
+    },
+    {
+      "id": "oshi__oshi-3086",
+      "repo": "oshi/oshi",
+      "date": "2026-03-10"
+    },
+    {
+      "id": "oshi__oshi-3199",
+      "repo": "oshi/oshi",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "oshi__oshi-3202",
+      "repo": "oshi/oshi",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "oshi__oshi-3203",
+      "repo": "oshi/oshi",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "oshi__oshi-3204",
+      "repo": "oshi/oshi",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "oshi__oshi-3205",
+      "repo": "oshi/oshi",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "oshi__oshi-3229",
+      "repo": "oshi/oshi",
+      "date": "2026-05-06"
+    },
+    {
+      "id": "oshi__oshi-3245",
+      "repo": "oshi/oshi",
+      "date": "2026-05-09"
+    },
+    {
+      "id": "oshi__oshi-3249",
+      "repo": "oshi/oshi",
+      "date": "2026-05-14"
+    },
+    {
+      "id": "oshi__oshi-3263",
+      "repo": "oshi/oshi",
+      "date": "2026-05-18"
+    },
+    {
+      "id": "oshi__oshi-3264",
+      "repo": "oshi/oshi",
+      "date": "2026-05-18"
+    },
+    {
+      "id": "oshi__oshi-3265",
+      "repo": "oshi/oshi",
+      "date": "2026-05-18"
+    },
+    {
+      "id": "oshi__oshi-3276",
+      "repo": "oshi/oshi",
+      "date": "2026-05-20"
+    },
+    {
+      "id": "oshi__oshi-3299",
+      "repo": "oshi/oshi",
+      "date": "2026-05-24"
+    },
+    {
+      "id": "oshi__oshi-3355",
+      "repo": "oshi/oshi",
+      "date": "2026-06-08"
+    },
+    {
+      "id": "pf4j__pf4j-629",
+      "repo": "pf4j/pf4j",
+      "date": "2026-01-08"
+    },
+    {
+      "id": "pf4j__pf4j-631",
+      "repo": "pf4j/pf4j",
+      "date": "2026-01-09"
+    },
+    {
+      "id": "pf4j__pf4j-633",
+      "repo": "pf4j/pf4j",
+      "date": "2026-01-15"
+    },
+    {
+      "id": "pf4j__pf4j-645",
+      "repo": "pf4j/pf4j",
+      "date": "2026-01-22"
+    },
+    {
+      "id": "restfb__restfb-1649",
+      "repo": "restfb/restfb",
+      "date": "2026-03-30"
+    },
+    {
+      "id": "scalar-labs__scalardb-3311",
+      "repo": "scalar-labs/scalardb",
+      "date": "2026-01-19"
+    },
+    {
+      "id": "scalar-labs__scalardb-3502",
+      "repo": "scalar-labs/scalardb",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "scalar-labs__scalardb-3507",
+      "repo": "scalar-labs/scalardb",
+      "date": "2026-04-20"
+    },
+    {
+      "id": "scalar-labs__scalardb-3517",
+      "repo": "scalar-labs/scalardb",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "scalar-labs__scalardb-3540",
+      "repo": "scalar-labs/scalardb",
+      "date": "2026-04-30"
+    },
+    {
+      "id": "scalar-labs__scalardb-3559",
+      "repo": "scalar-labs/scalardb",
+      "date": "2026-05-18"
+    },
+    {
+      "id": "scalar-labs__scalardb-3572",
+      "repo": "scalar-labs/scalardb",
+      "date": "2026-05-28"
+    },
+    {
+      "id": "scalar-labs__scalardb-3605",
+      "repo": "scalar-labs/scalardb",
+      "date": "2026-06-04"
+    },
+    {
+      "id": "spring-cloud__spring-cloud-gateway-4161",
+      "repo": "spring-cloud/spring-cloud-gateway",
+      "date": "2026-05-04"
+    },
+    {
+      "id": "spring-cloud__spring-cloud-netflix-4549",
+      "repo": "spring-cloud/spring-cloud-netflix",
+      "date": "2026-04-01"
+    },
+    {
+      "id": "spring-io__start.spring.io-2168",
+      "repo": "spring-io/start.spring.io",
+      "date": "2026-04-24"
+    },
+    {
+      "id": "spring-io__start.spring.io-2195",
+      "repo": "spring-io/start.spring.io",
+      "date": "2026-05-27"
+    },
+    {
+      "id": "spring-projects__spring-boot-49591",
+      "repo": "spring-projects/spring-boot",
+      "date": "2026-03-16"
+    },
+    {
+      "id": "spring-projects__spring-boot-50429",
+      "repo": "spring-projects/spring-boot",
+      "date": "2026-05-29"
+    },
+    {
+      "id": "spring-projects__spring-boot-50501",
+      "repo": "spring-projects/spring-boot",
+      "date": "2026-05-27"
+    },
+    {
+      "id": "spring-projects__spring-boot-50624",
+      "repo": "spring-projects/spring-boot",
+      "date": "2026-05-30"
+    },
+    {
+      "id": "spring-projects__spring-kafka-4238",
+      "repo": "spring-projects/spring-kafka",
+      "date": "2026-01-13"
+    },
+    {
+      "id": "spring-projects__spring-restdocs-1018",
+      "repo": "spring-projects/spring-restdocs",
+      "date": "2026-04-07"
+    },
+    {
+      "id": "spring-projects__spring-restdocs-1043",
+      "repo": "spring-projects/spring-restdocs",
+      "date": "2026-05-07"
+    },
+    {
+      "id": "spring-projects__spring-shell-1297",
+      "repo": "spring-projects/spring-shell",
+      "date": "2026-01-28"
+    },
+    {
+      "id": "spring-projects__spring-shell-1298",
+      "repo": "spring-projects/spring-shell",
+      "date": "2026-01-29"
+    },
+    {
+      "id": "spring-projects__spring-shell-1305",
+      "repo": "spring-projects/spring-shell",
+      "date": "2026-01-30"
+    },
+    {
+      "id": "spring-projects__spring-shell-1353",
+      "repo": "spring-projects/spring-shell",
+      "date": "2026-05-25"
+    },
+    {
+      "id": "swagger-api__swagger-parser-2294",
+      "repo": "swagger-api/swagger-parser",
+      "date": "2026-04-24"
+    },
+    {
+      "id": "swagger-api__swagger-parser-2297",
+      "repo": "swagger-api/swagger-parser",
+      "date": "2026-04-15"
+    },
+    {
+      "id": "swagger-api__swagger-parser-2338",
+      "repo": "swagger-api/swagger-parser",
+      "date": "2026-05-15"
+    },
+    {
+      "id": "synthetichealth__synthea-1660",
+      "repo": "synthetichealth/synthea",
+      "date": "2026-05-26"
+    },
+    {
+      "id": "synthetichealth__synthea-1662",
+      "repo": "synthetichealth/synthea",
+      "date": "2026-05-27"
+    },
+    {
+      "id": "synthetichealth__synthea-1664",
+      "repo": "synthetichealth/synthea",
+      "date": "2026-05-27"
+    },
+    {
+      "id": "webauthn4j__webauthn4j-1255",
+      "repo": "webauthn4j/webauthn4j",
+      "date": "2026-01-26"
+    },
+    {
+      "id": "webauthn4j__webauthn4j-1318",
+      "repo": "webauthn4j/webauthn4j",
+      "date": "2026-04-18"
+    }
+  ],
+  "entries": [
+    {
+      "model": "claude-opus-4-8",
+      "provider": "Anthropic",
+      "harness": "claude code",
+      "effort": "high",
+      "resolve": 18.89,
+      "turns": 32.47,
+      "tokens": 1994033.5,
+      "cost": 2.0177,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 12.5
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 15.38
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 28.57
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 10.53
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 11.54
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 33.33
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 22.58
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "opus-4-8_claude-code_default"
+      ]
+    },
+    {
+      "model": "claude-opus-4-8",
+      "provider": "Anthropic",
+      "harness": "mini-swe",
+      "effort": "high",
+      "resolve": 18.89,
+      "resolve_std": 2.78,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 18.75,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 23.08,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 8.33,
+          "resolve_std": 8.33
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 33.33,
+          "resolve_std": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 33.33,
+          "resolve_std": 9.52
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 13.16,
+          "resolve_std": 2.63
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 11.54,
+          "resolve_std": 3.85
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22,
+          "resolve_std": 5.56
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 14.52,
+          "resolve_std": 1.61
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 17.86,
+          "resolve_std": 3.57
+        }
+      ],
+      "time_report_keys": [
+        "opus-4-8_mini-swe-agent_default",
+        "opus-4-8_mini-swe-agent_full942"
+      ]
+    },
+    {
+      "model": "claude-opus-5",
+      "provider": "Anthropic",
+      "harness": "claude code",
+      "effort": "high",
+      "resolve": 22.78,
+      "turns": 59.35,
+      "tokens": 4481401.5,
+      "cost": 4.0169,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 12.5
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 23.08
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 30.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 23.81
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 31.58
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 15.38
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 29.03
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 28.57
+        }
+      ],
+      "time_report_keys": [
+        "opus-5-aws_claude-code_default"
+      ]
+    },
+    {
+      "model": "claude-opus-5",
+      "provider": "Anthropic",
+      "harness": "claude code",
+      "effort": "low",
+      "resolve": 21.11,
+      "turns": 33.59,
+      "tokens": 2332947.7,
+      "cost": 1.9995,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 25.0
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 15.38
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 30.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 28.57
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 21.05
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 19.23
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 27.78
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 16.13
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 21.43
+        }
+      ],
+      "time_report_keys": [
+        "opus-5-aws_claude-code_low"
+      ]
+    },
+    {
+      "model": "claude-opus-5",
+      "provider": "Anthropic",
+      "harness": "claude code",
+      "effort": "xhigh",
+      "resolve": 21.67,
+      "turns": 56.98,
+      "tokens": 3862057.3,
+      "cost": 4.0505,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 6.25
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 23.08
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 33.33
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 15.79
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 15.38
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 33.33
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 22.58
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 28.57
+        }
+      ],
+      "time_report_keys": [
+        "opus-5-aws_claude-code_xhigh"
+      ]
+    },
+    {
+      "model": "claude-opus-5",
+      "provider": "Anthropic",
+      "harness": "mini-swe",
+      "effort": "high",
+      "resolve": 35.76,
+      "resolve_std": 5.33,
+      "turns": 45.57,
+      "turns_std": 3.4,
+      "tokens": 1055580.2,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 32.81,
+          "resolve_std": 9.24
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 42.31,
+          "resolve_std": 8.6
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 33.33,
+          "resolve_std": 11.79
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 23.33,
+          "resolve_std": 22.24
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 42.5,
+          "resolve_std": 4.33
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 40.48,
+          "resolve_std": 7.14
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 36.84,
+          "resolve_std": 9.85
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 31.73,
+          "resolve_std": 6.87
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 31.94,
+          "resolve_std": 4.61
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 37.1,
+          "resolve_std": 5.35
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 35.71,
+          "resolve_std": 5.05
+        }
+      ],
+      "time_report_keys": [
+        "opus-5-aws_mini-swe-agent_default",
+        "opus-5-aws_mini-swe-agent_v2img_run2",
+        "opus-5-aws_mini-swe-agent_v2img_run3",
+        "opus-5-aws_mini-swe-agent_v2img_run4"
+      ]
+    },
+    {
+      "model": "claude-opus-5.5",
+      "provider": "Anthropic",
+      "harness": "mini-swe",
+      "effort": "medium",
+      "resolve": 28.33,
+      "turns": 18.88,
+      "tokens": 233553.3,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 31.25
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 38.46
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 30.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 33.33
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 31.58
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 19.23
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 27.78
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 32.26
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 21.43
+        }
+      ],
+      "time_report_keys": [
+        "opus-5.5-aws_mini-swe-agent_185cohort"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5",
+      "provider": "Anthropic",
+      "harness": "claude code",
+      "effort": "high",
+      "resolve": 13.33,
+      "turns": 46.28,
+      "tokens": 3615586.0,
+      "cost": 1.9714,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 6.25
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 7.69
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 10.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 9.52
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 5.26
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 11.54
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 16.67
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 25.81
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "sonnet-5_claude-code_default"
+      ]
+    },
+    {
+      "model": "claude-sonnet-5",
+      "provider": "Anthropic",
+      "harness": "mini-swe",
+      "effort": "high",
+      "resolve": 23.89,
+      "turns": 63.62,
+      "tokens": 1443324.7,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 12.5
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 23.08
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 33.33
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 10.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 38.1
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 31.58
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 15.38
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 16.67
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 38.71
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 7.14
+        }
+      ],
+      "time_report_keys": [
+        "sonnet-5_mini-swe-agent_default"
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "provider": "DeepSeek",
+      "harness": "mini-swe",
+      "effort": "high",
+      "resolve": 10.74,
+      "resolve_std": 0.52,
+      "turns": 68.52,
+      "turns_std": 2.56,
+      "tokens": 2748322.2,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 14.58,
+          "resolve_std": 2.95
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 10.26,
+          "resolve_std": 3.63
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 5.56,
+          "resolve_std": 7.86
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 16.67,
+          "resolve_std": 4.71
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 6.35,
+          "resolve_std": 2.24
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 8.77,
+          "resolve_std": 2.48
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 12.82,
+          "resolve_std": 3.63
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 14.81,
+          "resolve_std": 2.62
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 7.53,
+          "resolve_std": 1.52
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 16.67,
+          "resolve_std": 6.73
+        }
+      ],
+      "time_report_keys": [
+        "deepseek-v4-flash_mini-swe-agent_v2base_rep1",
+        "deepseek-v4-flash_mini-swe-agent_v2base_rep2",
+        "deepseek-v4-flash_mini-swe-agent_v2base_rep3"
+      ]
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "DeepSeek",
+      "harness": "mini-swe",
+      "effort": "high",
+      "resolve": 13.15,
+      "resolve_std": 0.69,
+      "turns": 67.7,
+      "turns_std": 0.8,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 14.58,
+          "resolve_std": 5.89
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 10.26,
+          "resolve_std": 3.63
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 11.11,
+          "resolve_std": 7.86
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 13.33,
+          "resolve_std": 4.71
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 14.29,
+          "resolve_std": 3.89
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 8.77,
+          "resolve_std": 2.48
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 11.54,
+          "resolve_std": 3.14
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 18.52,
+          "resolve_std": 2.62
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 11.83,
+          "resolve_std": 4.02
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 23.81,
+          "resolve_std": 3.37
+        }
+      ],
+      "time_report_keys": [
+        "deepseek-v4-pro_mini-swe-agent_v2base_rep1",
+        "deepseek-v4-pro_mini-swe-agent_v2base_rep2",
+        "deepseek-v4-pro_mini-swe-agent_v2base_rep3"
+      ]
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "provider": "Google",
+      "harness": "gemini-cli",
+      "effort": "high",
+      "resolve": 21.67,
+      "turns": 50.73,
+      "tokens": 2999527.4,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 37.5
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 23.08
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 33.33
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 33.33
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 26.32
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 7.69
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 12.9
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "gemini-3.1-pro-preview_gemini-cli_default"
+      ]
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "provider": "Google",
+      "harness": "mini-swe",
+      "effort": "high",
+      "resolve": 20.04,
+      "resolve_std": 1.14,
+      "turns": 51.6,
+      "turns_std": 2.46,
+      "tokens": 1053353.6,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 23.21,
+          "resolve_std": 1.79
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 12.24,
+          "resolve_std": 3.15
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 36.67,
+          "resolve_std": 3.33
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 36.67,
+          "resolve_std": 3.33
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 24.4,
+          "resolve_std": 0.6
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 11.15,
+          "resolve_std": 0.62
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 7.69,
+          "resolve_std": 3.85
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 33.33,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 18.06,
+          "resolve_std": 1.94
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 25.0,
+          "resolve_std": 3.57
+        }
+      ],
+      "time_report_keys": [
+        "gemini-3.1-pro-preview_mini-swe-agent_default",
+        "gemini-3.1-pro-preview_mini-swe-agent_v2sweep_default"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "Google",
+      "harness": "gemini-cli",
+      "effort": "minimal",
+      "resolve": 9.44,
+      "turns": 59.18,
+      "tokens": 3341641.6,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 18.75
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 15.38
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 14.29
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 5.26
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 0.0
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 11.11
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 9.68
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 7.14
+        }
+      ],
+      "time_report_keys": [
+        "gemini-3.5-flash-lite_gemini-cli_default"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "Google",
+      "harness": "mini-swe",
+      "effort": "minimal",
+      "resolve": 13.22,
+      "resolve_std": 2.11,
+      "turns": 44.39,
+      "turns_std": 0.04,
+      "tokens": 1569842.2,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 18.75,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 16.78,
+          "resolve_std": 1.4
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 24.29,
+          "resolve_std": 4.29
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 11.01,
+          "resolve_std": 1.49
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 11.93,
+          "resolve_std": 1.4
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 8.17,
+          "resolve_std": 4.33
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 13.25,
+          "resolve_std": 2.14
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 23.31,
+          "resolve_std": 3.96
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 0.0,
+          "resolve_std": 0.0
+        }
+      ],
+      "time_report_keys": [
+        "gemini-3.5-flash-lite_mini-swe-agent_default",
+        "gemini-3.5-flash-lite_mini-swe-agent_v2sweep_default"
+      ]
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "provider": "Google",
+      "harness": "gemini-cli",
+      "effort": "high",
+      "resolve": 27.14,
+      "resolve_std": 2.02,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 29.17,
+          "resolve_std": 2.95
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 24.15,
+          "resolve_std": 5.79
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 23.33,
+          "resolve_std": 7.2
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 21.11,
+          "resolve_std": 14.99
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 20,
+          "resolve": 32.19,
+          "resolve_std": 2.09
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 26.57,
+          "resolve_std": 7.27
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 25,
+          "resolve": 27.39,
+          "resolve_std": 5.12
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 30.17,
+          "resolve_std": 2.33
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 30,
+          "resolve": 22.53,
+          "resolve_std": 3.58
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 35.16,
+          "resolve_std": 4.66
+        }
+      ],
+      "time_report_keys": [
+        "gemini-3.6-flash_gemini-cli_high_v2base_rep1",
+        "gemini-3.6-flash_gemini-cli_high_v2base_rep2",
+        "gemini-3.6-flash_gemini-cli_v2sweep_high"
+      ]
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "provider": "Google",
+      "harness": "gemini-cli",
+      "effort": "low",
+      "resolve": 18.71,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 14,
+          "resolve": 21.43
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 12,
+          "resolve": 25.0
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 9,
+          "resolve": 22.22
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 18,
+          "resolve": 16.67
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 15,
+          "resolve": 13.33
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 20,
+          "resolve": 20.0
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 15,
+          "resolve": 13.33
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 27,
+          "resolve": 14.81
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 13,
+          "resolve": 38.46
+        }
+      ],
+      "time_report_keys": [
+        "gemini-3.6-flash_gemini-cli_v2sweep_low"
+      ]
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "provider": "Google",
+      "harness": "gemini-cli",
+      "effort": "medium",
+      "resolve": 27.25,
+      "resolve_std": 1.14,
+      "turns": 55.35,
+      "tokens": 4084883.5,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 20.09,
+          "resolve_std": 1.34
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 25.17,
+          "resolve_std": 2.1
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 33.33,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 43.93,
+          "resolve_std": 1.07
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 39.01,
+          "resolve_std": 2.17
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 15.29,
+          "resolve_std": 3.75
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 33.33,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 22.9,
+          "resolve_std": 2.9
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 32.47,
+          "resolve_std": 3.9
+        }
+      ],
+      "time_report_keys": [
+        "gemini-3.6-flash_gemini-cli_default",
+        "gemini-3.6-flash_gemini-cli_v2sweep_default"
+      ]
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "provider": "Google",
+      "harness": "mini-swe",
+      "effort": "medium",
+      "resolve": 29.28,
+      "resolve_std": 3.17,
+      "turns": 63.2,
+      "turns_std": 0.11,
+      "tokens": 2508796.7,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 32.29,
+          "resolve_std": 1.04
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 28.21,
+          "resolve_std": 5.13
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 20.83,
+          "resolve_std": 4.17
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 36.67,
+          "resolve_std": 3.33
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 30.0,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 42.58,
+          "resolve_std": 4.48
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 39.12,
+          "resolve_std": 7.54
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 10.99,
+          "resolve_std": 3.3
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 26.39,
+          "resolve_std": 1.39
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 23.29,
+          "resolve_std": 0.71
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 45.13,
+          "resolve_std": 9.42
+        }
+      ],
+      "time_report_keys": [
+        "gemini-3.6-flash_mini-swe-agent_default",
+        "gemini-3.6-flash_mini-swe-agent_v2sweep_default"
+      ]
+    },
+    {
+      "model": "glm-5.2",
+      "provider": "Z.ai",
+      "harness": "mini-swe",
+      "effort": "max",
+      "resolve": 19.44,
+      "turns": 93.53,
+      "tokens": 3154570.6,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 12.5
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 38.46
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 23.81
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 5.26
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 23.08
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 32.26
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 0.0
+        }
+      ],
+      "time_report_keys": [
+        "fw-glm-5.2_mini-swe-agent_default"
+      ]
+    },
+    {
+      "model": "glm-5.3",
+      "provider": "Z.ai",
+      "harness": "mini-swe",
+      "effort": "max",
+      "resolve": 33.89,
+      "turns": 93.09,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 18.75
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 38.46
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 33.33
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 30.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 42.86
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 42.11
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 42.31
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 33.33
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 29.03
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 28.57
+        }
+      ],
+      "time_report_keys": [
+        "fw-glm-5.3_mini-swe-agent_v2base"
+      ]
+    },
+    {
+      "model": "glm-5.3-flash",
+      "provider": "Z.ai",
+      "harness": "mini-swe",
+      "effort": "max",
+      "resolve": 28.33,
+      "turns": 62.02,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 25.0
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 38.46
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 33.33
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 40.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 42.86
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 26.32
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 30.77
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 11.11
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 29.03
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "fw-glm-5.3-flash_mini-swe-agent_v2base"
+      ]
+    },
+    {
+      "model": "gpt-5.5",
+      "provider": "OpenAI",
+      "harness": "codex",
+      "effort": "medium",
+      "resolve": 18.99,
+      "turns": 32.82,
+      "tokens": 1686787.2,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 25.0
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 38.46
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 23.81
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 15.79
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 25,
+          "resolve": 16.0
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 16.13
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 7.14
+        }
+      ],
+      "time_report_keys": [
+        "gpt-5.5_codex-cli_default"
+      ]
+    },
+    {
+      "model": "gpt-5.5",
+      "provider": "OpenAI",
+      "harness": "mini-swe",
+      "effort": "medium",
+      "resolve": 18.89,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 18.75
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 38.46
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 33.33
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 10.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 23.81
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 10.53
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 11.54
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 25.81
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 7.14
+        }
+      ],
+      "time_report_keys": [
+        "gpt-5.5_mini-swe-agent_default"
+      ]
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "provider": "OpenAI",
+      "harness": "mini-swe",
+      "effort": "medium",
+      "resolve": 24.44,
+      "turns": 13.44,
+      "tokens": 243332.2,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 31.25
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 30.77
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 33.33
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 33.33
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 30.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 23.81
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 31.58
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 15.38
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 11.11
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 35.48
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 0.0
+        }
+      ],
+      "time_report_keys": [
+        "gpt-5.6-luna_mini-swe-agent_default"
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "provider": "OpenAI",
+      "harness": "codex",
+      "effort": "low",
+      "resolve": 12.78,
+      "turns": 16.66,
+      "tokens": 1183776.0,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 18.75
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 7.69
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 10.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 4.76
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 5.26
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 19.23
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 9.68
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "gpt-5.6-sol_codex-cli_low"
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "provider": "OpenAI",
+      "harness": "codex",
+      "effort": "medium",
+      "resolve": 20.56,
+      "turns": 19.29,
+      "tokens": 2462406.0,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 25.0
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 30.77
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 23.81
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 26.32
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 23.08
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 11.11
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 16.13
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "gpt-5.6-sol_codex-cli_default"
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "provider": "OpenAI",
+      "harness": "codex",
+      "effort": "xhigh",
+      "resolve": 15.0,
+      "turns": 16.31,
+      "tokens": 1043345.6,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 18.75
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 15.38
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 30.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 9.52
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 10.53
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 19.23
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 27.78
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 6.45
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "gpt-5.6-sol_codex-cli_xhigh"
+      ]
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "provider": "OpenAI",
+      "harness": "mini-swe",
+      "effort": "medium",
+      "resolve": 22.78,
+      "resolve_std": 9.04,
+      "turns": 17.98,
+      "turns_std": 0.91,
+      "tokens": 391726.2,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 25.0,
+          "resolve_std": 8.84
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 28.21,
+          "resolve_std": 13.07
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 11.11,
+          "resolve_std": 15.71
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 38.89,
+          "resolve_std": 31.43
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 30.0,
+          "resolve_std": 8.16
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 22.22,
+          "resolve_std": 11.22
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 26.32,
+          "resolve_std": 11.37
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 21.79,
+          "resolve_std": 3.63
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 16.67,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 21.51,
+          "resolve_std": 12.45
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 16.67,
+          "resolve_std": 3.37
+        }
+      ],
+      "time_report_keys": [
+        "gpt-5.6-sol_mini-swe-agent_default",
+        "gpt-5.6-sol_mini-swe-agent_v2img_run2",
+        "gpt-5.6-sol_mini-swe-agent_v2img_run3"
+      ]
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "provider": "OpenAI",
+      "harness": "mini-swe",
+      "effort": "medium",
+      "resolve": 25.0,
+      "turns": 14.95,
+      "tokens": 270979.7,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 31.25
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 30.77
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 50.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 50.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 33.33
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 31.58
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 7.69
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 19.35
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "gpt-5.6-terra_mini-swe-agent_default"
+      ]
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "provider": "OpenAI",
+      "harness": "codex",
+      "effort": "medium",
+      "resolve": 11.11,
+      "turns": 10.09,
+      "tokens": 465191.7,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 0.0
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 7.69
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 16.67
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 20.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 4.76
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 15.79
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 11.54
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 22.22
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 12.9
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 7.14
+        }
+      ],
+      "time_report_keys": [
+        "gpt-6.1-sol-azure_codex-cli_185cohort"
+      ]
+    },
+    {
+      "model": "kimi-k3",
+      "provider": "Moonshot AI",
+      "harness": "mini-swe",
+      "effort": "max",
+      "resolve": 21.67,
+      "resolve_std": 1.57,
+      "turns": 67.83,
+      "turns_std": 0.87,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 12.5,
+          "resolve_std": 0.0
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 35.9,
+          "resolve_std": 3.63
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 11.11,
+          "resolve_std": 7.86
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 27.78,
+          "resolve_std": 15.71
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 23.33,
+          "resolve_std": 9.43
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 14.29,
+          "resolve_std": 6.73
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 22.81,
+          "resolve_std": 6.56
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 19.23,
+          "resolve_std": 8.31
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 12.96,
+          "resolve_std": 2.62
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 31.18,
+          "resolve_std": 1.52
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 23.81,
+          "resolve_std": 8.91
+        }
+      ],
+      "time_report_keys": [
+        "fw-kimi-k3_mini-swe-agent_v2base_rep1",
+        "fw-kimi-k3_mini-swe-agent_v2base_rep2",
+        "fw-kimi-k3_mini-swe-agent_v2base_rep3"
+      ]
+    },
+    {
+      "model": "minimax-m2.5",
+      "provider": "MiniMax",
+      "harness": "mini-swe",
+      "effort": "default",
+      "resolve": 7.22,
+      "turns": 46.12,
+      "tokens": 870008.0,
+      "time": [
+        {
+          "window": "Jan 1\u201315",
+          "start": "2026-01-01",
+          "end": "2026-01-15",
+          "n": 16,
+          "resolve": 6.25
+        },
+        {
+          "window": "Jan 16\u201331",
+          "start": "2026-01-16",
+          "end": "2026-01-31",
+          "n": 13,
+          "resolve": 7.69
+        },
+        {
+          "window": "Feb 1\u201315",
+          "start": "2026-02-01",
+          "end": "2026-02-15",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Feb 16\u201328",
+          "start": "2026-02-16",
+          "end": "2026-02-28",
+          "n": 6,
+          "resolve": 0.0
+        },
+        {
+          "window": "Mar 1\u201315",
+          "start": "2026-03-01",
+          "end": "2026-03-15",
+          "n": 10,
+          "resolve": 10.0
+        },
+        {
+          "window": "Mar 16\u201331",
+          "start": "2026-03-16",
+          "end": "2026-03-31",
+          "n": 21,
+          "resolve": 4.76
+        },
+        {
+          "window": "Apr 1\u201315",
+          "start": "2026-04-01",
+          "end": "2026-04-15",
+          "n": 19,
+          "resolve": 10.53
+        },
+        {
+          "window": "Apr 16\u201330",
+          "start": "2026-04-16",
+          "end": "2026-04-30",
+          "n": 26,
+          "resolve": 7.69
+        },
+        {
+          "window": "May 1\u201315",
+          "start": "2026-05-01",
+          "end": "2026-05-15",
+          "n": 18,
+          "resolve": 5.56
+        },
+        {
+          "window": "May 16\u201331",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "n": 31,
+          "resolve": 6.45
+        },
+        {
+          "window": "Jun 1\u201315",
+          "start": "2026-06-01",
+          "end": "2026-06-15",
+          "n": 14,
+          "resolve": 14.29
+        }
+      ],
+      "time_report_keys": [
+        "minimax-m2.5_mini-swe-agent_default"
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "start": "2026-01-01",
+      "end": "2026-01-15",
+      "label": "Jan 1\u201315"
+    },
+    {
+      "start": "2026-01-16",
+      "end": "2026-01-31",
+      "label": "Jan 16\u201331"
+    },
+    {
+      "start": "2026-02-01",
+      "end": "2026-02-15",
+      "label": "Feb 1\u201315"
+    },
+    {
+      "start": "2026-02-16",
+      "end": "2026-02-28",
+      "label": "Feb 16\u201328"
+    },
+    {
+      "start": "2026-03-01",
+      "end": "2026-03-15",
+      "label": "Mar 1\u201315"
+    },
+    {
+      "start": "2026-03-16",
+      "end": "2026-03-31",
+      "label": "Mar 16\u201331"
+    },
+    {
+      "start": "2026-04-01",
+      "end": "2026-04-15",
+      "label": "Apr 1\u201315"
+    },
+    {
+      "start": "2026-04-16",
+      "end": "2026-04-30",
+      "label": "Apr 16\u201330"
+    },
+    {
+      "start": "2026-05-01",
+      "end": "2026-05-15",
+      "label": "May 1\u201315"
+    },
+    {
+      "start": "2026-05-16",
+      "end": "2026-05-31",
+      "label": "May 16\u201331"
+    },
+    {
+      "start": "2026-06-01",
+      "end": "2026-06-15",
+      "label": "Jun 1\u201315"
+    }
+  ]
+}
